@@ -8,8 +8,16 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma } from '../../generated/prisma/client.ts';
+import { Prisma, SubscriptionStatus } from '../../generated/prisma/client.ts';
 import { PrismaService } from '../../database/prisma.service.ts';
+import {
+  GRACE_PERIOD_DAYS,
+  sellableModuleKeys,
+} from '../../common/constants/subscription.ts';
+import {
+  addDays,
+  toSubscriptionSummary,
+} from '../subscriptions/subscription.util.ts';
 import { CreateSchoolDto } from './dto/create-school.dto.ts';
 import { UpdateSchoolDto } from './dto/update-school.dto.ts';
 import { FindSchoolsQueryDto } from './dto/find-schools-query.dto.ts';
@@ -20,6 +28,13 @@ import {
 import * as bcrypt from 'bcrypt';
 import { SchoolDefaultsService } from './school-defaults.service.ts';
 import { CloudinaryService } from '../cloudinary/cloudinary.service.ts';
+
+const latestSubscriptionInclude = {
+  where: { status: { not: SubscriptionStatus.CANCELLED } },
+  orderBy: { createdAt: 'desc' },
+  take: 1,
+  include: { plan: { include: { modules: { include: { module: true } } } } },
+} as const;
 
 @Injectable()
 export class SchoolsService {
@@ -85,11 +100,51 @@ export class SchoolsService {
           },
         });
 
+        // New schools start on a trial of the complete plan so they can
+        // use the system immediately while Super Admin assigns a real plan.
+        const defaultPlan = await tx.plan.findUnique({
+          where: { slug: 'complete_school_system' },
+          select: {
+            id: true,
+            trialDays: true,
+            modules: {
+              select: { module: { select: { key: true, isActive: true } } },
+            },
+          },
+        });
+
+        const planModuleKeys = defaultPlan
+          ? defaultPlan.modules
+              .filter(({ module }) => module.isActive)
+              .map(({ module }) => module.key)
+          : sellableModuleKeys;
+
         await this.schoolDefaultsService.createDefaults(
           tx,
           school.id,
           school.name,
+          planModuleKeys,
         );
+
+        if (defaultPlan) {
+          const startDate = new Date();
+          const trialEndsAt = addDays(
+            startDate,
+            defaultPlan.trialDays || 14,
+          );
+
+          await tx.schoolSubscription.create({
+            data: {
+              schoolId: school.id,
+              planId: defaultPlan.id,
+              status: SubscriptionStatus.TRIAL,
+              startDate,
+              endDate: trialEndsAt,
+              trialEndsAt,
+              graceEndsAt: addDays(trialEndsAt, GRACE_PERIOD_DAYS),
+            },
+          });
+        }
 
         // School Admin role retrieve karein
         const adminRole = await tx.role.findFirstOrThrow({
@@ -158,7 +213,7 @@ export class SchoolsService {
   }
 
   async findAll(query: FindSchoolsQueryDto): Promise<SchoolsResponseDto> {
-    const { limit = 10, offset = 0, searchKey, status } = query;
+    const { limit = 10, offset = 0, searchKey, status, planId } = query;
 
     const where: Prisma.SchoolWhereInput = {
       ...(searchKey && {
@@ -169,6 +224,14 @@ export class SchoolsService {
         ],
       }),
       ...(status && { isActive: status === 'active' }),
+      ...(planId && {
+        subscriptions: {
+          some: {
+            planId,
+            status: { not: SubscriptionStatus.CANCELLED },
+          },
+        },
+      }),
     };
 
     try {
@@ -184,16 +247,14 @@ export class SchoolsService {
                 users: true,
               },
             },
+            subscriptions: latestSubscriptionInclude,
           },
         }),
         this.prisma.school.count({ where }),
       ]);
 
       return {
-        data: data.map((school) => ({
-          ...school,
-          usersCount: school._count.users,
-        })),
+        data: data.map((school) => this.toSchoolData(school)),
         total,
         message: 'Schools retrieved successfully.',
         statusCode: HttpStatus.OK,
@@ -213,6 +274,7 @@ export class SchoolsService {
               users: true,
             },
           },
+          subscriptions: latestSubscriptionInclude,
         },
       });
 
@@ -223,10 +285,7 @@ export class SchoolsService {
       return {
         statusCode: HttpStatus.OK,
         message: 'School retrieved successfully.',
-        data: {
-          ...school,
-          usersCount: school._count.users,
-        },
+        data: this.toSchoolData(school),
       };
     } catch (error) {
       if (error instanceof HttpException) throw error;
@@ -457,6 +516,25 @@ export class SchoolsService {
       }
       this.handlePrismaError(error, id);
     }
+  }
+
+  private toSchoolData(
+    school: Prisma.SchoolGetPayload<{
+      include: {
+        _count: { select: { users: true } };
+        subscriptions: typeof latestSubscriptionInclude;
+      };
+    }>,
+  ) {
+    const { subscriptions, _count, ...rest } = school;
+
+    return {
+      ...rest,
+      usersCount: _count.users,
+      subscription: subscriptions[0]
+        ? toSubscriptionSummary(subscriptions[0])
+        : null,
+    };
   }
 
   private handlePrismaError(error: unknown, id?: string): never {

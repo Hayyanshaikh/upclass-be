@@ -8,6 +8,7 @@ import {
   LoginResponseDto,
   LoginResponseUserDto,
 } from '../user/dto/user-response.dto.ts';
+import { toSubscriptionSummary } from '../subscriptions/subscription.util.ts';
 
 @Injectable()
 export class AuthService {
@@ -58,6 +59,18 @@ export class AuthService {
               id: true,
               name: true,
               isActive: true,
+              subscriptions: {
+                where: { status: { not: 'CANCELLED' } },
+                orderBy: { createdAt: 'desc' },
+                take: 1,
+                include: {
+                  plan: {
+                    include: {
+                      modules: { include: { module: true } },
+                    },
+                  },
+                },
+              },
             },
           },
           role: {
@@ -118,6 +131,7 @@ export class AuthService {
       };
 
       const accessToken = await this.jwtService.signAsync(payload);
+      const subscription = user.school?.subscriptions?.[0] ?? null;
 
       const userReturn: LoginResponseUserDto = {
         id: user.id,
@@ -127,6 +141,9 @@ export class AuthService {
         school: {
           id: user?.school?.id || '',
           name: user?.school?.name || '',
+          subscription: subscription
+            ? toSubscriptionSummary(subscription)
+            : null,
         },
         role: {
           id: user.role.id,

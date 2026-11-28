@@ -9,8 +9,9 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 
-import { Prisma } from '../../generated/prisma/client.ts';
+import { Prisma, SubscriptionStatus } from '../../generated/prisma/client.ts';
 import { PrismaService } from '../../database/prisma.service.ts';
+import { toSubscriptionSummary } from '../subscriptions/subscription.util.ts';
 import { CreateUserDto } from './dto/create-user.dto.ts';
 import { UpdateUserDto } from './dto/update-user.dto.ts';
 import { FindUsersQueryDto } from './dto/find-users-query.dto.ts';
@@ -240,6 +241,18 @@ export class UserService {
             select: {
               id: true,
               name: true,
+              subscriptions: {
+                where: { status: { not: SubscriptionStatus.CANCELLED } },
+                orderBy: { createdAt: 'desc' },
+                take: 1,
+                include: {
+                  plan: {
+                    include: {
+                      modules: { include: { module: true } },
+                    },
+                  },
+                },
+              },
             },
           },
           role: {
@@ -270,6 +283,8 @@ export class UserService {
         });
       }
 
+      const subscription = user.school?.subscriptions?.[0] ?? null;
+
       const returnUser: LoginResponseUserDto = {
         id: user.id,
         name: user.name,
@@ -281,6 +296,9 @@ export class UserService {
         school: {
           id: user?.school?.id || '',
           name: user?.school?.name || '',
+          subscription: subscription
+            ? toSubscriptionSummary(subscription)
+            : null,
         },
         role: user.role
           ? {

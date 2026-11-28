@@ -22,6 +22,20 @@ export const rolePermissions: Record<string, string[]> = {
     'roles.edit',
     'roles.delete',
     'roles.lookup',
+
+    // Plans
+    'plans.view',
+    'plans.create',
+    'plans.edit',
+    'plans.delete',
+    'plans.lookup',
+
+    // Subscriptions
+    'subscriptions.view',
+    'subscriptions.create',
+    'subscriptions.edit',
+    'subscriptions.delete',
+    'subscriptions.lookup',
   ],
 
   school_admin: [
@@ -110,10 +124,10 @@ export const rolePermissions: Record<string, string[]> = {
     'teacher_attendance.delete',
 
     // Mark Attendance
-    // 'mark_attendance.view',
-    // 'mark_attendance.create',
-    // 'mark_attendance.edit',
-    // 'mark_attendance.delete',
+    'mark_attendance.view',
+    'mark_attendance.create',
+    'mark_attendance.edit',
+    'mark_attendance.delete',
 
     // Timetable
     'timetable.view',
@@ -123,38 +137,38 @@ export const rolePermissions: Record<string, string[]> = {
     'timetable.lookup',
 
     // Exams & Results
-    // 'exams_results.view',
-    // 'exams_results.create',
-    // 'exams_results.edit',
-    // 'exams_results.delete',
+    'exams_results.view',
+    'exams_results.create',
+    'exams_results.edit',
+    'exams_results.delete',
 
     // Fees
-    // 'fees.view',
-    // 'fees.create',
-    // 'fees.edit',
-    // 'fees.delete',
+    'fees.view',
+    'fees.create',
+    'fees.edit',
+    'fees.delete',
 
     // Fee Structure
-    // 'fee_structure.view',
-    // 'fee_structure.create',
-    // 'fee_structure.edit',
-    // 'fee_structure.delete',
+    'fee_structure.view',
+    'fee_structure.create',
+    'fee_structure.edit',
+    'fee_structure.delete',
 
     // Notices
-    // 'notices.view',
-    // 'notices.create',
-    // 'notices.edit',
-    // 'notices.delete',
+    'notices.view',
+    'notices.create',
+    'notices.edit',
+    'notices.delete',
 
     // Leave Requests
     'leave_requests.view',
     'leave_requests.edit',
 
     // Teacher Leaves
-    // 'teacher_leaves.view',
-    // 'teacher_leaves.create',
-    // 'teacher_leaves.edit',
-    // 'teacher_leaves.delete',
+    'teacher_leaves.view',
+    'teacher_leaves.create',
+    'teacher_leaves.edit',
+    'teacher_leaves.delete',
 
     // Leave Policies
     'leave_policies.view',
@@ -180,6 +194,11 @@ export const rolePermissions: Record<string, string[]> = {
     // Settings
     'settings.view',
     'settings.edit',
+
+    // Subscription
+    'subscriptions.view',
+    'subscriptions.create',
+    'plans.lookup',
   ],
 
   // admin: [

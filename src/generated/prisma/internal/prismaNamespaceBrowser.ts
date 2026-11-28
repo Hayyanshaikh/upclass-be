@@ -73,7 +73,12 @@ export const ModelName = {
   LeaveRequestAttachment: 'LeaveRequestAttachment',
   TimetableEntry: 'TimetableEntry',
   TeacherAttendance: 'TeacherAttendance',
-  StudentAttendance: 'StudentAttendance'
+  StudentAttendance: 'StudentAttendance',
+  SystemModule: 'SystemModule',
+  Plan: 'Plan',
+  PlanModule: 'PlanModule',
+  SchoolSubscription: 'SchoolSubscription',
+  SubscriptionRequest: 'SubscriptionRequest'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -458,6 +463,86 @@ export const StudentAttendanceScalarFieldEnum = {
 } as const
 
 export type StudentAttendanceScalarFieldEnum = (typeof StudentAttendanceScalarFieldEnum)[keyof typeof StudentAttendanceScalarFieldEnum]
+
+
+export const SystemModuleScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  name: 'name',
+  group: 'group',
+  icon: 'icon',
+  basePath: 'basePath',
+  isCore: 'isCore',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SystemModuleScalarFieldEnum = (typeof SystemModuleScalarFieldEnum)[keyof typeof SystemModuleScalarFieldEnum]
+
+
+export const PlanScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  price: 'price',
+  billingCycle: 'billingCycle',
+  trialDays: 'trialDays',
+  isActive: 'isActive',
+  isPublic: 'isPublic',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlanScalarFieldEnum = (typeof PlanScalarFieldEnum)[keyof typeof PlanScalarFieldEnum]
+
+
+export const PlanModuleScalarFieldEnum = {
+  planId: 'planId',
+  moduleId: 'moduleId'
+} as const
+
+export type PlanModuleScalarFieldEnum = (typeof PlanModuleScalarFieldEnum)[keyof typeof PlanModuleScalarFieldEnum]
+
+
+export const SchoolSubscriptionScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  planId: 'planId',
+  status: 'status',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  trialEndsAt: 'trialEndsAt',
+  graceEndsAt: 'graceEndsAt',
+  autoRenew: 'autoRenew',
+  notes: 'notes',
+  cancelledAt: 'cancelledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SchoolSubscriptionScalarFieldEnum = (typeof SchoolSubscriptionScalarFieldEnum)[keyof typeof SchoolSubscriptionScalarFieldEnum]
+
+
+export const SubscriptionRequestScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  planId: 'planId',
+  status: 'status',
+  startAs: 'startAs',
+  requestedById: 'requestedById',
+  reviewedById: 'reviewedById',
+  note: 'note',
+  reviewNote: 'reviewNote',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SubscriptionRequestScalarFieldEnum = (typeof SubscriptionRequestScalarFieldEnum)[keyof typeof SubscriptionRequestScalarFieldEnum]
 
 
 export const SortOrder = {
