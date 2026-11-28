@@ -23,6 +23,8 @@ import { LeavePoliciesModule } from './api/leave-policies/leave-policies.module.
 import { LeaveRequestsModule } from './api/leave-requests/leave-requests.module.ts';
 import { CloudinaryModule } from './api/cloudinary/cloudinary.module.js';
 import { SchoolsModule } from './api/schools/schools.module.js';
+import { PlansModule } from './api/plans/plans.module.ts';
+import { SubscriptionsModule } from './api/subscriptions/subscriptions.module.ts';
 
 @Module({
   imports: [
@@ -50,6 +52,8 @@ import { SchoolsModule } from './api/schools/schools.module.js';
     LeaveRequestsModule,
     CloudinaryModule,
     SchoolsModule,
+    PlansModule,
+    SubscriptionsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

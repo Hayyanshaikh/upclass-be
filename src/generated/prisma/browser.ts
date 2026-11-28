@@ -132,3 +132,28 @@ export type TeacherAttendance = Prisma.TeacherAttendanceModel
  * 
  */
 export type StudentAttendance = Prisma.StudentAttendanceModel
+/**
+ * Model SystemModule
+ * 
+ */
+export type SystemModule = Prisma.SystemModuleModel
+/**
+ * Model Plan
+ * 
+ */
+export type Plan = Prisma.PlanModel
+/**
+ * Model PlanModule
+ * 
+ */
+export type PlanModule = Prisma.PlanModuleModel
+/**
+ * Model SchoolSubscription
+ * 
+ */
+export type SchoolSubscription = Prisma.SchoolSubscriptionModel
+/**
+ * Model SubscriptionRequest
+ * 
+ */
+export type SubscriptionRequest = Prisma.SubscriptionRequestModel

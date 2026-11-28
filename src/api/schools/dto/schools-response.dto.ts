@@ -1,4 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { SubscriptionSummaryDto } from '../../subscriptions/dto/subscription-response.dto.ts';
 
 export class SchoolDto {
   @ApiProperty()
@@ -72,6 +73,9 @@ export class SchoolDto {
 
   @ApiProperty({ type: String, nullable: true })
   closingTime: string | null;
+
+  @ApiPropertyOptional({ type: () => SubscriptionSummaryDto, nullable: true })
+  subscription?: SubscriptionSummaryDto | null;
 }
 
 export class SchoolsResponseDto {

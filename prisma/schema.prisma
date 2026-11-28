@@ -99,6 +99,8 @@ model School {
   leavePolicies      LeavePolicy[]
   leavePolicySetting LeavePolicySetting?
   leaveRequests      LeaveRequest[]
+  subscriptions      SchoolSubscription[]
+  subscriptionRequests SubscriptionRequest[]
   createdAt          DateTime            @default(now())
   updatedAt          DateTime            @updatedAt
 }
@@ -570,4 +572,108 @@ model StudentAttendance {
   @@unique([studentId, date])
   @@index([schoolId, date])
   @@index([classId, date])
+}
+
+enum BillingCycle {
+  MONTHLY
+  QUARTERLY
+  YEARLY
+  ONE_TIME
+}
+
+enum SubscriptionStatus {
+  TRIAL
+  ACTIVE
+  GRACE
+  EXPIRED
+  CANCELLED
+}
+
+enum SubscriptionRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model SystemModule {
+  id          String       @id @default(cuid())
+  key         String       @unique
+  name        String
+  group       String
+  icon        String?
+  basePath    String?
+  isCore      Boolean      @default(false)
+  isActive    Boolean      @default(true)
+  sortOrder   Int          @default(0)
+  planModules PlanModule[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Plan {
+  id            String                @id @default(cuid())
+  name          String                @unique
+  slug          String                @unique
+  description   String?
+  price         Decimal               @default(0) @db.Decimal(10, 2)
+  billingCycle  BillingCycle          @default(MONTHLY)
+  trialDays     Int                   @default(0)
+  isActive      Boolean               @default(true)
+  isPublic      Boolean               @default(true)
+  sortOrder     Int                   @default(0)
+  modules       PlanModule[]
+  subscriptions SchoolSubscription[]
+  requests      SubscriptionRequest[]
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+}
+
+model PlanModule {
+  planId   String
+  moduleId String
+  plan     Plan         @relation(fields: [planId], references: [id], onDelete: Cascade)
+  module   SystemModule @relation(fields: [moduleId], references: [id], onDelete: Restrict)
+
+  @@id([planId, moduleId])
+}
+
+model SchoolSubscription {
+  id          String             @id @default(cuid())
+  schoolId    String
+  planId      String
+  status      SubscriptionStatus @default(TRIAL)
+  startDate   DateTime
+  endDate     DateTime
+  trialEndsAt DateTime?
+  graceEndsAt DateTime?
+  autoRenew   Boolean            @default(false)
+  notes       String?
+  cancelledAt DateTime?
+  school      School             @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  plan        Plan               @relation(fields: [planId], references: [id], onDelete: Restrict)
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  @@index([schoolId, status])
+  @@index([endDate])
+}
+
+model SubscriptionRequest {
+  id            String                    @id @default(cuid())
+  schoolId      String
+  planId        String
+  status        SubscriptionRequestStatus @default(PENDING)
+  startAs       SubscriptionStatus        @default(ACTIVE)
+  requestedById String?
+  reviewedById  String?
+  note          String?
+  reviewNote    String?
+  reviewedAt    DateTime?
+  school        School                    @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  plan          Plan                      @relation(fields: [planId], references: [id], onDelete: Restrict)
+  createdAt     DateTime                  @default(now())
+  updatedAt     DateTime                  @updatedAt
+
+  @@index([schoolId, status])
+  @@index([status])
 }

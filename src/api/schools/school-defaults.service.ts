@@ -9,6 +9,7 @@ import {
   SubjectType,
 } from '../../generated/prisma/client.ts';
 import { rolePermissions } from '../../common/constants/role-permissions.ts';
+import { selectPermissionKeysForModules } from '../../common/constants/subscription.ts';
 
 @Injectable()
 export class SchoolDefaultsService {
@@ -16,8 +17,9 @@ export class SchoolDefaultsService {
     tx: Prisma.TransactionClient,
     schoolId: string,
     schoolName: string,
+    planModuleKeys: string[],
   ) {
-    await this.createRoles(tx, schoolId, schoolName);
+    await this.createRoles(tx, schoolId, schoolName, planModuleKeys);
     await this.createSubjects(tx, schoolId);
     const academicYear = await this.createAcademicYear(tx, schoolId);
     await this.createAcademicTerms(tx, schoolId, academicYear);
@@ -30,6 +32,7 @@ export class SchoolDefaultsService {
     tx: Prisma.TransactionClient,
     schoolId: string,
     schoolName: string,
+    planModuleKeys: string[],
   ): Promise<void> {
     const defaultRoles = [
       {
@@ -66,7 +69,10 @@ export class SchoolDefaultsService {
         },
       });
 
-      const keys = rolePermissions[role.slug] ?? [];
+      const keys = selectPermissionKeysForModules(
+        rolePermissions[role.slug] ?? [],
+        planModuleKeys,
+      );
 
       const allowedPermissions = permissions.filter((permission) =>
         keys.includes(permission.key),
