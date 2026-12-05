@@ -7,6 +7,7 @@ import {
   InternalServerErrorException,
   Logger,
   NotFoundException,
+  UnprocessableEntityException,
 } from '@nestjs/common';
 import { Prisma } from '../../generated/prisma/client.ts';
 import { PrismaService } from '../../database/prisma.service.ts';
@@ -79,6 +80,7 @@ export class ClassesService {
       const normalizedSections = await this.validateSections(
         sections,
         schoolId,
+        undefined,
       );
 
       const schoolClass = await this.prisma.class.create({
@@ -298,7 +300,7 @@ export class ClassesService {
 
       const normalizedSections =
         sections !== undefined
-          ? await this.validateSections(sections, schoolId)
+          ? await this.validateSections(sections, schoolId, id)
           : undefined;
 
       const currentSections = normalizedSections
@@ -444,6 +446,7 @@ export class ClassesService {
   private async validateSections(
     sections: CreateClassSectionDto[],
     schoolId: string,
+    excludeClassId?: string,
   ): Promise<ClassSectionInput[]> {
     if (!sections?.length) {
       throw new BadRequestException('Add at least one section.');
@@ -495,6 +498,30 @@ export class ClassesService {
     );
     if (teacherIds.some((teacherId) => !availableTeacherIds.has(teacherId))) {
       throw new BadRequestException('Select an available class teacher.');
+    }
+
+    const conflictingSection = await this.prisma.classSection.findFirst({
+      where: {
+        teacherId: { in: teacherIds },
+        ...(excludeClassId
+          ? { classId: { not: excludeClassId } }
+          : {}),
+      },
+      include: {
+        teacher: { select: { firstName: true, lastName: true } },
+        class: { select: { name: true } },
+      },
+    });
+    if (conflictingSection) {
+      const teacherName = [
+        conflictingSection.teacher.firstName,
+        conflictingSection.teacher.lastName,
+      ]
+        .filter(Boolean)
+        .join(' ');
+      throw new UnprocessableEntityException(
+        `Teacher "${teacherName}" is already assigned to class "${conflictingSection.class.name}".`,
+      );
     }
 
     return sections.map((section) => ({
