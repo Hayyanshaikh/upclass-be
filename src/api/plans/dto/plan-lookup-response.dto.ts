@@ -23,6 +23,15 @@ export class PlanLookupItemDto {
   @ApiProperty({ description: 'Trial days for trial subscriptions' })
   trialDays: number;
 
+  @ApiPropertyOptional()
+  customDays?: number;
+
+  @ApiPropertyOptional({ type: Date, nullable: true })
+  customStartDate?: Date | null;
+
+  @ApiPropertyOptional({ type: Date, nullable: true })
+  customEndDate?: Date | null;
+
   @ApiPropertyOptional({ type: String, nullable: true })
   description?: string | null;
 

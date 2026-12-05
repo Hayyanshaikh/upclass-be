@@ -68,8 +68,11 @@ export class PlansService {
           slug,
           description: dto.description?.trim() ?? null,
           price: dto.price ?? 0,
-          billingCycle: dto.billingCycle ?? BillingCycle.MONTHLY,
-          trialDays: dto.trialDays ?? 0,
+           billingCycle: dto.billingCycle ?? BillingCycle.MONTHLY,
+           trialDays: dto.trialDays ?? 0,
+           customDays: dto.customDays ?? 0,
+           customStartDate: dto.customStartDate ?? null,
+           customEndDate: dto.customEndDate ?? null,
           isActive: dto.isActive ?? true,
           isPublic: dto.isPublic ?? true,
           sortOrder: dto.sortOrder ?? 0,
@@ -148,9 +151,12 @@ export class PlansService {
         name: true,
         slug: true,
         description: true,
-        billingCycle: true,
-        price: true,
-        trialDays: true,
+         billingCycle: true,
+         price: true,
+         trialDays: true,
+         customDays: true,
+         customStartDate: true,
+         customEndDate: true,
         modules: {
           select: { module: { select: { key: true, isActive: true } } },
         },
@@ -164,9 +170,12 @@ export class PlansService {
         name: plan.name,
         code: plan.slug,
         status: 'active',
-        billingCycle: plan.billingCycle,
-        price: Number(plan.price),
-        trialDays: plan.trialDays,
+         billingCycle: plan.billingCycle,
+         price: Number(plan.price),
+         trialDays: plan.trialDays,
+         customDays: plan.customDays,
+         customStartDate: plan.customStartDate,
+         customEndDate: plan.customEndDate,
         description: plan.description,
         moduleKeys: plan.modules
           .filter(({ module }) => module.isActive)
@@ -217,6 +226,9 @@ export class PlansService {
     if (dto.price !== undefined) data.price = dto.price;
     if (dto.billingCycle !== undefined) data.billingCycle = dto.billingCycle;
     if (dto.trialDays !== undefined) data.trialDays = dto.trialDays;
+    if (dto.customDays !== undefined) data.customDays = dto.customDays;
+    if (dto.customStartDate !== undefined) data.customStartDate = dto.customStartDate;
+    if (dto.customEndDate !== undefined) data.customEndDate = dto.customEndDate;
     if (dto.isActive !== undefined) data.isActive = dto.isActive;
     if (dto.isPublic !== undefined) data.isPublic = dto.isPublic;
     if (dto.sortOrder !== undefined) data.sortOrder = dto.sortOrder;
@@ -332,8 +344,10 @@ export class PlansService {
       slug: plan.slug,
       description: plan.description,
       price: Number(plan.price),
-      billingCycle: plan.billingCycle,
-      trialDays: plan.trialDays,
+       billingCycle: plan.billingCycle,
+       trialDays: plan.trialDays,
+       customStartDate: plan.customStartDate,
+       customEndDate: plan.customEndDate,
       isActive: plan.isActive,
       isPublic: plan.isPublic,
       sortOrder: plan.sortOrder,

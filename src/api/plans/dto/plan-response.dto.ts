@@ -34,6 +34,12 @@ export class PlanDataDto {
   @ApiProperty()
   trialDays!: number;
 
+  @ApiPropertyOptional({ type: Date, nullable: true })
+  customStartDate?: Date | null;
+
+  @ApiPropertyOptional({ type: Date, nullable: true })
+  customEndDate?: Date | null;
+
   @ApiProperty()
   isActive!: boolean;
 
