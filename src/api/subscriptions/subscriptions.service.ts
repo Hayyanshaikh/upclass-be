@@ -203,7 +203,7 @@ export class SubscriptionsService {
     const isTrial = request.startAs === SubscriptionStatus.TRIAL;
     const endDate = isTrial
       ? addDays(now, request.plan.trialDays || 14)
-      : calculateEndDate(now, request.plan.billingCycle);
+      : calculateEndDate(now, request.plan.billingCycle, request.plan);
     const reviewNote = dto.reviewNote?.trim() ?? null;
 
     await this.prisma.$transaction(async (tx) => {
@@ -295,7 +295,7 @@ export class SubscriptionsService {
     const startDate = dto.startDate ? new Date(dto.startDate) : new Date();
     let endDate = dto.endDate
       ? new Date(dto.endDate)
-      : calculateEndDate(startDate, plan.billingCycle);
+      : calculateEndDate(startDate, plan.billingCycle, plan);
 
     if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) {
       throw new BadRequestException('Invalid subscription dates.');

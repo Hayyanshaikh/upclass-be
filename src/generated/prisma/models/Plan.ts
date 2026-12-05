@@ -29,12 +29,14 @@ export type AggregatePlan = {
 export type PlanAvgAggregateOutputType = {
   price: runtime.Decimal | null
   trialDays: number | null
+  customDays: number | null
   sortOrder: number | null
 }
 
 export type PlanSumAggregateOutputType = {
   price: runtime.Decimal | null
   trialDays: number | null
+  customDays: number | null
   sortOrder: number | null
 }
 
@@ -46,6 +48,9 @@ export type PlanMinAggregateOutputType = {
   price: runtime.Decimal | null
   billingCycle: $Enums.BillingCycle | null
   trialDays: number | null
+  customDays: number | null
+  customStartDate: Date | null
+  customEndDate: Date | null
   isActive: boolean | null
   isPublic: boolean | null
   sortOrder: number | null
@@ -61,6 +66,9 @@ export type PlanMaxAggregateOutputType = {
   price: runtime.Decimal | null
   billingCycle: $Enums.BillingCycle | null
   trialDays: number | null
+  customDays: number | null
+  customStartDate: Date | null
+  customEndDate: Date | null
   isActive: boolean | null
   isPublic: boolean | null
   sortOrder: number | null
@@ -76,6 +84,9 @@ export type PlanCountAggregateOutputType = {
   price: number
   billingCycle: number
   trialDays: number
+  customDays: number
+  customStartDate: number
+  customEndDate: number
   isActive: number
   isPublic: number
   sortOrder: number
@@ -88,12 +99,14 @@ export type PlanCountAggregateOutputType = {
 export type PlanAvgAggregateInputType = {
   price?: true
   trialDays?: true
+  customDays?: true
   sortOrder?: true
 }
 
 export type PlanSumAggregateInputType = {
   price?: true
   trialDays?: true
+  customDays?: true
   sortOrder?: true
 }
 
@@ -105,6 +118,9 @@ export type PlanMinAggregateInputType = {
   price?: true
   billingCycle?: true
   trialDays?: true
+  customDays?: true
+  customStartDate?: true
+  customEndDate?: true
   isActive?: true
   isPublic?: true
   sortOrder?: true
@@ -120,6 +136,9 @@ export type PlanMaxAggregateInputType = {
   price?: true
   billingCycle?: true
   trialDays?: true
+  customDays?: true
+  customStartDate?: true
+  customEndDate?: true
   isActive?: true
   isPublic?: true
   sortOrder?: true
@@ -135,6 +154,9 @@ export type PlanCountAggregateInputType = {
   price?: true
   billingCycle?: true
   trialDays?: true
+  customDays?: true
+  customStartDate?: true
+  customEndDate?: true
   isActive?: true
   isPublic?: true
   sortOrder?: true
@@ -237,6 +259,9 @@ export type PlanGroupByOutputType = {
   price: runtime.Decimal
   billingCycle: $Enums.BillingCycle
   trialDays: number
+  customDays: number
+  customStartDate: Date | null
+  customEndDate: Date | null
   isActive: boolean
   isPublic: boolean
   sortOrder: number
@@ -275,6 +300,9 @@ export type PlanWhereInput = {
   price?: Prisma.DecimalFilter<"Plan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: Prisma.EnumBillingCycleFilter<"Plan"> | $Enums.BillingCycle
   trialDays?: Prisma.IntFilter<"Plan"> | number
+  customDays?: Prisma.IntFilter<"Plan"> | number
+  customStartDate?: Prisma.DateTimeNullableFilter<"Plan"> | Date | string | null
+  customEndDate?: Prisma.DateTimeNullableFilter<"Plan"> | Date | string | null
   isActive?: Prisma.BoolFilter<"Plan"> | boolean
   isPublic?: Prisma.BoolFilter<"Plan"> | boolean
   sortOrder?: Prisma.IntFilter<"Plan"> | number
@@ -293,6 +321,9 @@ export type PlanOrderByWithRelationInput = {
   price?: Prisma.SortOrder
   billingCycle?: Prisma.SortOrder
   trialDays?: Prisma.SortOrder
+  customDays?: Prisma.SortOrder
+  customStartDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  customEndDate?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
@@ -314,6 +345,9 @@ export type PlanWhereUniqueInput = Prisma.AtLeast<{
   price?: Prisma.DecimalFilter<"Plan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: Prisma.EnumBillingCycleFilter<"Plan"> | $Enums.BillingCycle
   trialDays?: Prisma.IntFilter<"Plan"> | number
+  customDays?: Prisma.IntFilter<"Plan"> | number
+  customStartDate?: Prisma.DateTimeNullableFilter<"Plan"> | Date | string | null
+  customEndDate?: Prisma.DateTimeNullableFilter<"Plan"> | Date | string | null
   isActive?: Prisma.BoolFilter<"Plan"> | boolean
   isPublic?: Prisma.BoolFilter<"Plan"> | boolean
   sortOrder?: Prisma.IntFilter<"Plan"> | number
@@ -332,6 +366,9 @@ export type PlanOrderByWithAggregationInput = {
   price?: Prisma.SortOrder
   billingCycle?: Prisma.SortOrder
   trialDays?: Prisma.SortOrder
+  customDays?: Prisma.SortOrder
+  customStartDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  customEndDate?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
@@ -355,6 +392,9 @@ export type PlanScalarWhereWithAggregatesInput = {
   price?: Prisma.DecimalWithAggregatesFilter<"Plan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: Prisma.EnumBillingCycleWithAggregatesFilter<"Plan"> | $Enums.BillingCycle
   trialDays?: Prisma.IntWithAggregatesFilter<"Plan"> | number
+  customDays?: Prisma.IntWithAggregatesFilter<"Plan"> | number
+  customStartDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Plan"> | Date | string | null
+  customEndDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Plan"> | Date | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Plan"> | boolean
   isPublic?: Prisma.BoolWithAggregatesFilter<"Plan"> | boolean
   sortOrder?: Prisma.IntWithAggregatesFilter<"Plan"> | number
@@ -370,6 +410,9 @@ export type PlanCreateInput = {
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: $Enums.BillingCycle
   trialDays?: number
+  customDays?: number
+  customStartDate?: Date | string | null
+  customEndDate?: Date | string | null
   isActive?: boolean
   isPublic?: boolean
   sortOrder?: number
@@ -388,6 +431,9 @@ export type PlanUncheckedCreateInput = {
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: $Enums.BillingCycle
   trialDays?: number
+  customDays?: number
+  customStartDate?: Date | string | null
+  customEndDate?: Date | string | null
   isActive?: boolean
   isPublic?: boolean
   sortOrder?: number
@@ -406,6 +452,9 @@ export type PlanUpdateInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -424,6 +473,9 @@ export type PlanUncheckedUpdateInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -442,6 +494,9 @@ export type PlanCreateManyInput = {
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: $Enums.BillingCycle
   trialDays?: number
+  customDays?: number
+  customStartDate?: Date | string | null
+  customEndDate?: Date | string | null
   isActive?: boolean
   isPublic?: boolean
   sortOrder?: number
@@ -457,6 +512,9 @@ export type PlanUpdateManyMutationInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -472,6 +530,9 @@ export type PlanUncheckedUpdateManyInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -487,6 +548,9 @@ export type PlanCountOrderByAggregateInput = {
   price?: Prisma.SortOrder
   billingCycle?: Prisma.SortOrder
   trialDays?: Prisma.SortOrder
+  customDays?: Prisma.SortOrder
+  customStartDate?: Prisma.SortOrder
+  customEndDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
@@ -497,6 +561,7 @@ export type PlanCountOrderByAggregateInput = {
 export type PlanAvgOrderByAggregateInput = {
   price?: Prisma.SortOrder
   trialDays?: Prisma.SortOrder
+  customDays?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
 }
 
@@ -508,6 +573,9 @@ export type PlanMaxOrderByAggregateInput = {
   price?: Prisma.SortOrder
   billingCycle?: Prisma.SortOrder
   trialDays?: Prisma.SortOrder
+  customDays?: Prisma.SortOrder
+  customStartDate?: Prisma.SortOrder
+  customEndDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
@@ -523,6 +591,9 @@ export type PlanMinOrderByAggregateInput = {
   price?: Prisma.SortOrder
   billingCycle?: Prisma.SortOrder
   trialDays?: Prisma.SortOrder
+  customDays?: Prisma.SortOrder
+  customStartDate?: Prisma.SortOrder
+  customEndDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
@@ -533,6 +604,7 @@ export type PlanMinOrderByAggregateInput = {
 export type PlanSumOrderByAggregateInput = {
   price?: Prisma.SortOrder
   trialDays?: Prisma.SortOrder
+  customDays?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
 }
 
@@ -603,6 +675,9 @@ export type PlanCreateWithoutModulesInput = {
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: $Enums.BillingCycle
   trialDays?: number
+  customDays?: number
+  customStartDate?: Date | string | null
+  customEndDate?: Date | string | null
   isActive?: boolean
   isPublic?: boolean
   sortOrder?: number
@@ -620,6 +695,9 @@ export type PlanUncheckedCreateWithoutModulesInput = {
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: $Enums.BillingCycle
   trialDays?: number
+  customDays?: number
+  customStartDate?: Date | string | null
+  customEndDate?: Date | string | null
   isActive?: boolean
   isPublic?: boolean
   sortOrder?: number
@@ -653,6 +731,9 @@ export type PlanUpdateWithoutModulesInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -670,6 +751,9 @@ export type PlanUncheckedUpdateWithoutModulesInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -687,6 +771,9 @@ export type PlanCreateWithoutSubscriptionsInput = {
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: $Enums.BillingCycle
   trialDays?: number
+  customDays?: number
+  customStartDate?: Date | string | null
+  customEndDate?: Date | string | null
   isActive?: boolean
   isPublic?: boolean
   sortOrder?: number
@@ -704,6 +791,9 @@ export type PlanUncheckedCreateWithoutSubscriptionsInput = {
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: $Enums.BillingCycle
   trialDays?: number
+  customDays?: number
+  customStartDate?: Date | string | null
+  customEndDate?: Date | string | null
   isActive?: boolean
   isPublic?: boolean
   sortOrder?: number
@@ -737,6 +827,9 @@ export type PlanUpdateWithoutSubscriptionsInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -754,6 +847,9 @@ export type PlanUncheckedUpdateWithoutSubscriptionsInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -771,6 +867,9 @@ export type PlanCreateWithoutRequestsInput = {
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: $Enums.BillingCycle
   trialDays?: number
+  customDays?: number
+  customStartDate?: Date | string | null
+  customEndDate?: Date | string | null
   isActive?: boolean
   isPublic?: boolean
   sortOrder?: number
@@ -788,6 +887,9 @@ export type PlanUncheckedCreateWithoutRequestsInput = {
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: $Enums.BillingCycle
   trialDays?: number
+  customDays?: number
+  customStartDate?: Date | string | null
+  customEndDate?: Date | string | null
   isActive?: boolean
   isPublic?: boolean
   sortOrder?: number
@@ -821,6 +923,9 @@ export type PlanUpdateWithoutRequestsInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -838,6 +943,9 @@ export type PlanUncheckedUpdateWithoutRequestsInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customDays?: Prisma.IntFieldUpdateOperationsInput | number
+  customStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -904,6 +1012,9 @@ export type PlanSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   price?: boolean
   billingCycle?: boolean
   trialDays?: boolean
+  customDays?: boolean
+  customStartDate?: boolean
+  customEndDate?: boolean
   isActive?: boolean
   isPublic?: boolean
   sortOrder?: boolean
@@ -923,6 +1034,9 @@ export type PlanSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   price?: boolean
   billingCycle?: boolean
   trialDays?: boolean
+  customDays?: boolean
+  customStartDate?: boolean
+  customEndDate?: boolean
   isActive?: boolean
   isPublic?: boolean
   sortOrder?: boolean
@@ -938,6 +1052,9 @@ export type PlanSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   price?: boolean
   billingCycle?: boolean
   trialDays?: boolean
+  customDays?: boolean
+  customStartDate?: boolean
+  customEndDate?: boolean
   isActive?: boolean
   isPublic?: boolean
   sortOrder?: boolean
@@ -953,6 +1070,9 @@ export type PlanSelectScalar = {
   price?: boolean
   billingCycle?: boolean
   trialDays?: boolean
+  customDays?: boolean
+  customStartDate?: boolean
+  customEndDate?: boolean
   isActive?: boolean
   isPublic?: boolean
   sortOrder?: boolean
@@ -960,7 +1080,7 @@ export type PlanSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "price" | "billingCycle" | "trialDays" | "isActive" | "isPublic" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["plan"]>
+export type PlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "price" | "billingCycle" | "trialDays" | "customDays" | "customStartDate" | "customEndDate" | "isActive" | "isPublic" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["plan"]>
 export type PlanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   modules?: boolean | Prisma.Plan$modulesArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Plan$subscriptionsArgs<ExtArgs>
@@ -985,6 +1105,9 @@ export type $PlanPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     price: runtime.Decimal
     billingCycle: $Enums.BillingCycle
     trialDays: number
+    customDays: number
+    customStartDate: Date | null
+    customEndDate: Date | null
     isActive: boolean
     isPublic: boolean
     sortOrder: number
@@ -1423,6 +1546,9 @@ export interface PlanFieldRefs {
   readonly price: Prisma.FieldRef<"Plan", 'Decimal'>
   readonly billingCycle: Prisma.FieldRef<"Plan", 'BillingCycle'>
   readonly trialDays: Prisma.FieldRef<"Plan", 'Int'>
+  readonly customDays: Prisma.FieldRef<"Plan", 'Int'>
+  readonly customStartDate: Prisma.FieldRef<"Plan", 'DateTime'>
+  readonly customEndDate: Prisma.FieldRef<"Plan", 'DateTime'>
   readonly isActive: Prisma.FieldRef<"Plan", 'Boolean'>
   readonly isPublic: Prisma.FieldRef<"Plan", 'Boolean'>
   readonly sortOrder: Prisma.FieldRef<"Plan", 'Int'>

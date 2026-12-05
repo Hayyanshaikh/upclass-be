@@ -1,4 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
 import {
   ArrayUnique,
   IsArray,
@@ -11,6 +12,8 @@ import {
   IsString,
   MaxLength,
   Min,
+  ValidateIf,
+  IsDate,
 } from 'class-validator';
 import { BillingCycle } from '../../../generated/prisma/client.ts';
 
@@ -43,6 +46,31 @@ export class CreatePlanDto {
   @IsInt()
   @Min(0)
   trialDays?: number;
+
+  @ApiPropertyOptional({
+    example: 30,
+    minimum: 0,
+    description: 'Custom duration in days (required when billing cycle is CUSTOM).',
+  })
+  @IsOptional()
+  @ValidateIf((o) => o.billingCycle === BillingCycle.CUSTOM)
+  @IsInt()
+  @Min(0)
+  customDays?: number;
+
+  @ApiPropertyOptional({ type: Date, nullable: true })
+  @IsOptional()
+  @ValidateIf((o) => o.billingCycle === BillingCycle.CUSTOM)
+  @Type(() => Date)
+  @IsDate()
+  customStartDate?: Date;
+
+  @ApiPropertyOptional({ type: Date, nullable: true })
+  @IsOptional()
+  @ValidateIf((o) => o.billingCycle === BillingCycle.CUSTOM)
+  @Type(() => Date)
+  @IsDate()
+  customEndDate?: Date;
 
   @ApiPropertyOptional({ default: true })
   @IsOptional()

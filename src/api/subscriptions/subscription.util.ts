@@ -40,9 +40,15 @@ export function addDays(date: Date, days: number): Date {
   return result;
 }
 
-export function calculateEndDate(startDate: Date, billingCycle: string): Date {
+export function calculateEndDate(
+  startDate: Date,
+  billingCycle: string,
+  plan?: { customEndDate?: Date | null; customDays?: number },
+): Date {
+  if (billingCycle === 'CUSTOM' && plan?.customEndDate) {
+    return new Date(plan.customEndDate);
+  }
   const result = new Date(startDate);
-
   switch (billingCycle) {
     case 'QUARTERLY':
       result.setMonth(result.getMonth() + 3);
@@ -53,10 +59,12 @@ export function calculateEndDate(startDate: Date, billingCycle: string): Date {
     case 'ONE_TIME':
       result.setFullYear(result.getFullYear() + 10);
       break;
+    case 'CUSTOM':
+      result.setDate(result.getDate() + (plan?.customDays ?? 0));
+      break;
     default:
       result.setMonth(result.getMonth() + 1);
   }
-
   return result;
 }
 

@@ -62,65 +62,65 @@ enum StudentAttendanceStatus {
 }
 
 model School {
-  id                 String              @id @default(cuid())
-  name               String
-  email              String?
-  phone              String?
-  address            String?
-  logo               String?
-  shortCode          String?
-  schoolType         SchoolType?
-  educationSystem    EducationSystem?
-  establishedYear    Int?
-  description        String?
-  principalName      String?
-  vicePrincipalName  String?
-  adminContact       String?
-  ownerName          String?
-  dateFormat         String?
-  feeDueDate         Int?
-  workingDays        String[]            @default([])
-  openingTime        String?
-  closingTime        String?
-  isActive           Boolean             @default(true)
-  users              User[]
-  roles              Role[]
-  teachers           Teacher[]
-  subjects           Subject[]
-  classes            Class[]
-  sections           Section[]
-  periods            Period[]
-  timetableEntries   TimetableEntry[]
-  teacherAttendances TeacherAttendance[]
-  studentAttendances StudentAttendance[]
-  students           Student[]
-  academicYears      AcademicYear[]
-  academicTerms      AcademicTerm[]
-  leavePolicies      LeavePolicy[]
-  leavePolicySetting LeavePolicySetting?
-  leaveRequests      LeaveRequest[]
-  subscriptions      SchoolSubscription[]
+  id                   String                @id @default(cuid())
+  name                 String
+  email                String?
+  phone                String?
+  address              String?
+  logo                 String?
+  shortCode            String?
+  schoolType           SchoolType?
+  educationSystem      EducationSystem?
+  establishedYear      Int?
+  description          String?
+  principalName        String?
+  vicePrincipalName    String?
+  adminContact         String?
+  ownerName            String?
+  dateFormat           String?
+  feeDueDate           Int?
+  workingDays          String[]              @default([])
+  openingTime          String?
+  closingTime          String?
+  isActive             Boolean               @default(true)
+  users                User[]
+  roles                Role[]
+  teachers             Teacher[]
+  subjects             Subject[]
+  classes              Class[]
+  sections             Section[]
+  periods              Period[]
+  timetableEntries     TimetableEntry[]
+  teacherAttendances   TeacherAttendance[]
+  studentAttendances   StudentAttendance[]
+  students             Student[]
+  academicYears        AcademicYear[]
+  academicTerms        AcademicTerm[]
+  leavePolicies        LeavePolicy[]
+  leavePolicySetting   LeavePolicySetting?
+  leaveRequests        LeaveRequest[]
+  subscriptions        SchoolSubscription[]
   subscriptionRequests SubscriptionRequest[]
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
 }
 
 model User {
-  id        String    @id @default(cuid())
-  name      String
-  password  String
-  email     String    @unique()
-  phone     String?   @unique
-  isActive  Boolean   @default(true)
-  isSystem  Boolean   @default(false)
-  roleId    String
-  role      Role      @relation(fields: [roleId], references: [id])
-  teachers             Teacher[]
+  id                    String         @id @default(cuid())
+  name                  String
+  password              String
+  email                 String         @unique()
+  phone                 String?        @unique
+  isActive              Boolean        @default(true)
+  isSystem              Boolean        @default(false)
+  roleId                String
+  role                  Role           @relation(fields: [roleId], references: [id])
+  teachers              Teacher[]
   reviewedLeaveRequests LeaveRequest[] @relation("LeaveRequestReviewer")
-  createdAt            DateTime      @default(now())
-  updatedAt DateTime  @updatedAt
-  school    School?   @relation(fields: [schoolId], references: [id])
-  schoolId  String?
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
+  school                School?        @relation(fields: [schoolId], references: [id])
+  schoolId              String?
 }
 
 model Role {
@@ -213,37 +213,37 @@ model Documents {
 }
 
 model Teacher {
-  id               String              @id @default(cuid())
-  userId           String
-  user             User                @relation(fields: [userId], references: [id])
-  schoolId         String?
-  school           School?             @relation(fields: [schoolId], references: [id], onDelete: Restrict)
-  image            String?
-  imagePublicId    String?
-  firstName        String
-  lastName         String?
-  dateOfBirth      DateTime?
-  gender           Gender?
-  cnicNo           String?             @unique
-  maritalStatus    MaritalStatus?
-  employeeId       String?
-  qualification    String?
-  joiningDate      DateTime?
-  employmentType   EmploymentType?     @default(FULL_TIME)
-  isActive         Boolean?            @default(true)
-  phone            String?
-  email            String?             @unique
-  address          String?
-  bankName         String?
-  accountNumber    String?
-  documents        Documents[]
-  classSections    ClassSection[]      @relation("ClassSectionTeacher")
-  timetableEntries TimetableEntry[]
-  attendances      TeacherAttendance[]
-  leaveRequests    LeaveRequest[]      @relation("LeaveRequestTeacher")
-  leaveSubstitutions LeaveRequest[]    @relation("LeaveRequestSubstitute")
-  createdAt        DateTime            @default(now())
-  updatedAt        DateTime            @updatedAt
+  id                 String              @id @default(cuid())
+  userId             String
+  user               User                @relation(fields: [userId], references: [id])
+  schoolId           String?
+  school             School?             @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  image              String?
+  imagePublicId      String?
+  firstName          String
+  lastName           String?
+  dateOfBirth        DateTime?
+  gender             Gender?
+  cnicNo             String?             @unique
+  maritalStatus      MaritalStatus?
+  employeeId         String?
+  qualification      String?
+  joiningDate        DateTime?
+  employmentType     EmploymentType?     @default(FULL_TIME)
+  isActive           Boolean?            @default(true)
+  phone              String?
+  email              String?             @unique
+  address            String?
+  bankName           String?
+  accountNumber      String?
+  documents          Documents[]
+  classSections      ClassSection[]      @relation("ClassSectionTeacher")
+  timetableEntries   TimetableEntry[]
+  attendances        TeacherAttendance[]
+  leaveRequests      LeaveRequest[]      @relation("LeaveRequestTeacher")
+  leaveSubstitutions LeaveRequest[]      @relation("LeaveRequestSubstitute")
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
 
   @@unique([schoolId, employeeId])
 }
@@ -441,14 +441,14 @@ model AcademicYearTerm {
 }
 
 model LeavePolicy {
-  id          String   @id @default(cuid())
-  schoolId    String
-  school      School   @relation(fields: [schoolId], references: [id], onDelete: Restrict)
-  name        String
+  id            String         @id @default(cuid())
+  schoolId      String
+  school        School         @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  name          String
   daysPerYear   Int
   leaveRequests LeaveRequest[]
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
 
   @@unique([schoolId, name])
 }
@@ -471,30 +471,30 @@ enum LeaveRequestStatus {
 }
 
 model LeaveRequest {
-  id                  String              @id @default(cuid())
+  id                  String                   @id @default(cuid())
   schoolId            String
-  school              School              @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  school              School                   @relation(fields: [schoolId], references: [id], onDelete: Restrict)
   teacherId           String
-  teacher             Teacher             @relation("LeaveRequestTeacher", fields: [teacherId], references: [id], onDelete: Restrict)
+  teacher             Teacher                  @relation("LeaveRequestTeacher", fields: [teacherId], references: [id], onDelete: Restrict)
   leavePolicyId       String?
-  leavePolicy         LeavePolicy?        @relation(fields: [leavePolicyId], references: [id], onDelete: SetNull)
+  leavePolicy         LeavePolicy?             @relation(fields: [leavePolicyId], references: [id], onDelete: SetNull)
   substituteTeacherId String?
-  substituteTeacher   Teacher?            @relation("LeaveRequestSubstitute", fields: [substituteTeacherId], references: [id], onDelete: SetNull)
-  fromDate            DateTime            @db.Date
-  toDate              DateTime            @db.Date
+  substituteTeacher   Teacher?                 @relation("LeaveRequestSubstitute", fields: [substituteTeacherId], references: [id], onDelete: SetNull)
+  fromDate            DateTime                 @db.Date
+  toDate              DateTime                 @db.Date
   totalDays           Float
-  isHalfDay           Boolean             @default(false)
+  isHalfDay           Boolean                  @default(false)
   reason              String
   contactDuringLeave  String?
-  status              LeaveRequestStatus  @default(PENDING)
+  status              LeaveRequestStatus       @default(PENDING)
   rejectionReason     String?
   reviewComment       String?
   reviewedByUserId    String?
-  reviewedByUser      User?               @relation("LeaveRequestReviewer", fields: [reviewedByUserId], references: [id], onDelete: SetNull)
+  reviewedByUser      User?                    @relation("LeaveRequestReviewer", fields: [reviewedByUserId], references: [id], onDelete: SetNull)
   reviewedAt          DateTime?
   attachments         LeaveRequestAttachment[]
-  createdAt           DateTime            @default(now())
-  updatedAt           DateTime            @updatedAt
+  createdAt           DateTime                 @default(now())
+  updatedAt           DateTime                 @updatedAt
 
   @@index([schoolId, status])
   @@index([schoolId, fromDate])
@@ -579,6 +579,7 @@ enum BillingCycle {
   QUARTERLY
   YEARLY
   ONE_TIME
+  CUSTOM
 }
 
 enum SubscriptionStatus {
@@ -611,21 +612,24 @@ model SystemModule {
 }
 
 model Plan {
-  id            String                @id @default(cuid())
-  name          String                @unique
-  slug          String                @unique
-  description   String?
-  price         Decimal               @default(0) @db.Decimal(10, 2)
-  billingCycle  BillingCycle          @default(MONTHLY)
-  trialDays     Int                   @default(0)
-  isActive      Boolean               @default(true)
-  isPublic      Boolean               @default(true)
-  sortOrder     Int                   @default(0)
-  modules       PlanModule[]
-  subscriptions SchoolSubscription[]
-  requests      SubscriptionRequest[]
-  createdAt     DateTime              @default(now())
-  updatedAt     DateTime              @updatedAt
+  id              String                @id @default(cuid())
+  name            String                @unique
+  slug            String                @unique
+  description     String?
+  price           Decimal               @default(0) @db.Decimal(10, 2)
+  billingCycle    BillingCycle          @default(MONTHLY)
+  trialDays       Int                   @default(0)
+  customDays      Int                   @default(0)
+  customStartDate DateTime?
+  customEndDate   DateTime?
+  isActive        Boolean               @default(true)
+  isPublic        Boolean               @default(true)
+  sortOrder       Int                   @default(0)
+  modules         PlanModule[]
+  subscriptions   SchoolSubscription[]
+  requests        SubscriptionRequest[]
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
 }
 
 model PlanModule {

@@ -196,7 +196,8 @@ export const BillingCycle = {
   MONTHLY: 'MONTHLY',
   QUARTERLY: 'QUARTERLY',
   YEARLY: 'YEARLY',
-  ONE_TIME: 'ONE_TIME'
+  ONE_TIME: 'ONE_TIME',
+  CUSTOM: 'CUSTOM'
 } as const
 
 export type BillingCycle = (typeof BillingCycle)[keyof typeof BillingCycle]
