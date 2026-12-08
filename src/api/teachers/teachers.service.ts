@@ -701,7 +701,7 @@ export class TeachersService {
     throw new InternalServerErrorException('Teacher operation failed.');
   }
 
-  private async deleteCloudinaryImageSafely(
+  async deleteCloudinaryImageSafely(
     publicId: string | null | undefined,
   ): Promise<void> {
     if (!publicId) return;

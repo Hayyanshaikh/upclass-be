@@ -52,6 +52,8 @@ export class AuthService {
           isActive: true,
           id: true,
           email: true,
+          phone: true,
+          imageUrl: true,
           roleId: true,
           isSystem: true,
           school: {
@@ -137,6 +139,8 @@ export class AuthService {
         id: user.id,
         name: user.name,
         email: user.email,
+        phone: user.phone,
+        imageUrl: user.imageUrl,
         roleId: user.roleId,
         school: {
           id: user?.school?.id || '',

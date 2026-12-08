@@ -111,6 +111,7 @@ model User {
   password              String
   email                 String         @unique()
   phone                 String?        @unique
+  imageUrl              String?
   isActive              Boolean        @default(true)
   isSystem              Boolean        @default(false)
   roleId                String

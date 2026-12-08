@@ -30,6 +30,7 @@ export type UserMinAggregateOutputType = {
   password: string | null
   email: string | null
   phone: string | null
+  imageUrl: string | null
   isActive: boolean | null
   isSystem: boolean | null
   roleId: string | null
@@ -44,6 +45,7 @@ export type UserMaxAggregateOutputType = {
   password: string | null
   email: string | null
   phone: string | null
+  imageUrl: string | null
   isActive: boolean | null
   isSystem: boolean | null
   roleId: string | null
@@ -58,6 +60,7 @@ export type UserCountAggregateOutputType = {
   password: number
   email: number
   phone: number
+  imageUrl: number
   isActive: number
   isSystem: number
   roleId: number
@@ -74,6 +77,7 @@ export type UserMinAggregateInputType = {
   password?: true
   email?: true
   phone?: true
+  imageUrl?: true
   isActive?: true
   isSystem?: true
   roleId?: true
@@ -88,6 +92,7 @@ export type UserMaxAggregateInputType = {
   password?: true
   email?: true
   phone?: true
+  imageUrl?: true
   isActive?: true
   isSystem?: true
   roleId?: true
@@ -102,6 +107,7 @@ export type UserCountAggregateInputType = {
   password?: true
   email?: true
   phone?: true
+  imageUrl?: true
   isActive?: true
   isSystem?: true
   roleId?: true
@@ -189,6 +195,7 @@ export type UserGroupByOutputType = {
   password: string
   email: string
   phone: string | null
+  imageUrl: string | null
   isActive: boolean
   isSystem: boolean
   roleId: string
@@ -224,6 +231,7 @@ export type UserWhereInput = {
   password?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  imageUrl?: Prisma.StringNullableFilter<"User"> | string | null
   isActive?: Prisma.BoolFilter<"User"> | boolean
   isSystem?: Prisma.BoolFilter<"User"> | boolean
   roleId?: Prisma.StringFilter<"User"> | string
@@ -242,6 +250,7 @@ export type UserOrderByWithRelationInput = {
   password?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isSystem?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
@@ -263,6 +272,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   name?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringFilter<"User"> | string
+  imageUrl?: Prisma.StringNullableFilter<"User"> | string | null
   isActive?: Prisma.BoolFilter<"User"> | boolean
   isSystem?: Prisma.BoolFilter<"User"> | boolean
   roleId?: Prisma.StringFilter<"User"> | string
@@ -281,6 +291,7 @@ export type UserOrderByWithAggregationInput = {
   password?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isSystem?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
@@ -301,6 +312,7 @@ export type UserScalarWhereWithAggregatesInput = {
   password?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  imageUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   isSystem?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   roleId?: Prisma.StringWithAggregatesFilter<"User"> | string
@@ -315,6 +327,7 @@ export type UserCreateInput = {
   password: string
   email: string
   phone?: string | null
+  imageUrl?: string | null
   isActive?: boolean
   isSystem?: boolean
   createdAt?: Date | string
@@ -331,6 +344,7 @@ export type UserUncheckedCreateInput = {
   password: string
   email: string
   phone?: string | null
+  imageUrl?: string | null
   isActive?: boolean
   isSystem?: boolean
   roleId: string
@@ -347,6 +361,7 @@ export type UserUpdateInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -363,6 +378,7 @@ export type UserUncheckedUpdateInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -379,6 +395,7 @@ export type UserCreateManyInput = {
   password: string
   email: string
   phone?: string | null
+  imageUrl?: string | null
   isActive?: boolean
   isSystem?: boolean
   roleId: string
@@ -393,6 +410,7 @@ export type UserUpdateManyMutationInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -405,6 +423,7 @@ export type UserUncheckedUpdateManyInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -429,6 +448,7 @@ export type UserCountOrderByAggregateInput = {
   password?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isSystem?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
@@ -443,6 +463,7 @@ export type UserMaxOrderByAggregateInput = {
   password?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isSystem?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
@@ -457,6 +478,7 @@ export type UserMinOrderByAggregateInput = {
   password?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isSystem?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
@@ -595,6 +617,7 @@ export type UserCreateWithoutSchoolInput = {
   password: string
   email: string
   phone?: string | null
+  imageUrl?: string | null
   isActive?: boolean
   isSystem?: boolean
   createdAt?: Date | string
@@ -610,6 +633,7 @@ export type UserUncheckedCreateWithoutSchoolInput = {
   password: string
   email: string
   phone?: string | null
+  imageUrl?: string | null
   isActive?: boolean
   isSystem?: boolean
   roleId: string
@@ -654,6 +678,7 @@ export type UserScalarWhereInput = {
   password?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  imageUrl?: Prisma.StringNullableFilter<"User"> | string | null
   isActive?: Prisma.BoolFilter<"User"> | boolean
   isSystem?: Prisma.BoolFilter<"User"> | boolean
   roleId?: Prisma.StringFilter<"User"> | string
@@ -668,6 +693,7 @@ export type UserCreateWithoutRoleInput = {
   password: string
   email: string
   phone?: string | null
+  imageUrl?: string | null
   isActive?: boolean
   isSystem?: boolean
   createdAt?: Date | string
@@ -683,6 +709,7 @@ export type UserUncheckedCreateWithoutRoleInput = {
   password: string
   email: string
   phone?: string | null
+  imageUrl?: string | null
   isActive?: boolean
   isSystem?: boolean
   createdAt?: Date | string
@@ -724,6 +751,7 @@ export type UserCreateWithoutTeachersInput = {
   password: string
   email: string
   phone?: string | null
+  imageUrl?: string | null
   isActive?: boolean
   isSystem?: boolean
   createdAt?: Date | string
@@ -739,6 +767,7 @@ export type UserUncheckedCreateWithoutTeachersInput = {
   password: string
   email: string
   phone?: string | null
+  imageUrl?: string | null
   isActive?: boolean
   isSystem?: boolean
   roleId: string
@@ -770,6 +799,7 @@ export type UserUpdateWithoutTeachersInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -785,6 +815,7 @@ export type UserUncheckedUpdateWithoutTeachersInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -800,6 +831,7 @@ export type UserCreateWithoutReviewedLeaveRequestsInput = {
   password: string
   email: string
   phone?: string | null
+  imageUrl?: string | null
   isActive?: boolean
   isSystem?: boolean
   createdAt?: Date | string
@@ -815,6 +847,7 @@ export type UserUncheckedCreateWithoutReviewedLeaveRequestsInput = {
   password: string
   email: string
   phone?: string | null
+  imageUrl?: string | null
   isActive?: boolean
   isSystem?: boolean
   roleId: string
@@ -846,6 +879,7 @@ export type UserUpdateWithoutReviewedLeaveRequestsInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -861,6 +895,7 @@ export type UserUncheckedUpdateWithoutReviewedLeaveRequestsInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -876,6 +911,7 @@ export type UserCreateManySchoolInput = {
   password: string
   email: string
   phone?: string | null
+  imageUrl?: string | null
   isActive?: boolean
   isSystem?: boolean
   roleId: string
@@ -889,6 +925,7 @@ export type UserUpdateWithoutSchoolInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -904,6 +941,7 @@ export type UserUncheckedUpdateWithoutSchoolInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -919,6 +957,7 @@ export type UserUncheckedUpdateManyWithoutSchoolInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -932,6 +971,7 @@ export type UserCreateManyRoleInput = {
   password: string
   email: string
   phone?: string | null
+  imageUrl?: string | null
   isActive?: boolean
   isSystem?: boolean
   createdAt?: Date | string
@@ -945,6 +985,7 @@ export type UserUpdateWithoutRoleInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -960,6 +1001,7 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -975,6 +1017,7 @@ export type UserUncheckedUpdateManyWithoutRoleInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1028,6 +1071,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   password?: boolean
   email?: boolean
   phone?: boolean
+  imageUrl?: boolean
   isActive?: boolean
   isSystem?: boolean
   roleId?: boolean
@@ -1047,6 +1091,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   password?: boolean
   email?: boolean
   phone?: boolean
+  imageUrl?: boolean
   isActive?: boolean
   isSystem?: boolean
   roleId?: boolean
@@ -1063,6 +1108,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   password?: boolean
   email?: boolean
   phone?: boolean
+  imageUrl?: boolean
   isActive?: boolean
   isSystem?: boolean
   roleId?: boolean
@@ -1079,6 +1125,7 @@ export type UserSelectScalar = {
   password?: boolean
   email?: boolean
   phone?: boolean
+  imageUrl?: boolean
   isActive?: boolean
   isSystem?: boolean
   roleId?: boolean
@@ -1087,7 +1134,7 @@ export type UserSelectScalar = {
   schoolId?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "password" | "email" | "phone" | "isActive" | "isSystem" | "roleId" | "createdAt" | "updatedAt" | "schoolId", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "password" | "email" | "phone" | "imageUrl" | "isActive" | "isSystem" | "roleId" | "createdAt" | "updatedAt" | "schoolId", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
   teachers?: boolean | Prisma.User$teachersArgs<ExtArgs>
@@ -1118,6 +1165,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     password: string
     email: string
     phone: string | null
+    imageUrl: string | null
     isActive: boolean
     isSystem: boolean
     roleId: string
@@ -1556,6 +1604,7 @@ export interface UserFieldRefs {
   readonly password: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly phone: Prisma.FieldRef<"User", 'String'>
+  readonly imageUrl: Prisma.FieldRef<"User", 'String'>
   readonly isActive: Prisma.FieldRef<"User", 'Boolean'>
   readonly isSystem: Prisma.FieldRef<"User", 'Boolean'>
   readonly roleId: Prisma.FieldRef<"User", 'String'>
