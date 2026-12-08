@@ -44,6 +44,9 @@ export class LoginResponseUserDto {
   @ApiPropertyOptional({ type: String, nullable: true })
   phone?: string | null;
 
+  @ApiPropertyOptional({ type: String, nullable: true })
+  imageUrl?: string | null;
+
   @ApiPropertyOptional()
   roleId?: string;
 

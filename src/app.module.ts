@@ -25,6 +25,7 @@ import { CloudinaryModule } from './api/cloudinary/cloudinary.module.js';
 import { SchoolsModule } from './api/schools/schools.module.js';
 import { PlansModule } from './api/plans/plans.module.ts';
 import { SubscriptionsModule } from './api/subscriptions/subscriptions.module.ts';
+import { DashboardModule } from './api/dashboard/dashboard.module.ts';
 
 @Module({
   imports: [
@@ -54,6 +55,7 @@ import { SubscriptionsModule } from './api/subscriptions/subscriptions.module.ts
     SchoolsModule,
     PlansModule,
     SubscriptionsModule,
+    DashboardModule,
   ],
   controllers: [AppController],
   providers: [AppService],

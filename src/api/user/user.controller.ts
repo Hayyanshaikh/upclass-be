@@ -21,6 +21,11 @@ import {
 import { UserService } from './user.service.ts';
 import { CreateUserDto } from './dto/create-user.dto.ts';
 import { UpdateUserDto } from './dto/update-user.dto.ts';
+import { UpdateProfileDto } from './dto/update-profile.dto.ts';
+import {
+  ProfileDetailsResponseDto,
+  UpdateProfileDetailsDto,
+} from './dto/profile-details.dto.ts';
 import { FindUsersQueryDto } from './dto/find-users-query.dto.ts';
 import {
   UserFindOneResponseDto,
@@ -66,6 +71,60 @@ export class UserController {
   ): Promise<UserResponseDto> {
     const schoolId = req.headers['schoolid'] as string;
     return this.userService.findAll(query, schoolId);
+  }
+
+  @Get('profile')
+  @ApiOperation({ summary: 'Get the signed-in user profile' })
+  @ApiOkResponse({
+    description: 'Profile retrieved successfully',
+    type: UserFindOneResponseDto,
+  })
+  getProfile(@Req() req: AuthenticatedRequest): Promise<UserFindOneResponseDto> {
+    return this.userService.findOne(req.user.id);
+  }
+
+  @Patch('profile')
+  @ApiOperation({ summary: 'Update the signed-in user profile' })
+  @ApiOkResponse({
+    description: 'Profile updated successfully',
+    type: UserFindOneResponseDto,
+  })
+  @ApiResponse({ status: 400, description: 'Validation failed' })
+  updateProfile(
+    @Req() req: AuthenticatedRequest,
+    @Body() dto: UpdateProfileDto,
+  ): Promise<UserFindOneResponseDto> {
+    return this.userService.updateProfile(req.user.id, dto);
+  }
+
+  @Get('profile/details')
+  @ApiOperation({
+    summary: 'Get the signed-in user role-specific profile details',
+  })
+  @ApiOkResponse({
+    description: 'Profile details retrieved successfully',
+    type: ProfileDetailsResponseDto,
+  })
+  getProfileDetails(
+    @Req() req: AuthenticatedRequest,
+  ): Promise<ProfileDetailsResponseDto> {
+    return this.userService.getProfileDetails(req.user.id);
+  }
+
+  @Patch('profile/details')
+  @ApiOperation({
+    summary: 'Update the signed-in user role-specific profile details',
+  })
+  @ApiOkResponse({
+    description: 'Profile details updated successfully',
+    type: ProfileDetailsResponseDto,
+  })
+  @ApiResponse({ status: 400, description: 'Validation failed' })
+  updateProfileDetails(
+    @Req() req: AuthenticatedRequest,
+    @Body() dto: UpdateProfileDetailsDto,
+  ): Promise<ProfileDetailsResponseDto> {
+    return this.userService.updateProfileDetails(req.user.id, dto);
   }
 
   @Get(':id')
