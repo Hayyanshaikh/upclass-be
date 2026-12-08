@@ -286,7 +286,7 @@ export class LeaveRequestsService {
     try {
       const current = await this.findPending(id, schoolId, 'approved');
 
-      const updated = await this.prisma.$transaction(async (tx) => {
+      const updated = await this.prisma.runInTransaction(async (tx) => {
         const request = await tx.leaveRequest.update({
           where: { id },
           data: {

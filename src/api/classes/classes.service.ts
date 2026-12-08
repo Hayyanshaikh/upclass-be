@@ -349,7 +349,7 @@ export class ClassesService {
         }
       }
 
-      const schoolClass = await this.prisma.$transaction(async (tx) => {
+      const schoolClass = await this.prisma.runInTransaction(async (tx) => {
         for (const section of sectionsToUpdate) {
           const existingSection = existingBySectionId.get(section.sectionId);
           if (!existingSection) continue;

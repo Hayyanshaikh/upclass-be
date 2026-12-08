@@ -54,7 +54,7 @@ export class AcademicYearTermsService {
         );
       }
 
-      const academicYearTerm = await this.prisma.$transaction(async (tx) => {
+      const academicYearTerm = await this.prisma.runInTransaction(async (tx) => {
         const academicYear = await tx.academicYear.findFirst({
           where: { id: academicYearId, schoolId },
           select: { id: true, startDate: true, endDate: true },
@@ -195,7 +195,7 @@ export class AcademicYearTermsService {
         throw new BadRequestException('School context is required.');
       }
 
-      await this.prisma.$transaction(async (tx) => {
+      await this.prisma.runInTransaction(async (tx) => {
         const assignment = await tx.academicYearTerm.findFirst({
           where: { id, academicYear: { schoolId } },
           select: { id: true },

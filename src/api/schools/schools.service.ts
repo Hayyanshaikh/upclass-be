@@ -89,7 +89,9 @@ export class SchoolsService {
 
       const hashedPassword = await bcrypt.hash(adminPassword, 12);
 
-      const result = await this.prisma.$transaction(async (tx) => {
+      // School defaults seeding is long; runInTransaction allows the shared
+      // 15s window instead of Prisma's 5s interactive-transaction default.
+      const result = await this.prisma.runInTransaction(async (tx) => {
         const school = await tx.school.create({
           data: {
             name: name.trim(),
@@ -546,6 +548,15 @@ export class SchoolsService {
       if (error.code === 'P2025') {
         throw new NotFoundException(`School with ID "${id}" was not found.`);
       }
+      this.logger.error(
+        `School operation failed with Prisma error ${error.code}: ${error.message}`,
+        error.meta ? JSON.stringify(error.meta) : undefined,
+      );
+    } else {
+      this.logger.error(
+        'School operation failed with an unexpected error',
+        error instanceof Error ? error.stack : String(error),
+      );
     }
     throw new InternalServerErrorException('School operation failed.');
   }

@@ -117,7 +117,7 @@ export class UserService {
       const hashedPassword = await bcrypt.hash(dto.password, 12);
       const employeeId = await this.teachersService.generateTeacherEmployeeId(schoolId);
 
-      const user = await this.prisma.$transaction(async (tx) => {
+      const user = await this.prisma.runInTransaction(async (tx) => {
         const newUser = await tx.user.create({
           data: {
             name: dto.name.trim(),

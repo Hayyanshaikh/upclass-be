@@ -206,7 +206,7 @@ export class SubscriptionsService {
       : calculateEndDate(now, request.plan.billingCycle, request.plan);
     const reviewNote = dto.reviewNote?.trim() ?? null;
 
-    await this.prisma.$transaction(async (tx) => {
+    await this.prisma.runInTransaction(async (tx) => {
       await tx.schoolSubscription.updateMany({
         where: {
           schoolId: request.schoolId,
@@ -316,7 +316,7 @@ export class SubscriptionsService {
     const now = new Date();
 
     try {
-      const subscription = await this.prisma.$transaction(async (tx) => {
+      const subscription = await this.prisma.runInTransaction(async (tx) => {
         await tx.schoolSubscription.updateMany({
           where: {
             schoolId,

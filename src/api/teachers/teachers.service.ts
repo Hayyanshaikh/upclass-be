@@ -97,7 +97,7 @@ export class TeachersService {
       const temporaryPassword = randomBytes(18).toString('base64url');
       const hashedPassword = await bcrypt.hash(temporaryPassword, 12);
       const employeeId = await this.generateTeacherEmployeeId(schoolId);
-      const teacher = await this.prisma.$transaction(async (tx) => {
+      const teacher = await this.prisma.runInTransaction(async (tx) => {
         const existingUser = await tx.user.findUnique({
           where: { email: userEmail },
           select: { id: true },
@@ -348,7 +348,7 @@ export class TeachersService {
         throw new BadRequestException('Email is required.');
       }
 
-      const teacher = await this.prisma.$transaction(async (tx) => {
+      const teacher = await this.prisma.runInTransaction(async (tx) => {
         const current = await tx.teacher.findUnique({
           where: { id, schoolId },
           include: {
@@ -604,7 +604,7 @@ export class TeachersService {
     schoolId: string,
   ): Promise<TeacherFindOneResponseDto> {
     try {
-      const teacher = await this.prisma.$transaction(async (tx) => {
+      const teacher = await this.prisma.runInTransaction(async (tx) => {
         const record = await tx.teacher.findUnique({
           where: { id, schoolId },
           include: {

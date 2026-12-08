@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaPg } from '@prisma/adapter-pg';
+import type { Prisma } from '../generated/prisma/client.ts';
 import { PrismaClient } from '../generated/prisma/client.ts';
 
 @Injectable()
@@ -8,12 +9,25 @@ export class PrismaService
   extends PrismaClient
   implements OnModuleInit, OnModuleDestroy
 {
+  // Prisma's interactive transactions default to a 5s timeout, which is too
+  // tight for multi-step seeding on slow/serverless databases.
+  private static readonly transactionOptions = {
+    maxWait: 30_000,
+    timeout: 30_000,
+  };
+
   constructor() {
     const adapter = new PrismaPg({
       connectionString: process.env.DATABASE_URL!,
     });
 
     super({ adapter });
+  }
+
+  runInTransaction<T>(
+    fn: (tx: Prisma.TransactionClient) => Promise<T>,
+  ): Promise<T> {
+    return this.$transaction(fn, PrismaService.transactionOptions);
   }
 
   async onModuleInit() {
