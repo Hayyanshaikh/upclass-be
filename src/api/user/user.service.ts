@@ -108,11 +108,22 @@ export class UserService {
 
       const role = await this.prisma.role.findUnique({
         where: { id: dto.roleId },
+        include: {
+          permissions: { include: { permission: true } },
+        },
       });
 
       if (!role) {
         throw new BadRequestException('Invalid role selected.');
       }
+
+      // A user needs a Teacher record when they can mark their own attendance,
+      // otherwise the mark-attendance endpoints cannot resolve their profile.
+      const createsTeacherProfile =
+        role.slug === 'teacher' ||
+        role.permissions.some(({ permission }) =>
+          permission.key.startsWith('mark_attendance.'),
+        );
 
       const hashedPassword = await bcrypt.hash(dto.password, 12);
       const employeeId = await this.teachersService.generateTeacherEmployeeId(schoolId);
@@ -133,7 +144,7 @@ export class UserService {
           },
         });
 
-        if (role.slug === 'teacher') {
+        if (createsTeacherProfile) {
           await tx.teacher.create({
             data: {
               userId: newUser.id,
@@ -389,7 +400,12 @@ export class UserService {
 
       const current = await this.prisma.user.findUnique({
         where: { id },
-        select: { email: true, phone: true },
+        select: {
+          email: true,
+          phone: true,
+          name: true,
+          schoolId: true,
+        },
       });
 
       if (!current) {
@@ -461,6 +477,46 @@ export class UserService {
           isSystem: true,
         },
       });
+
+      // A role change can grant attendance permissions to an account that
+      // has no Teacher record yet; create it so mark-attendance can load.
+      if (dto.roleId) {
+        const role = await this.prisma.role.findUnique({
+          where: { id: dto.roleId },
+          include: {
+            permissions: { include: { permission: true } },
+          },
+        });
+
+        const needsTeacherProfile =
+          role?.slug === 'teacher' ||
+          role?.permissions.some(({ permission }) =>
+            permission.key.startsWith('mark_attendance.'),
+          );
+
+        if (needsTeacherProfile && current.schoolId) {
+          const existingTeacher = await this.prisma.teacher.findFirst({
+            where: { userId: id },
+            select: { id: true },
+          });
+
+          if (!existingTeacher) {
+            await this.prisma.teacher.create({
+              data: {
+                userId: id,
+                employeeId:
+                  await this.teachersService.generateTeacherEmployeeId(
+                    current.schoolId,
+                  ),
+                email: user.email,
+                phone: user.phone,
+                firstName: user.name,
+                schoolId: current.schoolId,
+              },
+            });
+          }
+        }
+      }
 
       return {
         statusCode: HttpStatus.OK,
