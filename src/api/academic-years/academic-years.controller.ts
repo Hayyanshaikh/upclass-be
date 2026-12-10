@@ -69,7 +69,6 @@ export class AcademicYearsController {
     return this.academicYearsService.findAll(schoolId);
   }
 
-  @Permissions(ACADEMIC_YEAR_PERMISSIONS.LOOKUP)
   @Get('lookup')
   @ApiOperation({ summary: 'Get academic years for dropdowns' })
   @ApiOkResponse({ type: LookupResponseDto })

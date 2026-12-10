@@ -76,7 +76,6 @@ export class SubjectsController {
   }
 
   @Get('lookup')
-  @Permissions(SUBJECT_PERMISSIONS.LOOKUP)
   @ApiOperation({ summary: 'Get subjects for dropdown' })
   @ApiOkResponse({ type: LookupResponseDto })
   lookup(@Req() req: AuthenticatedRequest) {

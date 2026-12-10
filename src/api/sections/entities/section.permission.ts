@@ -3,5 +3,4 @@ export const SECTION_PERMISSIONS = {
   CREATE: 'sections.create',
   EDIT: 'sections.edit',
   DELETE: 'sections.delete',
-  LOOKUP: 'sections.lookup',
 } as const;

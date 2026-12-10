@@ -3,5 +3,4 @@ export const ROLE_PERMISSIONS = {
   CREATE: 'roles.create',
   EDIT: 'roles.edit',
   DELETE: 'roles.delete',
-  LOOKUP: 'roles.lookup',
 } as const;

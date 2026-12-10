@@ -75,7 +75,6 @@ export class SectionsController {
   }
 
   @Get('lookup')
-  @Permissions(SECTION_PERMISSIONS.LOOKUP)
   @ApiOperation({ summary: 'Get sections for dropdown' })
   @ApiOkResponse({ type: LookupResponseDto })
   lookup(@Req() req: AuthenticatedRequest) {

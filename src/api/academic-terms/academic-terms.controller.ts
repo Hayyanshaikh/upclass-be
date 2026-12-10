@@ -67,7 +67,6 @@ export class AcademicTermsController {
     return this.academicTermsService.findAll(schoolId);
   }
 
-  @Permissions(ACADEMIC_TERM_PERMISSIONS.LOOKUP)
   @Get('lookup')
   @ApiOperation({ summary: 'Get academic terms for dropdowns' })
   @ApiOkResponse({ type: LookupResponseDto })

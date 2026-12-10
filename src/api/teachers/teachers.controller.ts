@@ -74,7 +74,6 @@ export class TeachersController {
   }
 
   @Get('lookup')
-  @Permissions(TEACHER_PERMISSIONS.LOOKUP)
   @ApiOperation({ summary: 'Get teachers for dropdown' })
   @ApiOkResponse({ type: LookupResponseDto })
   lookup(@Req() req: AuthenticatedRequest) {

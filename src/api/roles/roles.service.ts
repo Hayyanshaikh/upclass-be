@@ -38,25 +38,12 @@ export class RolesService {
 
   async create(dto: CreateRoleDto, schoolId: string): Promise<RoleResponseDto> {
     try {
-      const lookupPermissions = await this.prisma.permission.findMany({
-        where: { key: { endsWith: '.lookup' } },
-        select: { id: true },
-      });
-
       const role = await this.prisma.role.create({
         data: {
           name: dto.name,
           slug: dto.slug,
           description: dto.description ?? null,
           schoolId,
-          ...(lookupPermissions.length > 0 && {
-            permissions: {
-              createMany: {
-                data: lookupPermissions.map(({ id }) => ({ permissionId: id })),
-                skipDuplicates: true,
-              },
-            },
-          }),
         },
         include: rolePermissionsInclude,
       });

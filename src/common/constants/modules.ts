@@ -1,4 +1,4 @@
-export type ModuleAction = 'View' | 'Create' | 'Edit' | 'Delete' | 'Lookup';
+export type ModuleAction = 'View' | 'Create' | 'Edit' | 'Delete';
 
 export interface ModuleDefinition {
   key: string;
@@ -19,7 +19,6 @@ export const defaultModuleActions: ModuleAction[] = [
   'Create',
   'Edit',
   'Delete',
-  'Lookup',
 ];
 
 // Core modules are always available to every school and are never part of a plan.
@@ -119,13 +118,13 @@ export const permissionGroups: PermissionGroupDefinition[] = [
       {
         key: 'academic_years',
         name: 'Academic Years',
-        actions: ['View', 'Create', 'Edit', 'Delete', 'Lookup'],
+        actions: ['View', 'Create', 'Edit', 'Delete'],
         isCore: true,
       },
       {
         key: 'academic_terms',
         name: 'Academic Terms',
-        actions: ['View', 'Create', 'Delete', 'Lookup'],
+        actions: ['View', 'Create', 'Delete'],
         isCore: true,
       },
       {
