@@ -53,12 +53,21 @@ export class FcmPushService {
 
     const tokens = devices.map((device) => device.token);
 
+    // Data-only on purpose: with a `notification` payload the Firebase SDK in
+    // the service worker displays it itself and our onBackgroundMessage
+    // showNotification runs too, producing two OS notifications per push.
+    const data: Record<string, string> = {
+      title: payload.title,
+      body: payload.body,
+    };
+
+    if (payload.linkUrl) data.linkUrl = payload.linkUrl;
+
     for (let index = 0; index < tokens.length; index += BATCH_SIZE) {
       const batch = tokens.slice(index, index + BATCH_SIZE);
       const response = await messaging.sendEachForMulticast({
         tokens: batch,
-        notification: { title: payload.title, body: payload.body },
-        data: payload.linkUrl ? { linkUrl: payload.linkUrl } : undefined,
+        data,
       });
 
       const invalidTokens = response.responses
