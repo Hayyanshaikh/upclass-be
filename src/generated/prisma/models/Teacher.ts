@@ -871,10 +871,6 @@ export type TeacherUpdateOneRequiredWithoutDocumentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TeacherUpdateToOneWithWhereWithoutDocumentsInput, Prisma.TeacherUpdateWithoutDocumentsInput>, Prisma.TeacherUncheckedUpdateWithoutDocumentsInput>
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type NullableEnumGenderFieldUpdateOperationsInput = {
   set?: $Enums.Gender | null
 }

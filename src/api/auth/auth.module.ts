@@ -14,7 +14,7 @@ import { JwtStrategy } from './strategies/jwt.strategy.ts';
     JwtModule.register({
       secret: process.env.JWT_SECRET,
       signOptions: {
-        expiresIn: '1h',
+        expiresIn: '15m',
       },
     }),
   ],

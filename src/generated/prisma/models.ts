@@ -10,6 +10,7 @@
  */
 export type * from './models/School.ts'
 export type * from './models/User.ts'
+export type * from './models/RefreshToken.ts'
 export type * from './models/Role.ts'
 export type * from './models/Permission.ts'
 export type * from './models/RolePermission.ts'

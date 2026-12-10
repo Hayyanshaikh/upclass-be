@@ -52,6 +52,11 @@ export type School = Prisma.SchoolModel
  */
 export type User = Prisma.UserModel
 /**
+ * Model RefreshToken
+ * 
+ */
+export type RefreshToken = Prisma.RefreshTokenModel
+/**
  * Model Role
  * 
  */

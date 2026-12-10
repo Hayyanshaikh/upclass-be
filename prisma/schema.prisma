@@ -117,11 +117,24 @@ model User {
   roleId                String
   role                  Role           @relation(fields: [roleId], references: [id])
   teachers              Teacher[]
+  refreshTokens         RefreshToken[]
   reviewedLeaveRequests LeaveRequest[] @relation("LeaveRequestReviewer")
   createdAt             DateTime       @default(now())
   updatedAt             DateTime       @updatedAt
   school                School?        @relation(fields: [schoolId], references: [id])
   schoolId              String?
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model Role {

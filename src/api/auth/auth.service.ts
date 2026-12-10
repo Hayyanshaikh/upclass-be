@@ -1,14 +1,22 @@
+import { createHash, randomBytes } from 'node:crypto';
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 
 import { PrismaService } from '../../database/prisma.service.ts';
+import { Prisma } from '../../generated/prisma/client.ts';
 import { LoginDto } from './dto/login.dto.ts';
+import {
+  AuthTokensResponseDto,
+  LogoutResponseDto,
+} from './dto/auth-tokens.dto.ts';
 import {
   LoginResponseDto,
   LoginResponseUserDto,
 } from '../user/dto/user-response.dto.ts';
 import { toSubscriptionSummary } from '../subscriptions/subscription.util.ts';
+
+const REFRESH_TOKEN_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 @Injectable()
 export class AuthService {
@@ -133,6 +141,7 @@ export class AuthService {
       };
 
       const accessToken = await this.jwtService.signAsync(payload);
+      const refreshToken = await this.issueRefreshToken(user.id);
       const subscription = user.school?.subscriptions?.[0] ?? null;
 
       const userReturn: LoginResponseUserDto = {
@@ -163,6 +172,7 @@ export class AuthService {
 
       return {
         accessToken,
+        refreshToken,
         user: userReturn,
       };
     } catch (error) {
@@ -177,5 +187,141 @@ export class AuthService {
         HttpStatus.INTERNAL_SERVER_ERROR,
       );
     }
+  }
+
+  async refresh(refreshToken: string): Promise<AuthTokensResponseDto> {
+    try {
+      const stored = await this.prisma.refreshToken.findUnique({
+        where: { tokenHash: this.hashRefreshToken(refreshToken) },
+        include: {
+          user: {
+            select: {
+              id: true,
+              email: true,
+              isActive: true,
+              roleId: true,
+              schoolId: true,
+              school: { select: { isActive: true } },
+            },
+          },
+        },
+      });
+
+      if (!stored || stored.revokedAt || stored.expiresAt.getTime() <= Date.now()) {
+        if (stored) {
+          await this.prisma.refreshToken.delete({ where: { id: stored.id } });
+        }
+
+        throw new HttpException(
+          'Session expired. Please sign in again.',
+          HttpStatus.UNAUTHORIZED,
+        );
+      }
+
+      const { user } = stored;
+
+      if (!user.isActive) {
+        throw new HttpException('Account is inactive.', HttpStatus.UNAUTHORIZED);
+      }
+
+      if (user.schoolId && !user.school?.isActive) {
+        throw new HttpException(
+          'Your school is inactive.',
+          HttpStatus.UNAUTHORIZED,
+        );
+      }
+
+      const accessToken = await this.jwtService.signAsync({
+        sub: user.id,
+        email: user.email,
+        role: user.roleId,
+        schoolId: user.schoolId ?? '',
+      });
+      const nextRefreshToken = await this.rotateRefreshToken(
+        stored.id,
+        user.id,
+      );
+
+      return {
+        statusCode: HttpStatus.OK,
+        message: 'Session refreshed successfully.',
+        data: { accessToken, refreshToken: nextRefreshToken },
+      };
+    } catch (error) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
+
+      // Two requests rotated the same token; the loser must sign in again.
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw new HttpException(
+          'Session expired. Please sign in again.',
+          HttpStatus.UNAUTHORIZED,
+        );
+      }
+
+      console.error('REFRESH TOKEN ERROR:', error);
+
+      throw new HttpException(
+        { errors: ['An unexpected error occurred.'] },
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
+  }
+
+  async logout(refreshToken: string): Promise<LogoutResponseDto> {
+    await this.prisma.refreshToken.deleteMany({
+      where: { tokenHash: this.hashRefreshToken(refreshToken) },
+    });
+
+    return {
+      statusCode: HttpStatus.OK,
+      message: 'Logged out successfully.',
+      data: null,
+    };
+  }
+
+  private async issueRefreshToken(userId: string): Promise<string> {
+    const token = randomBytes(48).toString('base64url');
+
+    await this.prisma.refreshToken.deleteMany({
+      where: { userId, expiresAt: { lt: new Date() } },
+    });
+    await this.prisma.refreshToken.create({
+      data: {
+        userId,
+        tokenHash: this.hashRefreshToken(token),
+        expiresAt: new Date(Date.now() + REFRESH_TOKEN_TTL_MS),
+      },
+    });
+
+    return token;
+  }
+
+  private async rotateRefreshToken(
+    previousId: string,
+    userId: string,
+  ): Promise<string> {
+    const token = randomBytes(48).toString('base64url');
+
+    await this.prisma.runInTransaction(async (tx) => {
+      await tx.refreshToken.delete({ where: { id: previousId } });
+      await tx.refreshToken.create({
+        data: {
+          userId,
+          tokenHash: this.hashRefreshToken(token),
+          expiresAt: new Date(Date.now() + REFRESH_TOKEN_TTL_MS),
+        },
+      });
+    });
+
+    return token;
+  }
+
+  private hashRefreshToken(token: string): string {
+    return createHash('sha256').update(token).digest('hex');
   }
 }
