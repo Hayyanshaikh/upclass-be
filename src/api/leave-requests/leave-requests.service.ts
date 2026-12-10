@@ -14,6 +14,10 @@ import {
   TeacherAttendanceStatus,
 } from '../../generated/prisma/client.ts';
 import { PrismaService } from '../../database/prisma.service.ts';
+import {
+  CreateNotificationPayload,
+  NotificationsService,
+} from '../notifications/notifications.service.ts';
 import { CreateLeaveRequestDto } from './dto/create-leave-request.dto.ts';
 import { FindLeaveRequestsQueryDto } from './dto/find-leave-requests-query.dto.ts';
 import {
@@ -53,7 +57,10 @@ type PendingLeaveRequest = {
 
 @Injectable()
 export class LeaveRequestsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notificationsService: NotificationsService,
+  ) {}
 
   async create(
     dto: CreateLeaveRequestDto,
@@ -244,6 +251,16 @@ export class LeaveRequestsService {
             include: leaveRequestInclude,
           });
 
+      await this.notifyReviewers(schoolId, userId, {
+        schoolId,
+        type: 'leave_request.created',
+        title: 'New leave request',
+        message: `${this.teacherName(request.teacher)} requested ${
+          request.leavePolicy?.name ?? 'leave'
+        } for ${this.dateRangeLabel(fromDate, toDate)}.`,
+        linkUrl: '/leave-requests',
+      });
+
       return {
         statusCode: HttpStatus.CREATED,
         message: autoApproved
@@ -392,6 +409,19 @@ export class LeaveRequestsService {
         return request;
       });
 
+      await this.notifyTeacher(current.teacherId, {
+        schoolId,
+        type: 'leave_request.approved',
+        title: 'Leave approved',
+        message: `Your ${
+          updated.leavePolicy?.name ?? 'leave'
+        } leave for ${this.dateRangeLabel(
+          current.fromDate,
+          current.toDate,
+        )} was approved.`,
+        linkUrl: '/teacher-leaves',
+      });
+
       return {
         statusCode: HttpStatus.OK,
         message: 'Leave request approved successfully.',
@@ -431,6 +461,19 @@ export class LeaveRequestsService {
         include: leaveRequestInclude,
       });
 
+      await this.notifyTeacher(request.teacherId, {
+        schoolId,
+        type: 'leave_request.rejected',
+        title: 'Leave rejected',
+        message: `Your ${
+          request.leavePolicy?.name ?? 'leave'
+        } leave for ${this.dateRangeLabel(
+          request.fromDate,
+          request.toDate,
+        )} was rejected. Reason: ${reason}.`,
+        linkUrl: '/teacher-leaves',
+      });
+
       return {
         statusCode: HttpStatus.OK,
         message: 'Leave request rejected successfully.',
@@ -459,6 +502,19 @@ export class LeaveRequestsService {
           reviewedAt: new Date(),
         },
         include: leaveRequestInclude,
+      });
+
+      await this.notifyTeacher(request.teacherId, {
+        schoolId,
+        type: 'leave_request.cancelled',
+        title: 'Leave cancelled',
+        message: `Your ${
+          request.leavePolicy?.name ?? 'leave'
+        } leave for ${this.dateRangeLabel(
+          request.fromDate,
+          request.toDate,
+        )} was cancelled by the school admin.`,
+        linkUrl: '/teacher-leaves',
       });
 
       return {
@@ -505,6 +561,19 @@ export class LeaveRequestsService {
           reviewedAt: new Date(),
         },
         include: leaveRequestInclude,
+      });
+
+      await this.notifyReviewers(schoolId, userId, {
+        schoolId,
+        type: 'leave_request.cancelled',
+        title: 'Leave request cancelled',
+        message: `${this.teacherName(request.teacher)} cancelled the ${
+          request.leavePolicy?.name ?? 'leave'
+        } leave request for ${this.dateRangeLabel(
+          request.fromDate,
+          request.toDate,
+        )}.`,
+        linkUrl: '/leave-requests',
       });
 
       return {
@@ -661,6 +730,62 @@ export class LeaveRequestsService {
     const consumedDays = aggregate._sum.totalDays ?? 0;
 
     return Math.max(0, request.leavePolicy.daysPerYear - consumedDays);
+  }
+
+  private teacherName(teacher: {
+    firstName: string;
+    lastName: string | null;
+  }): string {
+    return `${teacher.firstName} ${teacher.lastName ?? ''}`.trim();
+  }
+
+  private dateRangeLabel(fromDate: Date, toDate: Date): string {
+    const from = fromDate.toISOString().slice(0, 10);
+    const to = toDate.toISOString().slice(0, 10);
+
+    return from === to ? from : `${from} to ${to}`;
+  }
+
+  // Best-effort: a notification failure must never fail the leave operation.
+  private async notifyReviewers(
+    schoolId: string,
+    actorUserId: string,
+    payload: CreateNotificationPayload,
+  ): Promise<void> {
+    try {
+      const reviewerIds =
+        await this.notificationsService.leaveReviewerIds(schoolId);
+
+      await this.notificationsService.notify(
+        this.prisma,
+        reviewerIds.filter((id) => id !== actorUserId),
+        payload,
+      );
+    } catch {
+      // Ignored intentionally.
+    }
+  }
+
+  private async notifyTeacher(
+    teacherId: string,
+    payload: CreateNotificationPayload,
+  ): Promise<void> {
+    try {
+      const teacher = await this.prisma.teacher.findUnique({
+        where: { id: teacherId },
+        select: { userId: true },
+      });
+
+      if (!teacher) return;
+
+      await this.notificationsService.notify(
+        this.prisma,
+        [teacher.userId],
+        payload,
+      );
+    } catch {
+      // Ignored intentionally.
+    }
   }
 
   private ensureSchoolContext(schoolId: string): void {

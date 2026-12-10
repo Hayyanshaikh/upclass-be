@@ -79,7 +79,8 @@ export const ModelName = {
   Plan: 'Plan',
   PlanModule: 'PlanModule',
   SchoolSubscription: 'SchoolSubscription',
-  SubscriptionRequest: 'SubscriptionRequest'
+  SubscriptionRequest: 'SubscriptionRequest',
+  Notification: 'Notification'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -560,6 +561,21 @@ export const SubscriptionRequestScalarFieldEnum = {
 } as const
 
 export type SubscriptionRequestScalarFieldEnum = (typeof SubscriptionRequestScalarFieldEnum)[keyof typeof SubscriptionRequestScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  schoolId: 'schoolId',
+  type: 'type',
+  title: 'title',
+  message: 'message',
+  linkUrl: 'linkUrl',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
 export const SortOrder = {

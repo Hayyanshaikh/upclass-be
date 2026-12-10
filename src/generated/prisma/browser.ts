@@ -162,3 +162,8 @@ export type SchoolSubscription = Prisma.SchoolSubscriptionModel
  * 
  */
 export type SubscriptionRequest = Prisma.SubscriptionRequestModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel
