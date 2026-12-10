@@ -191,3 +191,13 @@ export type SubscriptionRequest = Prisma.SubscriptionRequestModel
  * 
  */
 export type Notification = Prisma.NotificationModel
+/**
+ * Model NotificationSetting
+ * 
+ */
+export type NotificationSetting = Prisma.NotificationSettingModel
+/**
+ * Model FcmToken
+ * 
+ */
+export type FcmToken = Prisma.FcmTokenModel

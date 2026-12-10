@@ -80,3 +80,58 @@ export class NotificationMarkAllResponseDto {
   @ApiProperty({ type: NotificationUnreadCountDto })
   data: NotificationUnreadCountDto;
 }
+
+export class NotificationSettingDto {
+  @ApiProperty()
+  id: string;
+
+  @ApiProperty()
+  schoolId: string;
+
+  @ApiProperty()
+  pushEnabled: boolean;
+
+  @ApiProperty()
+  emailEnabled: boolean;
+
+  @ApiProperty()
+  smsEnabled: boolean;
+
+  @ApiProperty()
+  leaveCreated: boolean;
+
+  @ApiProperty()
+  leaveDecision: boolean;
+
+  @ApiProperty()
+  timetableChange: boolean;
+
+  @ApiProperty()
+  attendanceReminder: boolean;
+
+  @ApiProperty()
+  autoAbsentDigest: boolean;
+
+  @ApiProperty()
+  subscriptionExpiry: boolean;
+
+  @ApiProperty()
+  academicTermReminder: boolean;
+
+  @ApiProperty({ type: Date })
+  createdAt: Date;
+
+  @ApiProperty({ type: Date })
+  updatedAt: Date;
+}
+
+export class NotificationSettingResponseDto {
+  @ApiProperty()
+  statusCode: number;
+
+  @ApiProperty()
+  message: string;
+
+  @ApiProperty({ type: NotificationSettingDto, nullable: true })
+  data: NotificationSettingDto | null;
+}

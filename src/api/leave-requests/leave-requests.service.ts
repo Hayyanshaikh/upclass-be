@@ -16,6 +16,7 @@ import {
 import { PrismaService } from '../../database/prisma.service.ts';
 import {
   CreateNotificationPayload,
+  NotificationEvent,
   NotificationsService,
 } from '../notifications/notifications.service.ts';
 import { CreateLeaveRequestDto } from './dto/create-leave-request.dto.ts';
@@ -251,7 +252,7 @@ export class LeaveRequestsService {
             include: leaveRequestInclude,
           });
 
-      await this.notifyReviewers(schoolId, userId, {
+      await this.notifyReviewers('leave_request.created', schoolId, userId, {
         schoolId,
         type: 'leave_request.created',
         title: 'New leave request',
@@ -409,7 +410,7 @@ export class LeaveRequestsService {
         return request;
       });
 
-      await this.notifyTeacher(current.teacherId, {
+      await this.notifyTeacher('leave_request.approved', current.teacherId, {
         schoolId,
         type: 'leave_request.approved',
         title: 'Leave approved',
@@ -461,7 +462,7 @@ export class LeaveRequestsService {
         include: leaveRequestInclude,
       });
 
-      await this.notifyTeacher(request.teacherId, {
+      await this.notifyTeacher('leave_request.rejected', request.teacherId, {
         schoolId,
         type: 'leave_request.rejected',
         title: 'Leave rejected',
@@ -504,7 +505,7 @@ export class LeaveRequestsService {
         include: leaveRequestInclude,
       });
 
-      await this.notifyTeacher(request.teacherId, {
+      await this.notifyTeacher('leave_request.cancelled', request.teacherId, {
         schoolId,
         type: 'leave_request.cancelled',
         title: 'Leave cancelled',
@@ -563,7 +564,7 @@ export class LeaveRequestsService {
         include: leaveRequestInclude,
       });
 
-      await this.notifyReviewers(schoolId, userId, {
+      await this.notifyReviewers('leave_request.cancelled', schoolId, userId, {
         schoolId,
         type: 'leave_request.cancelled',
         title: 'Leave request cancelled',
@@ -748,6 +749,7 @@ export class LeaveRequestsService {
 
   // Best-effort: a notification failure must never fail the leave operation.
   private async notifyReviewers(
+    event: NotificationEvent,
     schoolId: string,
     actorUserId: string,
     payload: CreateNotificationPayload,
@@ -757,7 +759,7 @@ export class LeaveRequestsService {
         await this.notificationsService.leaveReviewerIds(schoolId);
 
       await this.notificationsService.notify(
-        this.prisma,
+        event,
         reviewerIds.filter((id) => id !== actorUserId),
         payload,
       );
@@ -767,6 +769,7 @@ export class LeaveRequestsService {
   }
 
   private async notifyTeacher(
+    event: NotificationEvent,
     teacherId: string,
     payload: CreateNotificationPayload,
   ): Promise<void> {
@@ -778,11 +781,7 @@ export class LeaveRequestsService {
 
       if (!teacher) return;
 
-      await this.notificationsService.notify(
-        this.prisma,
-        [teacher.userId],
-        payload,
-      );
+      await this.notificationsService.notify(event, [teacher.userId], payload);
     } catch {
       // Ignored intentionally.
     }

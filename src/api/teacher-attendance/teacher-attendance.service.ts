@@ -26,6 +26,7 @@ import {
   TeacherAttendanceTeacherDto,
 } from './dto/teacher-attendance-response.dto.ts';
 import type { TeacherAttendanceReportBandStatus } from './dto/teacher-attendance-response.dto.ts';
+import { NotificationsService } from '../notifications/notifications.service.ts';
 
 const SCHOOL_TIME_ZONE = 'Asia/Karachi';
 const LATE_GRACE_MINUTES = 10;
@@ -85,7 +86,10 @@ type ReportAccumulator = {
 
 @Injectable()
 export class TeacherAttendanceService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notificationsService: NotificationsService,
+  ) {}
 
   async findToday(
     userId: string,
@@ -504,6 +508,7 @@ export class TeacherAttendanceService {
             teacher.joiningDate ?? teacher.createdAt,
           ),
         }));
+        let schoolCreated = 0;
 
         for (
           const cursor = new Date(windowStart);
@@ -533,9 +538,18 @@ export class TeacherAttendanceService {
               skipDuplicates: true,
             });
             created += result.count;
+            schoolCreated += result.count;
           }
 
           days += 1;
+        }
+
+        if (schoolCreated > 0) {
+          await this.notifyAutoAbsentDigest(
+            school.id,
+            schoolCreated,
+            today,
+          );
         }
       }
 
@@ -550,6 +564,40 @@ export class TeacherAttendanceService {
       throw new InternalServerErrorException(
         'Failed to generate auto-absent records.',
       );
+    }
+  }
+
+  // Best-effort: digest failures must never fail the auto-absent run.
+  private async notifyAutoAbsentDigest(
+    schoolId: string,
+    count: number,
+    date: Date,
+  ): Promise<void> {
+    try {
+      const administrators =
+        await this.notificationsService.usersWithPermission(
+          schoolId,
+          'teacher_attendance.view',
+        );
+
+      if (administrators.length === 0) return;
+
+      await this.notificationsService.notify(
+        'attendance.auto_absent',
+        administrators,
+        {
+          schoolId,
+          type: 'attendance.auto_absent',
+          title: 'Attendance auto-marked absent',
+          message: `${count} teacher attendance record${
+            count === 1 ? ' was' : 's were'
+          } auto-marked absent.`,
+          linkUrl: '/teacher-attendance',
+        },
+        { dedupeKey: `auto_absent:${schoolId}:${this.utcDateKey(date)}` },
+      );
+    } catch {
+      // Ignored intentionally.
     }
   }
 

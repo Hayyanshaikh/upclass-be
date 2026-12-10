@@ -36,6 +36,10 @@ import {
   SubscriptionRequestResponseDto,
   SubscriptionRequestsResponseDto,
 } from './dto/subscription-response.dto.ts';
+import {
+  NotificationEvent,
+  NotificationsService,
+} from '../notifications/notifications.service.ts';
 
 const subscriptionInclude = {
   plan: { include: { modules: { include: { module: true } } } },
@@ -66,7 +70,10 @@ type RequestWithRelations = Prisma.SubscriptionRequestGetPayload<{
 
 @Injectable()
 export class SubscriptionsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notificationsService: NotificationsService,
+  ) {}
 
   async myPlan(schoolId: string): Promise<MyPlanResponseDto> {
     const id = this.requireSchoolId(schoolId);
@@ -129,6 +136,24 @@ export class SubscriptionsService {
         request.requestedById,
         request.reviewedById,
       ]);
+
+      try {
+        const superAdmins = await this.notificationsService.superAdminUserIds();
+
+        await this.notificationsService.notify(
+          'subscription.requested',
+          superAdmins,
+          {
+            schoolId: null,
+            type: 'subscription.requested',
+            title: 'New subscription request',
+            message: `${request.school.name} requested the ${request.plan.name} plan.`,
+            linkUrl: '/subscription-requests',
+          },
+        );
+      } catch {
+        // Ignored intentionally.
+      }
 
       return {
         data: this.toRequestData(request, names),
@@ -249,7 +274,19 @@ export class SubscriptionsService {
       );
     });
 
-    return this.loadReviewedRequest(id, 'Subscription request approved successfully.');
+    const response = await this.loadReviewedRequest(
+      id,
+      'Subscription request approved successfully.',
+    );
+
+    await this.notifySchoolAdmins(
+      request.schoolId,
+      'subscription.approved',
+      'Subscription approved',
+      `Your ${request.plan.name} plan is now active.`,
+    );
+
+    return response;
   }
 
   async rejectRequest(
@@ -257,7 +294,8 @@ export class SubscriptionsService {
     reviewerId: string,
     dto: ReviewSubscriptionRequestDto,
   ): Promise<SubscriptionRequestResponseDto> {
-    await this.loadPendingRequest(id);
+    const request = await this.loadPendingRequest(id);
+    const reviewNote = dto.reviewNote?.trim() ?? null;
 
     await this.prisma.subscriptionRequest.update({
       where: { id },
@@ -265,11 +303,25 @@ export class SubscriptionsService {
         status: SubscriptionRequestStatus.REJECTED,
         reviewedById: reviewerId,
         reviewedAt: new Date(),
-        reviewNote: dto.reviewNote?.trim() ?? null,
+        reviewNote,
       },
     });
 
-    return this.loadReviewedRequest(id, 'Subscription request rejected.');
+    const response = await this.loadReviewedRequest(
+      id,
+      'Subscription request rejected.',
+    );
+
+    await this.notifySchoolAdmins(
+      request.schoolId,
+      'subscription.rejected',
+      'Subscription request rejected',
+      `Your request for the ${request.plan.name} plan was rejected.${
+        reviewNote ? ` Reason: ${reviewNote}.` : ''
+      }`,
+    );
+
+    return response;
   }
 
   async assign(
@@ -352,6 +404,13 @@ export class SubscriptionsService {
 
         return subscription;
       });
+
+      await this.notifySchoolAdmins(
+        schoolId,
+        'subscription.assigned',
+        'Subscription updated',
+        `Your subscription has been updated to the ${plan.name} plan.`,
+      );
 
       return {
         data: {
@@ -447,6 +506,31 @@ export class SubscriptionsService {
         })),
         skipDuplicates: true,
       });
+    }
+  }
+
+  // Best-effort: a notification failure must never fail the subscription flow.
+  private async notifySchoolAdmins(
+    schoolId: string,
+    event: NotificationEvent,
+    title: string,
+    message: string,
+  ): Promise<void> {
+    try {
+      const administrators = await this.notificationsService.usersWithPermission(
+        schoolId,
+        'subscriptions.view',
+      );
+
+      await this.notificationsService.notify(event, administrators, {
+        schoolId,
+        type: event,
+        title,
+        message,
+        linkUrl: '/my-plan',
+      });
+    } catch {
+      // Ignored intentionally.
     }
   }
 

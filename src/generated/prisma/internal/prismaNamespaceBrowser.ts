@@ -80,7 +80,9 @@ export const ModelName = {
   PlanModule: 'PlanModule',
   SchoolSubscription: 'SchoolSubscription',
   SubscriptionRequest: 'SubscriptionRequest',
-  Notification: 'Notification'
+  Notification: 'Notification',
+  NotificationSetting: 'NotificationSetting',
+  FcmToken: 'FcmToken'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -572,10 +574,43 @@ export const NotificationScalarFieldEnum = {
   message: 'message',
   linkUrl: 'linkUrl',
   readAt: 'readAt',
+  dedupeKey: 'dedupeKey',
   createdAt: 'createdAt'
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const NotificationSettingScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  pushEnabled: 'pushEnabled',
+  emailEnabled: 'emailEnabled',
+  smsEnabled: 'smsEnabled',
+  leaveCreated: 'leaveCreated',
+  leaveDecision: 'leaveDecision',
+  timetableChange: 'timetableChange',
+  attendanceReminder: 'attendanceReminder',
+  autoAbsentDigest: 'autoAbsentDigest',
+  subscriptionExpiry: 'subscriptionExpiry',
+  academicTermReminder: 'academicTermReminder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotificationSettingScalarFieldEnum = (typeof NotificationSettingScalarFieldEnum)[keyof typeof NotificationSettingScalarFieldEnum]
+
+
+export const FcmTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  token: 'token',
+  userAgent: 'userAgent',
+  lastSeenAt: 'lastSeenAt',
+  createdAt: 'createdAt'
+} as const
+
+export type FcmTokenScalarFieldEnum = (typeof FcmTokenScalarFieldEnum)[keyof typeof FcmTokenScalarFieldEnum]
 
 
 export const SortOrder = {

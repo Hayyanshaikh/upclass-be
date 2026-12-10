@@ -100,6 +100,7 @@ model School {
   leavePolicySetting   LeavePolicySetting?
   leaveRequests        LeaveRequest[]
   notifications        Notification[]
+  notificationSetting  NotificationSetting?
   subscriptions        SchoolSubscription[]
   subscriptionRequests SubscriptionRequest[]
   createdAt            DateTime              @default(now())
@@ -121,6 +122,7 @@ model User {
   refreshTokens         RefreshToken[]
   reviewedLeaveRequests LeaveRequest[] @relation("LeaveRequestReviewer")
   notifications         Notification[]
+  fcmTokens             FcmToken[]
   createdAt             DateTime       @default(now())
   updatedAt             DateTime       @updatedAt
   school                School?        @relation(fields: [schoolId], references: [id])
@@ -709,8 +711,40 @@ model Notification {
   message   String
   linkUrl   String?
   readAt    DateTime?
+  dedupeKey String?
   createdAt DateTime  @default(now())
 
+  @@unique([userId, dedupeKey])
   @@index([userId, readAt])
   @@index([userId, createdAt])
+}
+
+model NotificationSetting {
+  id                   String   @id @default(cuid())
+  schoolId             String   @unique
+  school               School   @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  pushEnabled          Boolean  @default(true)
+  emailEnabled         Boolean  @default(false)
+  smsEnabled           Boolean  @default(false)
+  leaveCreated         Boolean  @default(true)
+  leaveDecision        Boolean  @default(true)
+  timetableChange      Boolean  @default(true)
+  attendanceReminder   Boolean  @default(true)
+  autoAbsentDigest     Boolean  @default(true)
+  subscriptionExpiry   Boolean  @default(true)
+  academicTermReminder Boolean  @default(true)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model FcmToken {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token      String   @unique
+  userAgent  String?
+  lastSeenAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
 }
