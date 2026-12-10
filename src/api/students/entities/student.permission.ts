@@ -3,5 +3,4 @@ export const STUDENT_PERMISSIONS = {
   VIEW: 'students.view',
   EDIT: 'students.edit',
   DELETE: 'students.delete',
-  LOOKUP: 'students.lookup',
 } as const;

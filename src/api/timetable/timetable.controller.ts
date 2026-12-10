@@ -91,7 +91,6 @@ export class TimetableController {
     return this.timetableService.checkTeacherAvailability(query, schoolId);
   }
 
-  @Permissions(TIMETABLE_PERMISSIONS.LOOKUP)
   @Get('class-sections')
   @ApiOperation({ summary: 'List class section options for timetable' })
   @ApiOkResponse({

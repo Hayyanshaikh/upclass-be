@@ -7,35 +7,30 @@ export const rolePermissions: Record<string, string[]> = {
     'schools.create',
     'schools.edit',
     'schools.delete',
-    'schools.lookup',
 
     // Users
     'users.view',
     'users.create',
     'users.edit',
     'users.delete',
-    'users.lookup',
 
     // Roles
     'roles.view',
     'roles.create',
     'roles.edit',
     'roles.delete',
-    'roles.lookup',
 
     // Plans
     'plans.view',
     'plans.create',
     'plans.edit',
     'plans.delete',
-    'plans.lookup',
 
     // Subscriptions
     'subscriptions.view',
     'subscriptions.create',
     'subscriptions.edit',
     'subscriptions.delete',
-    'subscriptions.lookup',
   ],
 
   school_admin: [
@@ -43,62 +38,53 @@ export const rolePermissions: Record<string, string[]> = {
 
     // Schools
     'schools.edit',
-    'schools.lookup',
 
     // Students
     'students.view',
     'students.create',
     'students.edit',
     'students.delete',
-    'students.lookup',
 
     // Teachers
     'teachers.view',
     'teachers.create',
     'teachers.edit',
     'teachers.delete',
-    'teachers.lookup',
 
     // Parents
     // 'parents.view',
     // 'parents.create',
     // 'parents.edit',
     // 'parents.delete',
-    // 'parents.lookup',
 
     // Subjects
     'subjects.view',
     'subjects.create',
     'subjects.edit',
     'subjects.delete',
-    'subjects.lookup',
 
     // Classes
     'classes.view',
     'classes.create',
     'classes.edit',
     'classes.delete',
-    'classes.lookup',
 
     // Sections
     'sections.view',
     'sections.create',
     'sections.edit',
     'sections.delete',
-    'sections.lookup',
 
     // Academic Years
     'academic_years.view',
     'academic_years.create',
     'academic_years.edit',
     'academic_years.delete',
-    'academic_years.lookup',
 
     // Academic Terms
     'academic_terms.view',
     'academic_terms.create',
     'academic_terms.delete',
-    'academic_terms.lookup',
 
     // Academic Year Terms
     'academic_year_terms.view',
@@ -134,7 +120,6 @@ export const rolePermissions: Record<string, string[]> = {
     'timetable.create',
     'timetable.edit',
     'timetable.delete',
-    'timetable.lookup',
 
     // Exams & Results
     'exams_results.view',
@@ -183,7 +168,6 @@ export const rolePermissions: Record<string, string[]> = {
     'users.create',
     'users.edit',
     'users.delete',
-    'users.lookup',
 
     // Roles
     'roles.view',
@@ -198,7 +182,6 @@ export const rolePermissions: Record<string, string[]> = {
     // Subscription
     'subscriptions.view',
     'subscriptions.create',
-    'plans.lookup',
   ],
 
   // admin: [
@@ -208,42 +191,35 @@ export const rolePermissions: Record<string, string[]> = {
   //   'students.create',
   //   'students.edit',
   //   'students.delete',
-  //   'students.lookup',
 
   //   'teachers.view',
   //   'teachers.create',
   //   'teachers.edit',
   //   'teachers.delete',
-  //   'teachers.lookup',
 
   //   'parents.view',
   //   'parents.create',
   //   'parents.edit',
   //   'parents.delete',
-  //   'parents.lookup',
 
   //   'subjects.view',
   //   'subjects.create',
   //   'subjects.edit',
   //   'subjects.delete',
-  //   'subjects.lookup',
 
   //   'classes.view',
   //   'classes.create',
   //   'classes.edit',
   //   'classes.delete',
-  //   'classes.lookup',
 
   //   'academic_years.view',
   //   'academic_years.create',
   //   'academic_years.edit',
   //   'academic_years.delete',
-  //   'academic_years.lookup',
 
   //   'academic_terms.view',
   //   'academic_terms.create',
   //   'academic_terms.delete',
-  //   'academic_terms.lookup',
 
   //   'academic_year_terms.view',
   //   'academic_year_terms.create',
@@ -263,7 +239,6 @@ export const rolePermissions: Record<string, string[]> = {
   //   'timetable.view',
   //   'timetable.create',
   //   'timetable.edit',
-  //   'timetable.lookup',
 
   //   'exams_results.view',
   //   'exams_results.create',
@@ -311,16 +286,8 @@ export const rolePermissions: Record<string, string[]> = {
     'dashboard.view',
 
     'students.view',
-    'students.lookup',
 
-    'teachers.lookup',
-    // 'parents.lookup',
-    'subjects.lookup',
-    'classes.lookup',
-    'sections.lookup',
-    'academic_years.lookup',
-    'academic_terms.lookup',
-    'timetable.lookup',
+    // 'parents.view',
 
     'periods.view',
 
@@ -343,23 +310,12 @@ export const rolePermissions: Record<string, string[]> = {
     'teacher_leaves.create',
     'teacher_leaves.edit',
     'teacher_leaves.delete',
-
-    'users.lookup',
   ],
 
   // parent: [
-  //   'users.lookup',
   //   'dashboard.view',
 
   //   'students.view',
-  //   'students.lookup',
-
-  //   'teachers.lookup',
-  //   'subjects.lookup',
-  //   'classes.lookup',
-  //   'academic_years.lookup',
-  //   'academic_terms.lookup',
-  //   'timetable.lookup',
 
   //   'student_attendance.view',
   //   'timetable.view',
@@ -372,18 +328,10 @@ export const rolePermissions: Record<string, string[]> = {
   // student: [
   //   'dashboard.view',
 
-  //   'teachers.lookup',
-  //   'subjects.lookup',
-  //   'classes.lookup',
-  //   'academic_years.lookup',
-  //   'academic_terms.lookup',
-  //   'timetable.lookup',
-
   //   'student_attendance.view',
   //   'timetable.view',
   //   'exams_results.view',
   //   'fees.view',
   //   'notices.view',
-  //   'users.lookup',
   // ],
 };

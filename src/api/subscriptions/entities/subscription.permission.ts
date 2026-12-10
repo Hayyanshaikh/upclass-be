@@ -3,5 +3,4 @@ export const SUBSCRIPTION_PERMISSIONS = {
   VIEW: 'subscriptions.view',
   EDIT: 'subscriptions.edit',
   DELETE: 'subscriptions.delete',
-  LOOKUP: 'subscriptions.lookup',
 } as const;

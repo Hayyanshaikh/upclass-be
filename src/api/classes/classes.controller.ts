@@ -73,7 +73,6 @@ export class ClassesController {
   }
 
   @Get('lookup')
-  @Permissions(CLASS_PERMISSIONS.LOOKUP)
   @ApiOperation({ summary: 'Get classes for dropdown' })
   @ApiOkResponse({ type: LookupResponseDto })
   lookup(@Req() req: AuthenticatedRequest) {
@@ -82,7 +81,6 @@ export class ClassesController {
   }
 
   @Get('class-sections')
-  @Permissions(CLASS_PERMISSIONS.LOOKUP)
   @ApiOperation({ summary: 'Get sections of a class for dropdown' })
   @ApiQuery({ name: 'classId', required: true })
   @ApiOkResponse({ type: LookupResponseDto })

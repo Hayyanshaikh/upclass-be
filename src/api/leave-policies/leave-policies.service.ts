@@ -15,6 +15,7 @@ import {
   LeavePoliciesResponseDto,
   LeavePolicyFindOneResponseDto,
 } from './dto/leave-policies-response.dto.ts';
+import { LookupResponseDto } from '../../common/dto/lookup-response.dto.ts';
 
 @Injectable()
 export class LeavePoliciesService {
@@ -102,6 +103,32 @@ export class LeavePoliciesService {
       if (error instanceof HttpException) throw error;
       throw new InternalServerErrorException(
         'Failed to retrieve leave policies.',
+      );
+    }
+  }
+
+  async lookup(schoolId: string): Promise<LookupResponseDto> {
+    try {
+      if (!schoolId?.trim()) {
+        throw new BadRequestException('School context is required.');
+      }
+
+      const leavePolicies = await this.prisma.leavePolicy.findMany({
+        where: { schoolId },
+        select: { id: true, name: true },
+        orderBy: [{ name: 'asc' }, { id: 'asc' }],
+      });
+
+      return {
+        data: leavePolicies,
+        total: leavePolicies.length,
+        message: 'Leave policy options retrieved successfully.',
+        statusCode: HttpStatus.OK,
+      };
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw new InternalServerErrorException(
+        'Failed to retrieve leave policy options.',
       );
     }
   }

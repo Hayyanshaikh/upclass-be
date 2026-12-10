@@ -31,6 +31,7 @@ import { PermissionsGuard } from '../auth/guards/permissions.guard.ts';
 import type { AuthenticatedRequest } from '../auth/interfaces/authenticated-request.interface.ts';
 import { Permissions } from '../auth/decorators/permissions.decorator.ts';
 import { LEAVE_POLICY_PERMISSIONS } from './entities/leave-policy.permission.ts';
+import { LookupResponseDto } from '../../common/dto/lookup-response.dto.ts';
 
 @ApiTags('Leave Policies')
 @ApiBearerAuth()
@@ -66,6 +67,14 @@ export class LeavePoliciesController {
   findAll(@Req() req: AuthenticatedRequest): Promise<LeavePoliciesResponseDto> {
     const schoolId = req.headers['schoolid'] as string;
     return this.leavePoliciesService.findAll(schoolId);
+  }
+
+  @Get('lookup')
+  @ApiOperation({ summary: 'Get leave policies for dropdown' })
+  @ApiOkResponse({ type: LookupResponseDto })
+  lookup(@Req() req: AuthenticatedRequest): Promise<LookupResponseDto> {
+    const schoolId = req.headers['schoolid'] as string;
+    return this.leavePoliciesService.lookup(schoolId);
   }
 
   @Permissions(LEAVE_POLICY_PERMISSIONS.VIEW)

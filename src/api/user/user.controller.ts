@@ -128,7 +128,6 @@ export class UserController {
   }
 
   @Get(':id')
-  @Permissions(USER_PERMISSIONS.LOOKUP)
   @ApiOperation({ summary: 'Get a user by ID' })
   @ApiOkResponse({
     description: 'User retrieved successfully',

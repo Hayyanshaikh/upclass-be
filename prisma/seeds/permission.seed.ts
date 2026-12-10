@@ -18,7 +18,7 @@ const permissionDefinitions = permissionGroups.flatMap((group, groupIndex) =>
 );
 
 export async function seedPermissions() {
-  return prisma.$transaction(
+  const permissions = await prisma.$transaction(
     permissionDefinitions.map((permission) =>
       prisma.permission.upsert({
         where: { key: permission.key },
@@ -31,4 +31,10 @@ export async function seedPermissions() {
       timeout: 60000,
     },
   );
+
+  await prisma.permission.deleteMany({
+    where: { key: { endsWith: '.lookup' } },
+  });
+
+  return permissions;
 }

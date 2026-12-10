@@ -108,6 +108,25 @@ export class LeaveRequestsService {
         throw new BadRequestException('Half day leave must be for one date.');
       }
 
+      const overlapping = await this.prisma.leaveRequest.findFirst({
+        where: {
+          schoolId,
+          teacherId: teacher.id,
+          status: {
+            in: [LeaveRequestStatus.APPROVED, LeaveRequestStatus.PENDING],
+          },
+          fromDate: { lte: toDate },
+          toDate: { gte: fromDate },
+        },
+        select: { id: true },
+      });
+
+      if (overlapping) {
+        throw new BadRequestException(
+          'Leave is already requested for one or more of the selected dates.',
+        );
+      }
+
       const totalDays = isHalfDay
         ? 0.5
         : this.daysBetween(fromDate, toDate);
@@ -156,33 +175,80 @@ export class LeaveRequestsService {
         throw new BadRequestException('Reason is required.');
       }
 
-      const request = await this.prisma.leaveRequest.create({
-        data: {
-          schoolId,
-          teacherId: teacher.id,
-          leavePolicyId: leavePolicy.id,
-          substituteTeacherId: dto.substituteTeacherId ?? null,
-          fromDate,
-          toDate,
-          totalDays,
-          isHalfDay,
-          reason,
-          contactDuringLeave: dto.contactDuringLeave?.trim() || null,
-          attachments: dto.attachments?.length
-            ? {
-                create: dto.attachments.map((attachment) => ({
-                  name: attachment.name.trim(),
-                  url: attachment.url.trim(),
-                })),
-              }
-            : undefined,
-        },
-        include: leaveRequestInclude,
+      const policySettings = await this.prisma.leavePolicySetting.findUnique({
+        where: { schoolId },
+        select: { approvalRequired: true },
       });
+      const autoApproved = policySettings?.approvalRequired === false;
+
+      const requestData = {
+        schoolId,
+        teacherId: teacher.id,
+        leavePolicyId: leavePolicy.id,
+        substituteTeacherId: dto.substituteTeacherId ?? null,
+        fromDate,
+        toDate,
+        totalDays,
+        isHalfDay,
+        reason,
+        contactDuringLeave: dto.contactDuringLeave?.trim() || null,
+        attachments: dto.attachments?.length
+          ? {
+              create: dto.attachments.map((attachment) => ({
+                name: attachment.name.trim(),
+                url: attachment.url.trim(),
+              })),
+            }
+          : undefined,
+      };
+
+      const request = autoApproved
+        ? await this.prisma.runInTransaction(async (tx) => {
+            const created = await tx.leaveRequest.create({
+              data: {
+                ...requestData,
+                status: LeaveRequestStatus.APPROVED,
+                reviewedAt: new Date(),
+              },
+              include: leaveRequestInclude,
+            });
+
+            for (const date of this.enumerateDates(fromDate, toDate)) {
+              await tx.teacherAttendance.upsert({
+                where: {
+                  teacherId_date: { teacherId: teacher.id, date },
+                },
+                update: {
+                  status: TeacherAttendanceStatus.LEAVE,
+                  source: TeacherAttendanceSource.LEAVE_REQUEST,
+                  checkIn: null,
+                  checkOut: null,
+                  lateMinutes: null,
+                  remarks: 'Approved leave request',
+                },
+                create: {
+                  schoolId,
+                  teacherId: teacher.id,
+                  date,
+                  status: TeacherAttendanceStatus.LEAVE,
+                  source: TeacherAttendanceSource.LEAVE_REQUEST,
+                  remarks: 'Approved leave request',
+                },
+              });
+            }
+
+            return created;
+          })
+        : await this.prisma.leaveRequest.create({
+            data: requestData,
+            include: leaveRequestInclude,
+          });
 
       return {
         statusCode: HttpStatus.CREATED,
-        message: 'Leave request submitted successfully.',
+        message: autoApproved
+          ? 'Leave request was approved automatically.'
+          : 'Leave request submitted successfully.',
         data: request,
       };
     } catch (error) {

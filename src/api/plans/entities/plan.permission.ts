@@ -3,5 +3,4 @@ export const PLAN_PERMISSIONS = {
   VIEW: 'plans.view',
   EDIT: 'plans.edit',
   DELETE: 'plans.delete',
-  LOOKUP: 'plans.lookup',
 } as const;

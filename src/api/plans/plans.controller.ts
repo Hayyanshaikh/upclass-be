@@ -66,7 +66,6 @@ export class PlansController {
     return this.plansService.findAll(query);
   }
 
-  @Permissions(PLAN_PERMISSIONS.LOOKUP)
   @Get('lookup')
   @ApiOperation({ summary: 'Get plans for dropdown' })
   @ApiOkResponse({ type: PlanLookupResponseDto })
@@ -74,7 +73,6 @@ export class PlansController {
     return this.plansService.lookup(Boolean(req.user.schoolId));
   }
 
-  @Permissions(PLAN_PERMISSIONS.LOOKUP)
   @Get('modules')
   @ApiOperation({ summary: 'Get sellable modules for plan selection' })
   @ApiOkResponse({ type: ModuleCatalogResponseDto })
