@@ -28,6 +28,7 @@ import {
 import * as bcrypt from 'bcrypt';
 import { SchoolDefaultsService } from './school-defaults.service.ts';
 import { CloudinaryService } from '../cloudinary/cloudinary.service.ts';
+import { NotificationsService } from '../notifications/notifications.service.ts';
 
 const latestSubscriptionInclude = {
   where: { status: { not: SubscriptionStatus.CANCELLED } },
@@ -44,6 +45,7 @@ export class SchoolsService {
     private readonly prisma: PrismaService,
     private readonly schoolDefaultsService: SchoolDefaultsService,
     private readonly cloudinary: CloudinaryService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async create(dto: CreateSchoolDto): Promise<SchoolFindOneResponseDto> {
@@ -189,6 +191,20 @@ export class SchoolsService {
 
         return school;
       });
+
+      try {
+        const superAdmins = await this.notificationsService.superAdminUserIds();
+
+        await this.notificationsService.notify('school.created', superAdmins, {
+          schoolId: null,
+          type: 'school.created',
+          title: 'New school registered',
+          message: `${result.name} has been registered on Upclass.`,
+          linkUrl: '/schools',
+        });
+      } catch {
+        // Ignored intentionally.
+      }
 
       return {
         statusCode: HttpStatus.CREATED,

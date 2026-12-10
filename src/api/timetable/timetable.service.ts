@@ -24,10 +24,17 @@ import {
 import { TimetableClassSectionsResponseDto } from './dto/class-sections-response.dto.ts';
 import { CheckTeacherAvailabilityQueryDto } from './dto/check-teacher-availability-query.dto.ts';
 import { CheckTeacherAvailabilityResponseDto } from './dto/check-teacher-availability-response.dto.ts';
+import {
+  NotificationEvent,
+  NotificationsService,
+} from '../notifications/notifications.service.ts';
 
 @Injectable()
 export class TimetableService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notificationsService: NotificationsService,
+  ) {}
 
   async create(
     dto: CreateTimetableEntryDto,
@@ -59,6 +66,18 @@ export class TimetableService {
           teacherId: dto.teacherId.trim(),
         },
       });
+
+      const label = await this.entryLabel(entry.id);
+
+      if (label) {
+        await this.notifyEntryTeacher(
+          'timetable.created',
+          label.teacherId,
+          label.schoolId,
+          'New class assigned',
+          `You have a new class: ${label.subject} for ${label.className} on ${label.day} (${label.period}).`,
+        );
+      }
 
       return {
         statusCode: HttpStatus.CREATED,
@@ -219,6 +238,7 @@ export class TimetableService {
           academicTermId: true,
           periodId: true,
           day: true,
+          teacherId: true,
         },
       });
 
@@ -251,6 +271,30 @@ export class TimetableService {
         },
       });
 
+      const label = await this.entryLabel(entry.id);
+
+      if (label) {
+        if (label.teacherId !== current.teacherId) {
+          await this.notifyEntryTeacher(
+            'timetable.updated',
+            current.teacherId,
+            label.schoolId,
+            'Class removed from your timetable',
+            `${label.subject} for ${label.className} on ${label.day} (${label.period}) was reassigned to another teacher.`,
+          );
+        }
+
+        await this.notifyEntryTeacher(
+          'timetable.updated',
+          label.teacherId,
+          label.schoolId,
+          'Timetable updated',
+          label.teacherId === current.teacherId
+            ? `Your class ${label.subject} for ${label.className} on ${label.day} (${label.period}) was updated.`
+            : `You now have ${label.subject} for ${label.className} on ${label.day} (${label.period}).`,
+        );
+      }
+
       return {
         statusCode: HttpStatus.OK,
         message: 'Timetable entry updated successfully.',
@@ -278,9 +322,76 @@ export class TimetableService {
         );
       }
 
+      const label = await this.entryLabel(id);
+
       await this.prisma.timetableEntry.delete({ where: { id } });
+
+      if (label) {
+        await this.notifyEntryTeacher(
+          'timetable.removed',
+          label.teacherId,
+          label.schoolId,
+          'Class removed from your timetable',
+          `${label.subject} for ${label.className} on ${label.day} (${label.period}) was removed.`,
+        );
+      }
     } catch (error) {
       this.handlePrismaError(error, id);
+    }
+  }
+
+  private async entryLabel(entryId: string) {
+    const entry = await this.prisma.timetableEntry.findUnique({
+      where: { id: entryId },
+      include: {
+        classSection: {
+          select: {
+            class: { select: { name: true } },
+            section: { select: { name: true } },
+          },
+        },
+        subject: { select: { name: true } },
+        period: { select: { name: true } },
+      },
+    });
+
+    if (!entry) return null;
+
+    return {
+      schoolId: entry.schoolId,
+      teacherId: entry.teacherId,
+      className: `${entry.classSection.class.name} - ${entry.classSection.section.name}`,
+      subject: entry.subject.name,
+      period: entry.period.name,
+      day: `${entry.day.charAt(0)}${entry.day.slice(1).toLowerCase()}`,
+    };
+  }
+
+  // Best-effort: a notification failure must never fail the timetable change.
+  private async notifyEntryTeacher(
+    event: NotificationEvent,
+    teacherId: string,
+    schoolId: string,
+    title: string,
+    message: string,
+  ): Promise<void> {
+    try {
+      const teacher = await this.prisma.teacher.findUnique({
+        where: { id: teacherId },
+        select: { userId: true },
+      });
+
+      if (!teacher) return;
+
+      await this.notificationsService.notify(event, [teacher.userId], {
+        schoolId,
+        type: event,
+        title,
+        message,
+        linkUrl: '/timetable',
+      });
+    } catch {
+      // Ignored intentionally.
     }
   }
 

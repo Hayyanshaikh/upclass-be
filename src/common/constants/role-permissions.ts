@@ -163,6 +163,10 @@ export const rolePermissions: Record<string, string[]> = {
     'leave_policy_settings.view',
     'leave_policy_settings.edit',
 
+    // Notification settings
+    'notification_settings.view',
+    'notification_settings.edit',
+
     // Users
     'users.view',
     'users.create',

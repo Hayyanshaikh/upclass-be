@@ -26,6 +26,7 @@ import { SchoolsModule } from './api/schools/schools.module.js';
 import { PlansModule } from './api/plans/plans.module.ts';
 import { SubscriptionsModule } from './api/subscriptions/subscriptions.module.ts';
 import { DashboardModule } from './api/dashboard/dashboard.module.ts';
+import { NotificationsModule } from './api/notifications/notifications.module.ts';
 
 @Module({
   imports: [
@@ -56,6 +57,7 @@ import { DashboardModule } from './api/dashboard/dashboard.module.ts';
     PlansModule,
     SubscriptionsModule,
     DashboardModule,
+    NotificationsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -180,6 +180,12 @@ export const permissionGroups: PermissionGroupDefinition[] = [
         isCore: true,
       },
       {
+        key: 'notification_settings',
+        name: 'Notification Settings',
+        actions: ['View', 'Edit'],
+        isCore: true,
+      },
+      {
         key: 'leave_requests',
         name: 'Leave Requests',
         icon: 'LuCalendarDays',
