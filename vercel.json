@@ -2,6 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nestjs",
   "buildCommand": "npm run build",
+  "crons": [
+    {
+      "path": "/api/teacher-attendance/auto-absent",
+      "schedule": "20 19 * * *"
+    }
+  ],
   "git": {
     "deploymentEnabled": {
       "*": false,

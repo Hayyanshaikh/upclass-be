@@ -165,3 +165,25 @@ export class TeacherAttendanceReportResponseDto {
   @ApiPropertyOptional()
   warning?: string;
 }
+
+export class TeacherAttendanceAutoAbsentDataDto {
+  @ApiProperty({ description: 'Absent records created by this run' })
+  created: number;
+
+  @ApiProperty({ description: 'Working days processed across schools' })
+  days: number;
+
+  @ApiProperty({ description: 'Schools processed' })
+  schools: number;
+}
+
+export class TeacherAttendanceAutoAbsentResponseDto {
+  @ApiProperty()
+  statusCode: number;
+
+  @ApiProperty()
+  message: string;
+
+  @ApiProperty({ type: TeacherAttendanceAutoAbsentDataDto })
+  data: TeacherAttendanceAutoAbsentDataDto;
+}

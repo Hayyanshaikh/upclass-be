@@ -19,6 +19,7 @@ import type { ReportBand } from './dto/report-teacher-attendance-query.dto.ts';
 import { UpdateTeacherAttendanceDto } from './dto/update-teacher-attendance.dto.ts';
 import {
   MarkAttendanceTodayResponseDto,
+  TeacherAttendanceAutoAbsentResponseDto,
   TeacherAttendanceFindOneResponseDto,
   TeacherAttendanceListResponseDto,
   TeacherAttendanceReportResponseDto,
@@ -29,6 +30,24 @@ import type { TeacherAttendanceReportBandStatus } from './dto/teacher-attendance
 const SCHOOL_TIME_ZONE = 'Asia/Karachi';
 const LATE_GRACE_MINUTES = 10;
 const DEFAULT_OPENING_TIME = '08:00';
+const AUTO_ABSENT_BACKFILL_DAYS = 31;
+const WEEKDAY_NAMES = [
+  'SUNDAY',
+  'MONDAY',
+  'TUESDAY',
+  'WEDNESDAY',
+  'THURSDAY',
+  'FRIDAY',
+  'SATURDAY',
+] as const;
+const DEFAULT_WORKING_DAYS = [
+  'MONDAY',
+  'TUESDAY',
+  'WEDNESDAY',
+  'THURSDAY',
+  'FRIDAY',
+  'SATURDAY',
+];
 
 const teacherSelect = {
   id: true,
@@ -309,50 +328,99 @@ export class TeacherAttendanceService {
     this.ensureSchoolContext(schoolId);
 
     const [year, month] = query.month.split('-').map(Number);
-    const start = new Date(Date.UTC(year, month - 1, 1));
-    const end = new Date(Date.UTC(year, month, 1));
+    const monthStart = new Date(Date.UTC(year, month - 1, 1));
+    const monthEnd = new Date(Date.UTC(year, month, 1));
+    const today = this.toDateOnly(this.getNowParts().date);
+    const tomorrow = new Date(today);
+    tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+    const rangeEnd = new Date(
+      Math.min(monthEnd.getTime(), tomorrow.getTime()),
+    );
 
     try {
-      const records = await this.prisma.teacherAttendance.findMany({
-        where: {
-          schoolId,
-          date: { gte: start, lt: end },
-        },
-        include: teacherInclude,
-        orderBy: [{ date: 'asc' }],
-      });
+      const school = await this.getSchoolSchedule(schoolId);
+      const configuredDays = school.workingDays.map((day) =>
+        day.toUpperCase(),
+      );
+      const workingDays = new Set(
+        configuredDays.length ? configuredDays : DEFAULT_WORKING_DAYS,
+      );
 
-      const grouped = new Map<string, ReportAccumulator>();
-
-      for (const record of records) {
-        const teacherName =
-          `${record.teacher.firstName} ${record.teacher.lastName ?? ''}`.trim();
-        const entry = grouped.get(record.teacherId) ?? {
-          teacherId: record.teacherId,
-          teacherName,
-          employeeId: record.teacher.employeeId,
-          days: 0,
-          present: 0,
-          absent: 0,
-          late: 0,
-          leave: 0,
-        };
-
-        entry.days += 1;
-        if (record.status === TeacherAttendanceStatus.PRESENT) entry.present += 1;
-        else if (record.status === TeacherAttendanceStatus.ABSENT)
-          entry.absent += 1;
-        else if (record.status === TeacherAttendanceStatus.LATE) entry.late += 1;
-        else entry.leave += 1;
-
-        grouped.set(record.teacherId, entry);
+      const workingDates: Date[] = [];
+      for (
+        const cursor = new Date(monthStart);
+        cursor < rangeEnd;
+        cursor.setUTCDate(cursor.getUTCDate() + 1)
+      ) {
+        if (workingDays.has(WEEKDAY_NAMES[cursor.getUTCDay()])) {
+          workingDates.push(new Date(cursor));
+        }
       }
 
-      const rows = [...grouped.values()]
+      const teachers = await this.prisma.teacher.findMany({
+        where: { schoolId, isActive: true },
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          employeeId: true,
+          joiningDate: true,
+          createdAt: true,
+        },
+      });
+
+      const records = await this.prisma.teacherAttendance.findMany({
+        where: { schoolId, date: { gte: monthStart, lt: monthEnd } },
+        select: { teacherId: true, date: true, status: true },
+      });
+
+      const statusByTeacherDate = new Map<string, TeacherAttendanceStatus>();
+
+      for (const record of records) {
+        statusByTeacherDate.set(
+          `${record.teacherId}|${this.utcDateKey(record.date)}`,
+          record.status,
+        );
+      }
+
+      const rows = teachers
+        .map((teacher) => {
+          const joined = this.startOfUtcDay(
+            teacher.joiningDate ?? teacher.createdAt,
+          );
+          const entry: ReportAccumulator = {
+            teacherId: teacher.id,
+            teacherName:
+              `${teacher.firstName} ${teacher.lastName ?? ''}`.trim(),
+            employeeId: teacher.employeeId,
+            days: 0,
+            present: 0,
+            absent: 0,
+            late: 0,
+            leave: 0,
+          };
+
+          for (const date of workingDates) {
+            if (date < joined) continue;
+
+            const status = statusByTeacherDate.get(
+              `${teacher.id}|${this.utcDateKey(date)}`,
+            );
+
+            entry.days += 1;
+            if (status === TeacherAttendanceStatus.PRESENT) entry.present += 1;
+            else if (status === TeacherAttendanceStatus.LATE) entry.late += 1;
+            else if (status === TeacherAttendanceStatus.LEAVE) entry.leave += 1;
+            else entry.absent += 1;
+          }
+
+          return entry;
+        })
+        .filter((entry) => entry.days > 0)
         .map((entry) => {
-          const percent = entry.days
-            ? Math.round((entry.present / entry.days) * 100)
-            : 0;
+          const percent = Math.round(
+            ((entry.present + entry.late) / entry.days) * 100,
+          );
 
           return {
             ...entry,
@@ -370,10 +438,117 @@ export class TeacherAttendanceService {
         message: 'Teacher attendance report generated successfully.',
         data: rows,
         total: rows.length,
+        ...(configuredDays.length === 0
+          ? {
+              warning:
+                'Working days are not configured for this school. Monday to Saturday are used.',
+            }
+          : {}),
       };
     } catch {
       throw new InternalServerErrorException(
         'Failed to generate teacher attendance report.',
+      );
+    }
+  }
+
+  async autoAbsent(): Promise<TeacherAttendanceAutoAbsentResponseDto> {
+    try {
+      const today = this.toDateOnly(this.getNowParts().date);
+      const windowStart = new Date(today);
+      windowStart.setUTCDate(
+        windowStart.getUTCDate() - AUTO_ABSENT_BACKFILL_DAYS,
+      );
+
+      const schools = await this.prisma.school.findMany({
+        where: { isActive: true },
+        select: { id: true, workingDays: true },
+      });
+
+      let created = 0;
+      let days = 0;
+
+      for (const school of schools) {
+        const configuredDays = school.workingDays.map((day) =>
+          day.toUpperCase(),
+        );
+        const workingDays = new Set(
+          configuredDays.length ? configuredDays : DEFAULT_WORKING_DAYS,
+        );
+
+        const [teachers, records] = await Promise.all([
+          this.prisma.teacher.findMany({
+            where: { schoolId: school.id, isActive: true },
+            select: { id: true, joiningDate: true, createdAt: true },
+          }),
+          this.prisma.teacherAttendance.findMany({
+            where: {
+              schoolId: school.id,
+              date: { gte: windowStart, lt: today },
+            },
+            select: { teacherId: true, date: true },
+          }),
+        ]);
+
+        if (teachers.length === 0) continue;
+
+        const existing = new Set(
+          records.map(
+            (record) =>
+              `${record.teacherId}|${this.utcDateKey(record.date)}`,
+          ),
+        );
+        const eligibleTeachers = teachers.map((teacher) => ({
+          id: teacher.id,
+          joined: this.startOfUtcDay(
+            teacher.joiningDate ?? teacher.createdAt,
+          ),
+        }));
+
+        for (
+          const cursor = new Date(windowStart);
+          cursor < today;
+          cursor.setUTCDate(cursor.getUTCDate() + 1)
+        ) {
+          if (!workingDays.has(WEEKDAY_NAMES[cursor.getUTCDay()])) continue;
+
+          const dateKey = this.utcDateKey(cursor);
+          const data = eligibleTeachers
+            .filter(
+              (teacher) =>
+                teacher.joined <= cursor &&
+                !existing.has(`${teacher.id}|${dateKey}`),
+            )
+            .map((teacher) => ({
+              schoolId: school.id,
+              teacherId: teacher.id,
+              date: new Date(cursor),
+              status: TeacherAttendanceStatus.ABSENT,
+              source: TeacherAttendanceSource.AUTO_ABSENT,
+            }));
+
+          if (data.length > 0) {
+            const result = await this.prisma.teacherAttendance.createMany({
+              data,
+              skipDuplicates: true,
+            });
+            created += result.count;
+          }
+
+          days += 1;
+        }
+      }
+
+      return {
+        statusCode: HttpStatus.OK,
+        message: 'Auto-absent records generated successfully.',
+        data: { created, days, schools: schools.length },
+      };
+    } catch (error) {
+      console.error('AUTO ABSENT ERROR:', error);
+
+      throw new InternalServerErrorException(
+        'Failed to generate auto-absent records.',
       );
     }
   }
@@ -641,6 +816,16 @@ export class TeacherAttendanceService {
     }
 
     return date;
+  }
+
+  private utcDateKey(date: Date): string {
+    return date.toISOString().slice(0, 10);
+  }
+
+  private startOfUtcDay(date: Date): Date {
+    return new Date(
+      Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()),
+    );
   }
 
   private toMinutes(time: string): number {
