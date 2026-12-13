@@ -536,6 +536,143 @@ export class SchoolsService {
     }
   }
 
+  // Hard-deletes the school and everything attached to it. Restrict relations
+  // are cleared child-first so the final school.delete() never hits a foreign
+  // key; users are removed with their teachers so User.role / Teacher.user
+  // restrictions are satisfied before roles are deleted. Cloudinary image URLs
+  // are collected before the rows disappear and purged best-effort afterwards.
+  async forceRemove(id: string): Promise<SchoolFindOneResponseDto> {
+    const school = await this.prisma.school.findUnique({ where: { id } });
+
+    if (!school) {
+      throw new NotFoundException(`School with ID "${id}" was not found.`);
+    }
+
+    const assetPublicIds = new Set<string>();
+    const collectAsset = (url: string | null | undefined) => {
+      const publicId = this.cloudinary.extractPublicIdFromImageUrl(url);
+
+      if (publicId) assetPublicIds.add(publicId);
+    };
+
+    collectAsset(school.logo);
+
+    try {
+      await this.prisma.runInTransaction(async (tx) => {
+        const users = await tx.user.findMany({
+          where: { schoolId: id },
+          select: { id: true, imageUrl: true },
+        });
+        const userIds = users.map((user) => user.id);
+
+        users.forEach((user) => collectAsset(user.imageUrl));
+
+        const teachers = await tx.teacher.findMany({
+          where: {
+            OR: [
+              { schoolId: id },
+              ...(userIds.length > 0 ? [{ userId: { in: userIds } }] : []),
+            ],
+          },
+          select: { id: true, image: true, imagePublicId: true },
+        });
+        const teacherIds = teachers.map((teacher) => teacher.id);
+
+        teachers.forEach((teacher) => {
+          if (teacher.imagePublicId) assetPublicIds.add(teacher.imagePublicId);
+
+          collectAsset(teacher.image);
+        });
+
+        const studentPhotos = await tx.student.findMany({
+          where: { schoolId: id, photo: { not: null } },
+          select: { photo: true },
+        });
+
+        studentPhotos.forEach((student) => collectAsset(student.photo));
+
+        const attachmentFiles = await tx.leaveRequestAttachment.findMany({
+          where: { leaveRequest: { schoolId: id } },
+          select: { url: true },
+        });
+
+        attachmentFiles.forEach((attachment) => collectAsset(attachment.url));
+
+        if (teacherIds.length > 0) {
+          const teacherDocuments = await tx.documents.findMany({
+            where: { teacherId: { in: teacherIds } },
+            select: { documentUrl: true },
+          });
+
+          teacherDocuments.forEach((document) =>
+            collectAsset(document.documentUrl),
+          );
+
+          await tx.documents.deleteMany({
+            where: { teacherId: { in: teacherIds } },
+          });
+          await tx.teacher.deleteMany({ where: { id: { in: teacherIds } } });
+        }
+
+        await tx.leaveRequestAttachment.deleteMany({
+          where: { leaveRequest: { schoolId: id } },
+        });
+        await tx.leaveRequest.deleteMany({ where: { schoolId: id } });
+        await tx.studentAttendance.deleteMany({ where: { schoolId: id } });
+        await tx.timetableEntry.deleteMany({ where: { schoolId: id } });
+        await tx.classSection.deleteMany({
+          where: { class: { schoolId: id } },
+        });
+        await tx.student.deleteMany({ where: { schoolId: id } });
+        await tx.teacherAttendance.deleteMany({ where: { schoolId: id } });
+        await tx.class.deleteMany({ where: { schoolId: id } });
+        await tx.academicYearTerm.deleteMany({
+          where: { academicYear: { schoolId: id } },
+        });
+        await tx.academicTerm.deleteMany({ where: { schoolId: id } });
+        await tx.academicYear.deleteMany({ where: { schoolId: id } });
+        await tx.period.deleteMany({ where: { schoolId: id } });
+        await tx.section.deleteMany({ where: { schoolId: id } });
+        await tx.subject.deleteMany({ where: { schoolId: id } });
+        await tx.leavePolicy.deleteMany({ where: { schoolId: id } });
+        await tx.leavePolicySetting.deleteMany({ where: { schoolId: id } });
+        await tx.notificationSetting.deleteMany({ where: { schoolId: id } });
+        await tx.notification.deleteMany({ where: { schoolId: id } });
+
+        if (userIds.length > 0) {
+          await tx.user.deleteMany({ where: { id: { in: userIds } } });
+        }
+
+        await tx.role.deleteMany({ where: { schoolId: id } });
+
+        await tx.school.delete({ where: { id } });
+      });
+
+      await Promise.allSettled(
+        [...assetPublicIds].map((publicId) =>
+          this.cloudinary.deleteImageSafely(publicId),
+        ),
+      );
+
+      return {
+        statusCode: HttpStatus.OK,
+        message: 'School and all linked records deleted successfully.',
+        data: school,
+      };
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        (error.code === 'P2003' || error.code === 'P2014')
+      ) {
+        throw new ConflictException(
+          'Some linked records could not be deleted. Nothing was removed.',
+        );
+      }
+      this.handlePrismaError(error, id);
+    }
+  }
+
   private toSchoolData(
     school: Prisma.SchoolGetPayload<{
       include: {

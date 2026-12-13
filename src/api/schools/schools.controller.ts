@@ -93,6 +93,19 @@ export class SchoolsController {
   }
 
   @Permissions(SCHOOL_PERMISSIONS.DELETE)
+  @Delete(':id/force')
+  @ApiOperation({ summary: 'Force delete a school and all linked records' })
+  @ApiOkResponse({
+    description: 'School and all linked records deleted successfully',
+    type: SchoolFindOneResponseDto,
+  })
+  @ApiResponse({ status: 404, description: 'School not found' })
+  @ApiResponse({ status: 409, description: 'Linked records could not be deleted' })
+  forceRemove(@Param('id') id: string): Promise<SchoolFindOneResponseDto> {
+    return this.schoolsService.forceRemove(id);
+  }
+
+  @Permissions(SCHOOL_PERMISSIONS.DELETE)
   @Delete(':id')
   @ApiOperation({ summary: 'Delete a school' })
   @ApiOkResponse({
