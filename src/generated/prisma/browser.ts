@@ -177,3 +177,28 @@ export type NotificationSetting = Prisma.NotificationSettingModel
  * 
  */
 export type FcmToken = Prisma.FcmTokenModel
+/**
+ * Model FeeStructure
+ * 
+ */
+export type FeeStructure = Prisma.FeeStructureModel
+/**
+ * Model FeeHead
+ * 
+ */
+export type FeeHead = Prisma.FeeHeadModel
+/**
+ * Model StudentFee
+ * 
+ */
+export type StudentFee = Prisma.StudentFeeModel
+/**
+ * Model FeePayment
+ * 
+ */
+export type FeePayment = Prisma.FeePaymentModel
+/**
+ * Model FeePaymentLine
+ * 
+ */
+export type FeePaymentLine = Prisma.FeePaymentLineModel

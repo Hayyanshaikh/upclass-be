@@ -39,7 +39,13 @@ export type NotificationEvent =
   | 'subscription.expiring'
   | 'subscription.expired'
   | 'academic_term.ending'
-  | 'school.created';
+  | 'school.created'
+  | 'fee.payment_received'
+  | 'fee.payment_deleted'
+  | 'fee.structure_created'
+  | 'fee.structure_updated'
+  | 'fee.due_reminder'
+  | 'fee.overdue_digest';
 
 export type CreateNotificationPayload = {
   schoolId?: string | null;
@@ -66,7 +72,11 @@ type SettingToggle =
   | 'attendanceReminder'
   | 'autoAbsentDigest'
   | 'subscriptionExpiry'
-  | 'academicTermReminder';
+  | 'academicTermReminder'
+  | 'feePayment'
+  | 'feeStructureChange'
+  | 'feeDueReminder'
+  | 'feeOverdueDigest';
 
 const EVENT_SETTING: Record<NotificationEvent, SettingToggle | null> = {
   'leave_request.created': 'leaveCreated',
@@ -86,6 +96,12 @@ const EVENT_SETTING: Record<NotificationEvent, SettingToggle | null> = {
   'subscription.expired': 'subscriptionExpiry',
   'academic_term.ending': 'academicTermReminder',
   'school.created': null,
+  'fee.payment_received': 'feePayment',
+  'fee.payment_deleted': 'feePayment',
+  'fee.structure_created': 'feeStructureChange',
+  'fee.structure_updated': 'feeStructureChange',
+  'fee.due_reminder': 'feeDueReminder',
+  'fee.overdue_digest': 'feeOverdueDigest',
 };
 
 const SETTING_FIELDS: SettingToggle[] = [
@@ -96,6 +112,10 @@ const SETTING_FIELDS: SettingToggle[] = [
   'autoAbsentDigest',
   'subscriptionExpiry',
   'academicTermReminder',
+  'feePayment',
+  'feeStructureChange',
+  'feeDueReminder',
+  'feeOverdueDigest',
 ];
 
 const MAX_PAGE_SIZE = 50;

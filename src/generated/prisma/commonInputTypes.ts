@@ -643,6 +643,57 @@ export type EnumSubscriptionRequestStatusWithAggregatesFilter<$PrismaModel = nev
   _max?: Prisma.NestedEnumSubscriptionRequestStatusFilter<$PrismaModel>
 }
 
+export type EnumFeeStructureStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.FeeStructureStatus | Prisma.EnumFeeStructureStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FeeStructureStatus[] | Prisma.ListEnumFeeStructureStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FeeStructureStatus[] | Prisma.ListEnumFeeStructureStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFeeStructureStatusFilter<$PrismaModel> | $Enums.FeeStructureStatus
+}
+
+export type EnumFeeStructureStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FeeStructureStatus | Prisma.EnumFeeStructureStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FeeStructureStatus[] | Prisma.ListEnumFeeStructureStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FeeStructureStatus[] | Prisma.ListEnumFeeStructureStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFeeStructureStatusWithAggregatesFilter<$PrismaModel> | $Enums.FeeStructureStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFeeStructureStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFeeStructureStatusFilter<$PrismaModel>
+}
+
+export type EnumFeeHeadBillingTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.FeeHeadBillingType | Prisma.EnumFeeHeadBillingTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.FeeHeadBillingType[] | Prisma.ListEnumFeeHeadBillingTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FeeHeadBillingType[] | Prisma.ListEnumFeeHeadBillingTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFeeHeadBillingTypeFilter<$PrismaModel> | $Enums.FeeHeadBillingType
+}
+
+export type EnumFeeHeadBillingTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FeeHeadBillingType | Prisma.EnumFeeHeadBillingTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.FeeHeadBillingType[] | Prisma.ListEnumFeeHeadBillingTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FeeHeadBillingType[] | Prisma.ListEnumFeeHeadBillingTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFeeHeadBillingTypeWithAggregatesFilter<$PrismaModel> | $Enums.FeeHeadBillingType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFeeHeadBillingTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFeeHeadBillingTypeFilter<$PrismaModel>
+}
+
+export type EnumFeePaymentMethodFilter<$PrismaModel = never> = {
+  equals?: $Enums.FeePaymentMethod | Prisma.EnumFeePaymentMethodFieldRefInput<$PrismaModel>
+  in?: $Enums.FeePaymentMethod[] | Prisma.ListEnumFeePaymentMethodFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FeePaymentMethod[] | Prisma.ListEnumFeePaymentMethodFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFeePaymentMethodFilter<$PrismaModel> | $Enums.FeePaymentMethod
+}
+
+export type EnumFeePaymentMethodWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FeePaymentMethod | Prisma.EnumFeePaymentMethodFieldRefInput<$PrismaModel>
+  in?: $Enums.FeePaymentMethod[] | Prisma.ListEnumFeePaymentMethodFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FeePaymentMethod[] | Prisma.ListEnumFeePaymentMethodFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFeePaymentMethodWithAggregatesFilter<$PrismaModel> | $Enums.FeePaymentMethod
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFeePaymentMethodFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFeePaymentMethodFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -1272,6 +1323,57 @@ export type NestedEnumSubscriptionRequestStatusWithAggregatesFilter<$PrismaModel
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumSubscriptionRequestStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumSubscriptionRequestStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumFeeStructureStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.FeeStructureStatus | Prisma.EnumFeeStructureStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FeeStructureStatus[] | Prisma.ListEnumFeeStructureStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FeeStructureStatus[] | Prisma.ListEnumFeeStructureStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFeeStructureStatusFilter<$PrismaModel> | $Enums.FeeStructureStatus
+}
+
+export type NestedEnumFeeStructureStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FeeStructureStatus | Prisma.EnumFeeStructureStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FeeStructureStatus[] | Prisma.ListEnumFeeStructureStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FeeStructureStatus[] | Prisma.ListEnumFeeStructureStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFeeStructureStatusWithAggregatesFilter<$PrismaModel> | $Enums.FeeStructureStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFeeStructureStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFeeStructureStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumFeeHeadBillingTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.FeeHeadBillingType | Prisma.EnumFeeHeadBillingTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.FeeHeadBillingType[] | Prisma.ListEnumFeeHeadBillingTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FeeHeadBillingType[] | Prisma.ListEnumFeeHeadBillingTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFeeHeadBillingTypeFilter<$PrismaModel> | $Enums.FeeHeadBillingType
+}
+
+export type NestedEnumFeeHeadBillingTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FeeHeadBillingType | Prisma.EnumFeeHeadBillingTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.FeeHeadBillingType[] | Prisma.ListEnumFeeHeadBillingTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FeeHeadBillingType[] | Prisma.ListEnumFeeHeadBillingTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFeeHeadBillingTypeWithAggregatesFilter<$PrismaModel> | $Enums.FeeHeadBillingType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFeeHeadBillingTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFeeHeadBillingTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumFeePaymentMethodFilter<$PrismaModel = never> = {
+  equals?: $Enums.FeePaymentMethod | Prisma.EnumFeePaymentMethodFieldRefInput<$PrismaModel>
+  in?: $Enums.FeePaymentMethod[] | Prisma.ListEnumFeePaymentMethodFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FeePaymentMethod[] | Prisma.ListEnumFeePaymentMethodFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFeePaymentMethodFilter<$PrismaModel> | $Enums.FeePaymentMethod
+}
+
+export type NestedEnumFeePaymentMethodWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FeePaymentMethod | Prisma.EnumFeePaymentMethodFieldRefInput<$PrismaModel>
+  in?: $Enums.FeePaymentMethod[] | Prisma.ListEnumFeePaymentMethodFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FeePaymentMethod[] | Prisma.ListEnumFeePaymentMethodFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFeePaymentMethodWithAggregatesFilter<$PrismaModel> | $Enums.FeePaymentMethod
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFeePaymentMethodFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFeePaymentMethodFilter<$PrismaModel>
 }
 
 

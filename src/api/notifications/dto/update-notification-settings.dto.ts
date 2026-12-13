@@ -51,4 +51,24 @@ export class UpdateNotificationSettingsDto {
   @IsOptional()
   @IsBoolean()
   academicTermReminder?: boolean;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsBoolean()
+  feePayment?: boolean;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsBoolean()
+  feeStructureChange?: boolean;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsBoolean()
+  feeDueReminder?: boolean;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsBoolean()
+  feeOverdueDigest?: boolean;
 }
