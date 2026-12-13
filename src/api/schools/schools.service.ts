@@ -619,6 +619,15 @@ export class SchoolsService {
         });
         await tx.leaveRequest.deleteMany({ where: { schoolId: id } });
         await tx.studentAttendance.deleteMany({ where: { schoolId: id } });
+        await tx.feePaymentLine.deleteMany({
+          where: { payment: { schoolId: id } },
+        });
+        await tx.feePayment.deleteMany({ where: { schoolId: id } });
+        await tx.studentFee.deleteMany({ where: { schoolId: id } });
+        await tx.feeHead.deleteMany({
+          where: { feeStructure: { schoolId: id } },
+        });
+        await tx.feeStructure.deleteMany({ where: { schoolId: id } });
         await tx.timetableEntry.deleteMany({ where: { schoolId: id } });
         await tx.classSection.deleteMany({
           where: { class: { schoolId: id } },

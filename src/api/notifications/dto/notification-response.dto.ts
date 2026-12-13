@@ -118,6 +118,18 @@ export class NotificationSettingDto {
   @ApiProperty()
   academicTermReminder: boolean;
 
+  @ApiProperty()
+  feePayment: boolean;
+
+  @ApiProperty()
+  feeStructureChange: boolean;
+
+  @ApiProperty()
+  feeDueReminder: boolean;
+
+  @ApiProperty()
+  feeOverdueDigest: boolean;
+
   @ApiProperty({ type: Date })
   createdAt: Date;
 

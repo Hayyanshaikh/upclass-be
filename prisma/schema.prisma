@@ -103,6 +103,9 @@ model School {
   notificationSetting  NotificationSetting?
   subscriptions        SchoolSubscription[]
   subscriptionRequests SubscriptionRequest[]
+  feeStructures        FeeStructure[]
+  studentFees          StudentFee[]
+  feePayments          FeePayment[]
   createdAt            DateTime              @default(now())
   updatedAt            DateTime              @updatedAt
 }
@@ -352,6 +355,7 @@ model Class {
   students           Student[]
   sections           ClassSection[]
   studentAttendances StudentAttendance[]
+  feeStructures      FeeStructure[]
   createdAt          DateTime            @default(now())
   updatedAt          DateTime            @updatedAt
 
@@ -401,6 +405,8 @@ model Student {
   address        String?
   photo          String?
   attendances    StudentAttendance[]
+  studentFees    StudentFee[]
+  feePayments    FeePayment[]
   createdAt      DateTime            @default(now())
   updatedAt      DateTime            @updatedAt
 
@@ -733,6 +739,10 @@ model NotificationSetting {
   autoAbsentDigest     Boolean  @default(true)
   subscriptionExpiry   Boolean  @default(true)
   academicTermReminder Boolean  @default(true)
+  feePayment           Boolean  @default(true)
+  feeStructureChange   Boolean  @default(true)
+  feeDueReminder       Boolean  @default(true)
+  feeOverdueDigest     Boolean  @default(true)
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
 }
@@ -747,4 +757,110 @@ model FcmToken {
   createdAt  DateTime @default(now())
 
   @@index([userId])
+}
+
+enum FeeStructureStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum FeeHeadBillingType {
+  MONTHLY
+  YEARLY
+  ONE_TIME
+}
+
+enum FeePaymentMethod {
+  CASH
+  BANK_TRANSFER
+  CARD
+  CHEQUE
+  ONLINE
+}
+
+model FeeStructure {
+  id              String             @id @default(cuid())
+  schoolId        String
+  school          School             @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  classId         String
+  class           Class              @relation(fields: [classId], references: [id], onDelete: Restrict)
+  dueDay          Int                @default(1)
+  lateFine        Decimal            @default(0) @db.Decimal(10, 2)
+  siblingDiscount Int                @default(0)
+  gracePeriod     Int                @default(0)
+  status          FeeStructureStatus @default(ACTIVE)
+  feeHeads        FeeHead[]
+  studentFees     StudentFee[]
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  @@unique([schoolId, classId])
+  @@index([schoolId])
+}
+
+model FeeHead {
+  id             String       @id @default(cuid())
+  feeStructureId String
+  feeStructure   FeeStructure @relation(fields: [feeStructureId], references: [id], onDelete: Cascade)
+  name           String
+  amount         Decimal           @db.Decimal(10, 2)
+  billingType    FeeHeadBillingType @default(MONTHLY)
+  applyMonth     Int?
+  sortOrder      Int               @default(0)
+}
+
+model StudentFee {
+  id             String           @id @default(cuid())
+  schoolId       String
+  school         School           @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  studentId      String
+  student        Student          @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  feeStructureId String?
+  feeStructure   FeeStructure?    @relation(fields: [feeStructureId], references: [id], onDelete: SetNull)
+  period         String
+  kind           FeeHeadBillingType @default(MONTHLY)
+  total          Decimal          @db.Decimal(10, 2)
+  paid           Decimal          @default(0) @db.Decimal(10, 2)
+  discount       Decimal          @default(0) @db.Decimal(10, 2)
+  dueDate        DateTime
+  paymentLines   FeePaymentLine[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@unique([studentId, period, kind])
+  @@index([schoolId, period])
+  @@index([feeStructureId])
+}
+
+model FeePayment {
+  id        String            @id @default(cuid())
+  schoolId  String
+  school    School            @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  studentId String
+  student   Student           @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  receiptNo String
+  amount    Decimal           @db.Decimal(10, 2)
+  discount  Decimal           @default(0) @db.Decimal(10, 2)
+  lateFine  Decimal           @default(0) @db.Decimal(10, 2)
+  method    FeePaymentMethod  @default(CASH)
+  reference String?
+  paidAt    DateTime          @default(now())
+  remarks   String?
+  lines     FeePaymentLine[]
+  createdAt DateTime          @default(now())
+
+  @@unique([schoolId, receiptNo])
+  @@index([schoolId, paidAt])
+  @@index([studentId])
+}
+
+model FeePaymentLine {
+  id           String     @id @default(cuid())
+  paymentId    String
+  payment      FeePayment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  studentFeeId String
+  studentFee   StudentFee @relation(fields: [studentFeeId], references: [id], onDelete: Restrict)
+  amount       Decimal    @db.Decimal(10, 2)
+  discount     Decimal    @default(0) @db.Decimal(10, 2)
+  lateFine     Decimal    @default(0) @db.Decimal(10, 2)
 }

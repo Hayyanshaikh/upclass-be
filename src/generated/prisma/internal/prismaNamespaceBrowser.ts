@@ -82,7 +82,12 @@ export const ModelName = {
   SubscriptionRequest: 'SubscriptionRequest',
   Notification: 'Notification',
   NotificationSetting: 'NotificationSetting',
-  FcmToken: 'FcmToken'
+  FcmToken: 'FcmToken',
+  FeeStructure: 'FeeStructure',
+  FeeHead: 'FeeHead',
+  StudentFee: 'StudentFee',
+  FeePayment: 'FeePayment',
+  FeePaymentLine: 'FeePaymentLine'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -594,6 +599,10 @@ export const NotificationSettingScalarFieldEnum = {
   autoAbsentDigest: 'autoAbsentDigest',
   subscriptionExpiry: 'subscriptionExpiry',
   academicTermReminder: 'academicTermReminder',
+  feePayment: 'feePayment',
+  feeStructureChange: 'feeStructureChange',
+  feeDueReminder: 'feeDueReminder',
+  feeOverdueDigest: 'feeOverdueDigest',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -611,6 +620,83 @@ export const FcmTokenScalarFieldEnum = {
 } as const
 
 export type FcmTokenScalarFieldEnum = (typeof FcmTokenScalarFieldEnum)[keyof typeof FcmTokenScalarFieldEnum]
+
+
+export const FeeStructureScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  classId: 'classId',
+  dueDay: 'dueDay',
+  lateFine: 'lateFine',
+  siblingDiscount: 'siblingDiscount',
+  gracePeriod: 'gracePeriod',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FeeStructureScalarFieldEnum = (typeof FeeStructureScalarFieldEnum)[keyof typeof FeeStructureScalarFieldEnum]
+
+
+export const FeeHeadScalarFieldEnum = {
+  id: 'id',
+  feeStructureId: 'feeStructureId',
+  name: 'name',
+  amount: 'amount',
+  billingType: 'billingType',
+  applyMonth: 'applyMonth',
+  sortOrder: 'sortOrder'
+} as const
+
+export type FeeHeadScalarFieldEnum = (typeof FeeHeadScalarFieldEnum)[keyof typeof FeeHeadScalarFieldEnum]
+
+
+export const StudentFeeScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  feeStructureId: 'feeStructureId',
+  period: 'period',
+  kind: 'kind',
+  total: 'total',
+  paid: 'paid',
+  discount: 'discount',
+  dueDate: 'dueDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StudentFeeScalarFieldEnum = (typeof StudentFeeScalarFieldEnum)[keyof typeof StudentFeeScalarFieldEnum]
+
+
+export const FeePaymentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  receiptNo: 'receiptNo',
+  amount: 'amount',
+  discount: 'discount',
+  lateFine: 'lateFine',
+  method: 'method',
+  reference: 'reference',
+  paidAt: 'paidAt',
+  remarks: 'remarks',
+  createdAt: 'createdAt'
+} as const
+
+export type FeePaymentScalarFieldEnum = (typeof FeePaymentScalarFieldEnum)[keyof typeof FeePaymentScalarFieldEnum]
+
+
+export const FeePaymentLineScalarFieldEnum = {
+  id: 'id',
+  paymentId: 'paymentId',
+  studentFeeId: 'studentFeeId',
+  amount: 'amount',
+  discount: 'discount',
+  lateFine: 'lateFine'
+} as const
+
+export type FeePaymentLineScalarFieldEnum = (typeof FeePaymentLineScalarFieldEnum)[keyof typeof FeePaymentLineScalarFieldEnum]
 
 
 export const SortOrder = {

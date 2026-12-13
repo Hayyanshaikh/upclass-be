@@ -221,3 +221,31 @@ export const SubscriptionRequestStatus = {
 } as const
 
 export type SubscriptionRequestStatus = (typeof SubscriptionRequestStatus)[keyof typeof SubscriptionRequestStatus]
+
+
+export const FeeStructureStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE'
+} as const
+
+export type FeeStructureStatus = (typeof FeeStructureStatus)[keyof typeof FeeStructureStatus]
+
+
+export const FeeHeadBillingType = {
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+  ONE_TIME: 'ONE_TIME'
+} as const
+
+export type FeeHeadBillingType = (typeof FeeHeadBillingType)[keyof typeof FeeHeadBillingType]
+
+
+export const FeePaymentMethod = {
+  CASH: 'CASH',
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  CARD: 'CARD',
+  CHEQUE: 'CHEQUE',
+  ONLINE: 'ONLINE'
+} as const
+
+export type FeePaymentMethod = (typeof FeePaymentMethod)[keyof typeof FeePaymentMethod]

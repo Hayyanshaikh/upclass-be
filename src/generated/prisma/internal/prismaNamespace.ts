@@ -428,7 +428,12 @@ export const ModelName = {
   SubscriptionRequest: 'SubscriptionRequest',
   Notification: 'Notification',
   NotificationSetting: 'NotificationSetting',
-  FcmToken: 'FcmToken'
+  FcmToken: 'FcmToken',
+  FeeStructure: 'FeeStructure',
+  FeeHead: 'FeeHead',
+  StudentFee: 'StudentFee',
+  FeePayment: 'FeePayment',
+  FeePaymentLine: 'FeePaymentLine'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -444,7 +449,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "school" | "user" | "refreshToken" | "role" | "permission" | "rolePermission" | "subject" | "documents" | "teacher" | "section" | "period" | "class" | "classSection" | "student" | "academicYear" | "academicTerm" | "academicYearTerm" | "leavePolicy" | "leavePolicySetting" | "leaveRequest" | "leaveRequestAttachment" | "timetableEntry" | "teacherAttendance" | "studentAttendance" | "systemModule" | "plan" | "planModule" | "schoolSubscription" | "subscriptionRequest" | "notification" | "notificationSetting" | "fcmToken"
+    modelProps: "school" | "user" | "refreshToken" | "role" | "permission" | "rolePermission" | "subject" | "documents" | "teacher" | "section" | "period" | "class" | "classSection" | "student" | "academicYear" | "academicTerm" | "academicYearTerm" | "leavePolicy" | "leavePolicySetting" | "leaveRequest" | "leaveRequestAttachment" | "timetableEntry" | "teacherAttendance" | "studentAttendance" | "systemModule" | "plan" | "planModule" | "schoolSubscription" | "subscriptionRequest" | "notification" | "notificationSetting" | "fcmToken" | "feeStructure" | "feeHead" | "studentFee" | "feePayment" | "feePaymentLine"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2816,6 +2821,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    FeeStructure: {
+      payload: Prisma.$FeeStructurePayload<ExtArgs>
+      fields: Prisma.FeeStructureFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FeeStructureFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeStructurePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FeeStructureFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeStructurePayload>
+        }
+        findFirst: {
+          args: Prisma.FeeStructureFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeStructurePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FeeStructureFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeStructurePayload>
+        }
+        findMany: {
+          args: Prisma.FeeStructureFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeStructurePayload>[]
+        }
+        create: {
+          args: Prisma.FeeStructureCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeStructurePayload>
+        }
+        createMany: {
+          args: Prisma.FeeStructureCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FeeStructureCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeStructurePayload>[]
+        }
+        delete: {
+          args: Prisma.FeeStructureDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeStructurePayload>
+        }
+        update: {
+          args: Prisma.FeeStructureUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeStructurePayload>
+        }
+        deleteMany: {
+          args: Prisma.FeeStructureDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FeeStructureUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FeeStructureUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeStructurePayload>[]
+        }
+        upsert: {
+          args: Prisma.FeeStructureUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeStructurePayload>
+        }
+        aggregate: {
+          args: Prisma.FeeStructureAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFeeStructure>
+        }
+        groupBy: {
+          args: Prisma.FeeStructureGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FeeStructureGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FeeStructureCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FeeStructureCountAggregateOutputType> | number
+        }
+      }
+    }
+    FeeHead: {
+      payload: Prisma.$FeeHeadPayload<ExtArgs>
+      fields: Prisma.FeeHeadFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FeeHeadFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeHeadPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FeeHeadFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeHeadPayload>
+        }
+        findFirst: {
+          args: Prisma.FeeHeadFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeHeadPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FeeHeadFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeHeadPayload>
+        }
+        findMany: {
+          args: Prisma.FeeHeadFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeHeadPayload>[]
+        }
+        create: {
+          args: Prisma.FeeHeadCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeHeadPayload>
+        }
+        createMany: {
+          args: Prisma.FeeHeadCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FeeHeadCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeHeadPayload>[]
+        }
+        delete: {
+          args: Prisma.FeeHeadDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeHeadPayload>
+        }
+        update: {
+          args: Prisma.FeeHeadUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeHeadPayload>
+        }
+        deleteMany: {
+          args: Prisma.FeeHeadDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FeeHeadUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FeeHeadUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeHeadPayload>[]
+        }
+        upsert: {
+          args: Prisma.FeeHeadUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeeHeadPayload>
+        }
+        aggregate: {
+          args: Prisma.FeeHeadAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFeeHead>
+        }
+        groupBy: {
+          args: Prisma.FeeHeadGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FeeHeadGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FeeHeadCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FeeHeadCountAggregateOutputType> | number
+        }
+      }
+    }
+    StudentFee: {
+      payload: Prisma.$StudentFeePayload<ExtArgs>
+      fields: Prisma.StudentFeeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StudentFeeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentFeePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StudentFeeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentFeePayload>
+        }
+        findFirst: {
+          args: Prisma.StudentFeeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentFeePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StudentFeeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentFeePayload>
+        }
+        findMany: {
+          args: Prisma.StudentFeeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentFeePayload>[]
+        }
+        create: {
+          args: Prisma.StudentFeeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentFeePayload>
+        }
+        createMany: {
+          args: Prisma.StudentFeeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StudentFeeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentFeePayload>[]
+        }
+        delete: {
+          args: Prisma.StudentFeeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentFeePayload>
+        }
+        update: {
+          args: Prisma.StudentFeeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentFeePayload>
+        }
+        deleteMany: {
+          args: Prisma.StudentFeeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StudentFeeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StudentFeeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentFeePayload>[]
+        }
+        upsert: {
+          args: Prisma.StudentFeeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentFeePayload>
+        }
+        aggregate: {
+          args: Prisma.StudentFeeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStudentFee>
+        }
+        groupBy: {
+          args: Prisma.StudentFeeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudentFeeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StudentFeeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudentFeeCountAggregateOutputType> | number
+        }
+      }
+    }
+    FeePayment: {
+      payload: Prisma.$FeePaymentPayload<ExtArgs>
+      fields: Prisma.FeePaymentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FeePaymentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FeePaymentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentPayload>
+        }
+        findFirst: {
+          args: Prisma.FeePaymentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FeePaymentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentPayload>
+        }
+        findMany: {
+          args: Prisma.FeePaymentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentPayload>[]
+        }
+        create: {
+          args: Prisma.FeePaymentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentPayload>
+        }
+        createMany: {
+          args: Prisma.FeePaymentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FeePaymentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentPayload>[]
+        }
+        delete: {
+          args: Prisma.FeePaymentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentPayload>
+        }
+        update: {
+          args: Prisma.FeePaymentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentPayload>
+        }
+        deleteMany: {
+          args: Prisma.FeePaymentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FeePaymentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FeePaymentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentPayload>[]
+        }
+        upsert: {
+          args: Prisma.FeePaymentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentPayload>
+        }
+        aggregate: {
+          args: Prisma.FeePaymentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFeePayment>
+        }
+        groupBy: {
+          args: Prisma.FeePaymentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FeePaymentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FeePaymentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FeePaymentCountAggregateOutputType> | number
+        }
+      }
+    }
+    FeePaymentLine: {
+      payload: Prisma.$FeePaymentLinePayload<ExtArgs>
+      fields: Prisma.FeePaymentLineFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FeePaymentLineFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentLinePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FeePaymentLineFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentLinePayload>
+        }
+        findFirst: {
+          args: Prisma.FeePaymentLineFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentLinePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FeePaymentLineFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentLinePayload>
+        }
+        findMany: {
+          args: Prisma.FeePaymentLineFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentLinePayload>[]
+        }
+        create: {
+          args: Prisma.FeePaymentLineCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentLinePayload>
+        }
+        createMany: {
+          args: Prisma.FeePaymentLineCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FeePaymentLineCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentLinePayload>[]
+        }
+        delete: {
+          args: Prisma.FeePaymentLineDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentLinePayload>
+        }
+        update: {
+          args: Prisma.FeePaymentLineUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentLinePayload>
+        }
+        deleteMany: {
+          args: Prisma.FeePaymentLineDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FeePaymentLineUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FeePaymentLineUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentLinePayload>[]
+        }
+        upsert: {
+          args: Prisma.FeePaymentLineUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FeePaymentLinePayload>
+        }
+        aggregate: {
+          args: Prisma.FeePaymentLineAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFeePaymentLine>
+        }
+        groupBy: {
+          args: Prisma.FeePaymentLineGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FeePaymentLineGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FeePaymentLineCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FeePaymentLineCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3348,6 +3723,10 @@ export const NotificationSettingScalarFieldEnum = {
   autoAbsentDigest: 'autoAbsentDigest',
   subscriptionExpiry: 'subscriptionExpiry',
   academicTermReminder: 'academicTermReminder',
+  feePayment: 'feePayment',
+  feeStructureChange: 'feeStructureChange',
+  feeDueReminder: 'feeDueReminder',
+  feeOverdueDigest: 'feeOverdueDigest',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -3365,6 +3744,83 @@ export const FcmTokenScalarFieldEnum = {
 } as const
 
 export type FcmTokenScalarFieldEnum = (typeof FcmTokenScalarFieldEnum)[keyof typeof FcmTokenScalarFieldEnum]
+
+
+export const FeeStructureScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  classId: 'classId',
+  dueDay: 'dueDay',
+  lateFine: 'lateFine',
+  siblingDiscount: 'siblingDiscount',
+  gracePeriod: 'gracePeriod',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FeeStructureScalarFieldEnum = (typeof FeeStructureScalarFieldEnum)[keyof typeof FeeStructureScalarFieldEnum]
+
+
+export const FeeHeadScalarFieldEnum = {
+  id: 'id',
+  feeStructureId: 'feeStructureId',
+  name: 'name',
+  amount: 'amount',
+  billingType: 'billingType',
+  applyMonth: 'applyMonth',
+  sortOrder: 'sortOrder'
+} as const
+
+export type FeeHeadScalarFieldEnum = (typeof FeeHeadScalarFieldEnum)[keyof typeof FeeHeadScalarFieldEnum]
+
+
+export const StudentFeeScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  feeStructureId: 'feeStructureId',
+  period: 'period',
+  kind: 'kind',
+  total: 'total',
+  paid: 'paid',
+  discount: 'discount',
+  dueDate: 'dueDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StudentFeeScalarFieldEnum = (typeof StudentFeeScalarFieldEnum)[keyof typeof StudentFeeScalarFieldEnum]
+
+
+export const FeePaymentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  receiptNo: 'receiptNo',
+  amount: 'amount',
+  discount: 'discount',
+  lateFine: 'lateFine',
+  method: 'method',
+  reference: 'reference',
+  paidAt: 'paidAt',
+  remarks: 'remarks',
+  createdAt: 'createdAt'
+} as const
+
+export type FeePaymentScalarFieldEnum = (typeof FeePaymentScalarFieldEnum)[keyof typeof FeePaymentScalarFieldEnum]
+
+
+export const FeePaymentLineScalarFieldEnum = {
+  id: 'id',
+  paymentId: 'paymentId',
+  studentFeeId: 'studentFeeId',
+  amount: 'amount',
+  discount: 'discount',
+  lateFine: 'lateFine'
+} as const
+
+export type FeePaymentLineScalarFieldEnum = (typeof FeePaymentLineScalarFieldEnum)[keyof typeof FeePaymentLineScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3781,6 +4237,48 @@ export type EnumSubscriptionRequestStatusFieldRefInput<$PrismaModel> = FieldRefI
 export type ListEnumSubscriptionRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubscriptionRequestStatus[]'>
     
 
+
+/**
+ * Reference to a field of type 'FeeStructureStatus'
+ */
+export type EnumFeeStructureStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FeeStructureStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'FeeStructureStatus[]'
+ */
+export type ListEnumFeeStructureStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FeeStructureStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'FeeHeadBillingType'
+ */
+export type EnumFeeHeadBillingTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FeeHeadBillingType'>
+    
+
+
+/**
+ * Reference to a field of type 'FeeHeadBillingType[]'
+ */
+export type ListEnumFeeHeadBillingTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FeeHeadBillingType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'FeePaymentMethod'
+ */
+export type EnumFeePaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FeePaymentMethod'>
+    
+
+
+/**
+ * Reference to a field of type 'FeePaymentMethod[]'
+ */
+export type ListEnumFeePaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FeePaymentMethod[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -3964,6 +4462,11 @@ export type GlobalOmitConfig = {
   notification?: Prisma.NotificationOmit
   notificationSetting?: Prisma.NotificationSettingOmit
   fcmToken?: Prisma.FcmTokenOmit
+  feeStructure?: Prisma.FeeStructureOmit
+  feeHead?: Prisma.FeeHeadOmit
+  studentFee?: Prisma.StudentFeeOmit
+  feePayment?: Prisma.FeePaymentOmit
+  feePaymentLine?: Prisma.FeePaymentLineOmit
 }
 
 /* Types for Logging */

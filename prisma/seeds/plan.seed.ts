@@ -36,12 +36,6 @@ export async function seedPlans() {
     .map((module) => module.key);
 
   for (const definition of planDefinitions) {
-    const existingPlan = await prisma.plan.findUnique({
-      where: { slug: definition.slug },
-    });
-
-    if (existingPlan) continue;
-
     const moduleKeys =
       definition.moduleKeys === 'ALL'
         ? allSchoolModuleKeys
@@ -50,6 +44,23 @@ export async function seedPlans() {
     const moduleIds = moduleKeys
       .map((key) => moduleIdByKey.get(key))
       .filter((id): id is string => Boolean(id));
+
+    const existingPlan = await prisma.plan.findUnique({
+      where: { slug: definition.slug },
+    });
+
+    if (existingPlan) {
+      if (definition.moduleKeys === 'ALL') {
+        await prisma.planModule.createMany({
+          data: moduleIds.map((moduleId) => ({
+            planId: existingPlan.id,
+            moduleId,
+          })),
+          skipDuplicates: true,
+        });
+      }
+      continue;
+    }
 
     await prisma.plan.create({
       data: {

@@ -37,6 +37,10 @@ export type NotificationSettingMinAggregateOutputType = {
   autoAbsentDigest: boolean | null
   subscriptionExpiry: boolean | null
   academicTermReminder: boolean | null
+  feePayment: boolean | null
+  feeStructureChange: boolean | null
+  feeDueReminder: boolean | null
+  feeOverdueDigest: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,6 +58,10 @@ export type NotificationSettingMaxAggregateOutputType = {
   autoAbsentDigest: boolean | null
   subscriptionExpiry: boolean | null
   academicTermReminder: boolean | null
+  feePayment: boolean | null
+  feeStructureChange: boolean | null
+  feeDueReminder: boolean | null
+  feeOverdueDigest: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -71,6 +79,10 @@ export type NotificationSettingCountAggregateOutputType = {
   autoAbsentDigest: number
   subscriptionExpiry: number
   academicTermReminder: number
+  feePayment: number
+  feeStructureChange: number
+  feeDueReminder: number
+  feeOverdueDigest: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -90,6 +102,10 @@ export type NotificationSettingMinAggregateInputType = {
   autoAbsentDigest?: true
   subscriptionExpiry?: true
   academicTermReminder?: true
+  feePayment?: true
+  feeStructureChange?: true
+  feeDueReminder?: true
+  feeOverdueDigest?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -107,6 +123,10 @@ export type NotificationSettingMaxAggregateInputType = {
   autoAbsentDigest?: true
   subscriptionExpiry?: true
   academicTermReminder?: true
+  feePayment?: true
+  feeStructureChange?: true
+  feeDueReminder?: true
+  feeOverdueDigest?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -124,6 +144,10 @@ export type NotificationSettingCountAggregateInputType = {
   autoAbsentDigest?: true
   subscriptionExpiry?: true
   academicTermReminder?: true
+  feePayment?: true
+  feeStructureChange?: true
+  feeDueReminder?: true
+  feeOverdueDigest?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -214,6 +238,10 @@ export type NotificationSettingGroupByOutputType = {
   autoAbsentDigest: boolean
   subscriptionExpiry: boolean
   academicTermReminder: boolean
+  feePayment: boolean
+  feeStructureChange: boolean
+  feeDueReminder: boolean
+  feeOverdueDigest: boolean
   createdAt: Date
   updatedAt: Date
   _count: NotificationSettingCountAggregateOutputType | null
@@ -252,6 +280,10 @@ export type NotificationSettingWhereInput = {
   autoAbsentDigest?: Prisma.BoolFilter<"NotificationSetting"> | boolean
   subscriptionExpiry?: Prisma.BoolFilter<"NotificationSetting"> | boolean
   academicTermReminder?: Prisma.BoolFilter<"NotificationSetting"> | boolean
+  feePayment?: Prisma.BoolFilter<"NotificationSetting"> | boolean
+  feeStructureChange?: Prisma.BoolFilter<"NotificationSetting"> | boolean
+  feeDueReminder?: Prisma.BoolFilter<"NotificationSetting"> | boolean
+  feeOverdueDigest?: Prisma.BoolFilter<"NotificationSetting"> | boolean
   createdAt?: Prisma.DateTimeFilter<"NotificationSetting"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"NotificationSetting"> | Date | string
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
@@ -270,6 +302,10 @@ export type NotificationSettingOrderByWithRelationInput = {
   autoAbsentDigest?: Prisma.SortOrder
   subscriptionExpiry?: Prisma.SortOrder
   academicTermReminder?: Prisma.SortOrder
+  feePayment?: Prisma.SortOrder
+  feeStructureChange?: Prisma.SortOrder
+  feeDueReminder?: Prisma.SortOrder
+  feeOverdueDigest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   school?: Prisma.SchoolOrderByWithRelationInput
@@ -291,6 +327,10 @@ export type NotificationSettingWhereUniqueInput = Prisma.AtLeast<{
   autoAbsentDigest?: Prisma.BoolFilter<"NotificationSetting"> | boolean
   subscriptionExpiry?: Prisma.BoolFilter<"NotificationSetting"> | boolean
   academicTermReminder?: Prisma.BoolFilter<"NotificationSetting"> | boolean
+  feePayment?: Prisma.BoolFilter<"NotificationSetting"> | boolean
+  feeStructureChange?: Prisma.BoolFilter<"NotificationSetting"> | boolean
+  feeDueReminder?: Prisma.BoolFilter<"NotificationSetting"> | boolean
+  feeOverdueDigest?: Prisma.BoolFilter<"NotificationSetting"> | boolean
   createdAt?: Prisma.DateTimeFilter<"NotificationSetting"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"NotificationSetting"> | Date | string
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
@@ -309,6 +349,10 @@ export type NotificationSettingOrderByWithAggregationInput = {
   autoAbsentDigest?: Prisma.SortOrder
   subscriptionExpiry?: Prisma.SortOrder
   academicTermReminder?: Prisma.SortOrder
+  feePayment?: Prisma.SortOrder
+  feeStructureChange?: Prisma.SortOrder
+  feeDueReminder?: Prisma.SortOrder
+  feeOverdueDigest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.NotificationSettingCountOrderByAggregateInput
@@ -332,6 +376,10 @@ export type NotificationSettingScalarWhereWithAggregatesInput = {
   autoAbsentDigest?: Prisma.BoolWithAggregatesFilter<"NotificationSetting"> | boolean
   subscriptionExpiry?: Prisma.BoolWithAggregatesFilter<"NotificationSetting"> | boolean
   academicTermReminder?: Prisma.BoolWithAggregatesFilter<"NotificationSetting"> | boolean
+  feePayment?: Prisma.BoolWithAggregatesFilter<"NotificationSetting"> | boolean
+  feeStructureChange?: Prisma.BoolWithAggregatesFilter<"NotificationSetting"> | boolean
+  feeDueReminder?: Prisma.BoolWithAggregatesFilter<"NotificationSetting"> | boolean
+  feeOverdueDigest?: Prisma.BoolWithAggregatesFilter<"NotificationSetting"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"NotificationSetting"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"NotificationSetting"> | Date | string
 }
@@ -348,6 +396,10 @@ export type NotificationSettingCreateInput = {
   autoAbsentDigest?: boolean
   subscriptionExpiry?: boolean
   academicTermReminder?: boolean
+  feePayment?: boolean
+  feeStructureChange?: boolean
+  feeDueReminder?: boolean
+  feeOverdueDigest?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutNotificationSettingInput
@@ -366,6 +418,10 @@ export type NotificationSettingUncheckedCreateInput = {
   autoAbsentDigest?: boolean
   subscriptionExpiry?: boolean
   academicTermReminder?: boolean
+  feePayment?: boolean
+  feeStructureChange?: boolean
+  feeDueReminder?: boolean
+  feeOverdueDigest?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -382,6 +438,10 @@ export type NotificationSettingUpdateInput = {
   autoAbsentDigest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subscriptionExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
   academicTermReminder?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feePayment?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeStructureChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeDueReminder?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeOverdueDigest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutNotificationSettingNestedInput
@@ -400,6 +460,10 @@ export type NotificationSettingUncheckedUpdateInput = {
   autoAbsentDigest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subscriptionExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
   academicTermReminder?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feePayment?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeStructureChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeDueReminder?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeOverdueDigest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -417,6 +481,10 @@ export type NotificationSettingCreateManyInput = {
   autoAbsentDigest?: boolean
   subscriptionExpiry?: boolean
   academicTermReminder?: boolean
+  feePayment?: boolean
+  feeStructureChange?: boolean
+  feeDueReminder?: boolean
+  feeOverdueDigest?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -433,6 +501,10 @@ export type NotificationSettingUpdateManyMutationInput = {
   autoAbsentDigest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subscriptionExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
   academicTermReminder?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feePayment?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeStructureChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeDueReminder?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeOverdueDigest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -450,6 +522,10 @@ export type NotificationSettingUncheckedUpdateManyInput = {
   autoAbsentDigest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subscriptionExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
   academicTermReminder?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feePayment?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeStructureChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeDueReminder?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeOverdueDigest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -472,6 +548,10 @@ export type NotificationSettingCountOrderByAggregateInput = {
   autoAbsentDigest?: Prisma.SortOrder
   subscriptionExpiry?: Prisma.SortOrder
   academicTermReminder?: Prisma.SortOrder
+  feePayment?: Prisma.SortOrder
+  feeStructureChange?: Prisma.SortOrder
+  feeDueReminder?: Prisma.SortOrder
+  feeOverdueDigest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -489,6 +569,10 @@ export type NotificationSettingMaxOrderByAggregateInput = {
   autoAbsentDigest?: Prisma.SortOrder
   subscriptionExpiry?: Prisma.SortOrder
   academicTermReminder?: Prisma.SortOrder
+  feePayment?: Prisma.SortOrder
+  feeStructureChange?: Prisma.SortOrder
+  feeDueReminder?: Prisma.SortOrder
+  feeOverdueDigest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -506,6 +590,10 @@ export type NotificationSettingMinOrderByAggregateInput = {
   autoAbsentDigest?: Prisma.SortOrder
   subscriptionExpiry?: Prisma.SortOrder
   academicTermReminder?: Prisma.SortOrder
+  feePayment?: Prisma.SortOrder
+  feeStructureChange?: Prisma.SortOrder
+  feeDueReminder?: Prisma.SortOrder
+  feeOverdueDigest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -554,6 +642,10 @@ export type NotificationSettingCreateWithoutSchoolInput = {
   autoAbsentDigest?: boolean
   subscriptionExpiry?: boolean
   academicTermReminder?: boolean
+  feePayment?: boolean
+  feeStructureChange?: boolean
+  feeDueReminder?: boolean
+  feeOverdueDigest?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -570,6 +662,10 @@ export type NotificationSettingUncheckedCreateWithoutSchoolInput = {
   autoAbsentDigest?: boolean
   subscriptionExpiry?: boolean
   academicTermReminder?: boolean
+  feePayment?: boolean
+  feeStructureChange?: boolean
+  feeDueReminder?: boolean
+  feeOverdueDigest?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -602,6 +698,10 @@ export type NotificationSettingUpdateWithoutSchoolInput = {
   autoAbsentDigest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subscriptionExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
   academicTermReminder?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feePayment?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeStructureChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeDueReminder?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeOverdueDigest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -618,6 +718,10 @@ export type NotificationSettingUncheckedUpdateWithoutSchoolInput = {
   autoAbsentDigest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subscriptionExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
   academicTermReminder?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feePayment?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeStructureChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeDueReminder?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  feeOverdueDigest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -637,6 +741,10 @@ export type NotificationSettingSelect<ExtArgs extends runtime.Types.Extensions.I
   autoAbsentDigest?: boolean
   subscriptionExpiry?: boolean
   academicTermReminder?: boolean
+  feePayment?: boolean
+  feeStructureChange?: boolean
+  feeDueReminder?: boolean
+  feeOverdueDigest?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -655,6 +763,10 @@ export type NotificationSettingSelectCreateManyAndReturn<ExtArgs extends runtime
   autoAbsentDigest?: boolean
   subscriptionExpiry?: boolean
   academicTermReminder?: boolean
+  feePayment?: boolean
+  feeStructureChange?: boolean
+  feeDueReminder?: boolean
+  feeOverdueDigest?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -673,6 +785,10 @@ export type NotificationSettingSelectUpdateManyAndReturn<ExtArgs extends runtime
   autoAbsentDigest?: boolean
   subscriptionExpiry?: boolean
   academicTermReminder?: boolean
+  feePayment?: boolean
+  feeStructureChange?: boolean
+  feeDueReminder?: boolean
+  feeOverdueDigest?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -691,11 +807,15 @@ export type NotificationSettingSelectScalar = {
   autoAbsentDigest?: boolean
   subscriptionExpiry?: boolean
   academicTermReminder?: boolean
+  feePayment?: boolean
+  feeStructureChange?: boolean
+  feeDueReminder?: boolean
+  feeOverdueDigest?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type NotificationSettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "pushEnabled" | "emailEnabled" | "smsEnabled" | "leaveCreated" | "leaveDecision" | "timetableChange" | "attendanceReminder" | "autoAbsentDigest" | "subscriptionExpiry" | "academicTermReminder" | "createdAt" | "updatedAt", ExtArgs["result"]["notificationSetting"]>
+export type NotificationSettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "pushEnabled" | "emailEnabled" | "smsEnabled" | "leaveCreated" | "leaveDecision" | "timetableChange" | "attendanceReminder" | "autoAbsentDigest" | "subscriptionExpiry" | "academicTermReminder" | "feePayment" | "feeStructureChange" | "feeDueReminder" | "feeOverdueDigest" | "createdAt" | "updatedAt", ExtArgs["result"]["notificationSetting"]>
 export type NotificationSettingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
 }
@@ -724,6 +844,10 @@ export type $NotificationSettingPayload<ExtArgs extends runtime.Types.Extensions
     autoAbsentDigest: boolean
     subscriptionExpiry: boolean
     academicTermReminder: boolean
+    feePayment: boolean
+    feeStructureChange: boolean
+    feeDueReminder: boolean
+    feeOverdueDigest: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["notificationSetting"]>
@@ -1162,6 +1286,10 @@ export interface NotificationSettingFieldRefs {
   readonly autoAbsentDigest: Prisma.FieldRef<"NotificationSetting", 'Boolean'>
   readonly subscriptionExpiry: Prisma.FieldRef<"NotificationSetting", 'Boolean'>
   readonly academicTermReminder: Prisma.FieldRef<"NotificationSetting", 'Boolean'>
+  readonly feePayment: Prisma.FieldRef<"NotificationSetting", 'Boolean'>
+  readonly feeStructureChange: Prisma.FieldRef<"NotificationSetting", 'Boolean'>
+  readonly feeDueReminder: Prisma.FieldRef<"NotificationSetting", 'Boolean'>
+  readonly feeOverdueDigest: Prisma.FieldRef<"NotificationSetting", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"NotificationSetting", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"NotificationSetting", 'DateTime'>
 }
