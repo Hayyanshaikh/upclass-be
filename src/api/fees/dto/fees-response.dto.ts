@@ -226,6 +226,14 @@ export class FeeDetailResponseDto {
   data: FeeDetailDto;
 }
 
+export class ReceiptLineHeadDto {
+  @ApiProperty({ example: 'Tuition Fee' })
+  name: string;
+
+  @ApiProperty()
+  amount: number;
+}
+
 export class ReceiptLineDto {
   @ApiProperty({ example: '2026-12' })
   period: string;
@@ -247,6 +255,12 @@ export class ReceiptLineDto {
 
   @ApiProperty()
   lateFine: number;
+
+  @ApiProperty({
+    type: [ReceiptLineHeadDto],
+    description: 'Per-head split of the line amount (late fine excluded)',
+  })
+  heads: ReceiptLineHeadDto[];
 }
 
 export class ReceiptSchoolDto {
@@ -316,6 +330,20 @@ export class FeeReceiptDto {
 
   @ApiPropertyOptional({ type: String, nullable: true })
   remarks: string | null;
+
+  @ApiProperty({
+    description:
+      'Remaining balance on the billed months covered by this receipt',
+  })
+  balance: number;
+
+  @ApiPropertyOptional({
+    type: String,
+    format: 'date-time',
+    nullable: true,
+    description: 'Earliest unpaid due date of the student, if any',
+  })
+  nextDue: Date | null;
 
   @ApiProperty({ type: ReceiptSchoolDto })
   school: ReceiptSchoolDto;

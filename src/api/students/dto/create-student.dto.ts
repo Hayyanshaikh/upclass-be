@@ -64,11 +64,6 @@ export class CreateStudentDto {
   @IsNotEmpty()
   classSectionId!: string;
 
-  @ApiProperty()
-  @IsString()
-  @IsNotEmpty()
-  roll!: string;
-
   @ApiPropertyOptional({ type: Date, nullable: true })
   @IsOptional()
   @Type(() => Date)

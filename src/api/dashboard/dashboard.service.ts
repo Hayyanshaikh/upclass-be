@@ -6,6 +6,8 @@ import {
 } from '@nestjs/common';
 import { WeekDay } from '../../generated/prisma/client.ts';
 import { PrismaService } from '../../database/prisma.service.ts';
+import { FeesService } from '../fees/fees.service.ts';
+import { FEES_PERMISSIONS } from '../fees/entities/fees.permission.ts';
 import {
   DashboardRange,
   FindDashboardOverviewQueryDto,
@@ -59,11 +61,15 @@ type AttendanceGroup = {
 
 @Injectable()
 export class DashboardService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly feesService: FeesService,
+  ) {}
 
   async overview(
     query: FindDashboardOverviewQueryDto,
     schoolId: string,
+    roleId?: string,
   ): Promise<DashboardOverviewResponseDto> {
     if (!schoolId?.trim()) {
       throw new BadRequestException('School context is required.');
@@ -94,6 +100,7 @@ export class DashboardService {
         studentClassGroups,
         academicTerm,
         todayStudentLeaves,
+        feePermissionCount,
       ] = await Promise.all([
         this.prisma.student.count({
           where: { schoolId, status: 'ACTIVE' },
@@ -149,6 +156,14 @@ export class DashboardService {
         this.prisma.studentAttendance.count({
           where: { schoolId, date: today, status: 'LEAVE' },
         }),
+        roleId
+          ? this.prisma.rolePermission.count({
+              where: {
+                roleId,
+                permission: { key: FEES_PERMISSIONS.VIEW },
+              },
+            })
+          : Promise.resolve(0),
       ]);
 
       const markedClassIds = new Set(markedClasses.map(({ classId }) => classId));
@@ -183,6 +198,8 @@ export class DashboardService {
 
       const recentActivities = await this.recentActivities(schoolId);
 
+      const fees = feePermissionCount > 0 ? await this.feeSummary(schoolId) : null;
+
       return {
         statusCode: HttpStatus.OK,
         message: 'Dashboard overview retrieved successfully.',
@@ -206,6 +223,7 @@ export class DashboardService {
             teacherLeaves: pendingLeaveRequests,
             attendanceNotMarked,
           },
+          fees,
           classDistribution,
           todayTimetable,
           recentActivities,
@@ -542,6 +560,15 @@ export class DashboardService {
       timeZone: 'UTC',
       month: 'short',
     }).format(new Date(Date.UTC(year, month - 1, 1)));
+  }
+
+  private async feeSummary(schoolId: string) {
+    try {
+      return await this.feesService.dashboardSummary(schoolId);
+    } catch (error) {
+      console.error('DASHBOARD FEES SUMMARY ERROR:', error);
+      return null;
+    }
   }
 
   private async todayTimetable(schoolId: string, academicTermId: string) {

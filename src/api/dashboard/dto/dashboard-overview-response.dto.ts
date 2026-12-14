@@ -59,6 +59,35 @@ export class DashboardPendingTasksDto {
   attendanceNotMarked: number;
 }
 
+export class DashboardFeesDto {
+  @ApiProperty({ description: 'Billing period YYYY-MM' })
+  period: string;
+
+  @ApiProperty()
+  expected: number;
+
+  @ApiProperty()
+  collected: number;
+
+  @ApiProperty()
+  outstanding: number;
+
+  @ApiProperty({ description: 'Collected / expected, 0-100' })
+  collectionRate: number;
+
+  @ApiProperty({ description: 'Students billed in the period' })
+  students: number;
+
+  @ApiProperty({ description: 'Students with the period fully paid' })
+  fullyPaid: number;
+
+  @ApiProperty()
+  overdueStudents: number;
+
+  @ApiProperty()
+  overdueAmount: number;
+}
+
 export class DashboardClassDistributionDto {
   @ApiProperty()
   label: string;
@@ -121,6 +150,13 @@ export class DashboardOverviewDataDto {
 
   @ApiProperty({ type: DashboardPendingTasksDto })
   pendingTasks: DashboardPendingTasksDto;
+
+  @ApiProperty({
+    type: DashboardFeesDto,
+    nullable: true,
+    description: 'Null when the user cannot view fees.',
+  })
+  fees: DashboardFeesDto | null;
 
   @ApiProperty({ type: [DashboardClassDistributionDto] })
   classDistribution: DashboardClassDistributionDto[];

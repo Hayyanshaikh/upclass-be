@@ -96,6 +96,18 @@ type FeeEvaluation = {
   applicableFine: number;
 };
 
+export type FeesDashboardSummary = {
+  period: string;
+  expected: number;
+  collected: number;
+  outstanding: number;
+  collectionRate: number;
+  students: number;
+  fullyPaid: number;
+  overdueStudents: number;
+  overdueAmount: number;
+};
+
 type FeeEvaluationInput = {
   total: Prisma.Decimal | number;
   paid: Prisma.Decimal | number;
@@ -208,6 +220,54 @@ export class FeesService {
     } catch {
       throw new InternalServerErrorException('Failed to retrieve fees.');
     }
+  }
+
+  async dashboardSummary(schoolId: string): Promise<FeesDashboardSummary> {
+    this.ensureSchoolContext(schoolId);
+
+    const period = this.currentPeriod();
+    await this.ensurePeriodRecords(schoolId, period);
+
+    const records = await this.prisma.studentFee.findMany({
+      where: {
+        schoolId,
+        period,
+        student: {
+          schoolId,
+          OR: [
+            { admissionDate: null },
+            { admissionDate: { lt: this.periodEndExclusive(period) } },
+          ],
+        },
+      },
+      include: this.feeInclude,
+    });
+
+    const rows = this.groupedRows(records);
+    const summary = this.buildSummary(rows);
+    const overdueRows = rows.filter((row) => row.status === 'Overdue');
+
+    return {
+      period,
+      expected: summary.totalExpected,
+      collected: summary.totalCollected,
+      outstanding: summary.totalOutstanding,
+      collectionRate:
+        summary.totalExpected > 0
+          ? Math.min(
+              100,
+              Math.round(
+                (summary.totalCollected / summary.totalExpected) * 100,
+              ),
+            )
+          : 0,
+      students: rows.length,
+      fullyPaid: summary.paidCount,
+      overdueStudents: overdueRows.length,
+      overdueAmount: round2(
+        overdueRows.reduce((sum, row) => sum + row.balance, 0),
+      ),
+    };
   }
 
   async findOne(
@@ -505,7 +565,7 @@ export class FeesService {
     return {
       statusCode: HttpStatus.OK,
       message: 'Fee receipt retrieved successfully.',
-      data: this.toReceipt(payment),
+      data: await this.toReceipt(payment),
     };
   }
 
@@ -1366,7 +1426,36 @@ export class FeesService {
     };
   }
 
-  private toReceipt(payment: PaymentWithRelations): FeeReceiptDto {
+  private async toReceipt(
+    payment: PaymentWithRelations,
+  ): Promise<FeeReceiptDto> {
+    const balance = round2(
+      payment.lines.reduce((sum, line) => {
+        const fee = line.studentFee;
+        return (
+          sum +
+          Math.max(
+            0,
+            round2(
+              Number(fee.total) - Number(fee.paid) - Number(fee.discount),
+            ),
+          )
+        );
+      }, 0),
+    );
+
+    const studentFees = await this.prisma.studentFee.findMany({
+      where: { studentId: payment.studentId, schoolId: payment.schoolId },
+      select: { total: true, paid: true, discount: true, dueDate: true },
+      orderBy: [{ dueDate: 'asc' }, { id: 'asc' }],
+    });
+    const nextDue =
+      studentFees.find(
+        (fee) =>
+          round2(Number(fee.total) - Number(fee.paid) - Number(fee.discount)) >
+          0,
+      )?.dueDate ?? null;
+
     return {
       id: payment.id,
       receiptNo: payment.receiptNo,
@@ -1377,6 +1466,8 @@ export class FeesService {
       lateFine: Number(payment.lateFine),
       reference: payment.reference,
       remarks: payment.remarks,
+      balance,
+      nextDue,
       school: {
         name: payment.school.name,
         address: payment.school.address,
@@ -1394,9 +1485,33 @@ export class FeesService {
         phone: payment.student.phone,
       },
       lines: payment.lines.map((line) => {
+        const month = Number(line.studentFee.period.slice(5, 7));
         const heads = (
           line.studentFee.feeStructure?.feeHeads ?? []
-        ).filter((head) => head.billingType === line.studentFee.kind);
+        )
+          .filter((head) =>
+            line.studentFee.kind === 'YEARLY'
+              ? head.billingType === 'YEARLY' && head.applyMonth === month
+              : head.billingType === line.studentFee.kind,
+          )
+          .sort((first, second) => first.sortOrder - second.sortOrder);
+        const principal = round2(
+          Number(line.amount) - Number(line.lateFine),
+        );
+        const basis = round2(
+          heads.reduce((sum, head) => sum + Number(head.amount), 0),
+        );
+        let allocated = 0;
+        const headShares = heads.map((head, index) => {
+          const isLast = index === heads.length - 1;
+          const share = isLast
+            ? round2(principal - allocated)
+            : basis > 0
+              ? round2((principal * Number(head.amount)) / basis)
+              : 0;
+          allocated = round2(allocated + share);
+          return { name: head.name, amount: Math.max(0, share) };
+        });
         return {
           period: line.studentFee.period,
           kind: KIND_FROM_DB[line.studentFee.kind] ?? 'Monthly',
@@ -1407,6 +1522,7 @@ export class FeesService {
           amount: Number(line.amount),
           discount: Number(line.discount),
           lateFine: Number(line.lateFine),
+          heads: headShares,
         };
       }),
     };
