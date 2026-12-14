@@ -41,7 +41,7 @@ export class DashboardController {
     @Req() req: AuthenticatedRequest,
   ): Promise<DashboardOverviewResponseDto> {
     const schoolId = req.headers['schoolid'] as string;
-    return this.dashboardService.overview(query, schoolId);
+    return this.dashboardService.overview(query, schoolId, req.user?.role);
   }
 
   @Permissions('dashboard.view')

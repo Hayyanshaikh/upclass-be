@@ -46,6 +46,40 @@ export class StudentsService {
     };
   }
 
+  private async nextRollNumber(schoolId: string): Promise<string> {
+    const rolls = await this.prisma.student.findMany({
+      where: { schoolId },
+      select: { roll: true },
+    });
+
+    let max = 99;
+    for (const { roll } of rolls) {
+      if (/^\d+$/.test(roll)) {
+        max = Math.max(max, Number(roll));
+      }
+    }
+
+    return String(max + 1).padStart(6, '0');
+  }
+
+  private async createWithNextRoll(
+    data: Omit<Prisma.StudentUncheckedCreateInput, 'roll'>,
+  ) {
+    for (let attempt = 0; ; attempt += 1) {
+      try {
+        return await this.prisma.student.create({
+          data: { ...data, roll: await this.nextRollNumber(data.schoolId) },
+          include: this.studentInclude,
+        });
+      } catch (error) {
+        const isRollConflict =
+          error instanceof Prisma.PrismaClientKnownRequestError &&
+          error.code === 'P2002';
+        if (!isRollConflict || attempt >= 4) throw error;
+      }
+    }
+  }
+
   async create(
     dto: CreateStudentDto,
     schoolId: string,
@@ -57,7 +91,6 @@ export class StudentsService {
 
       const firstName = dto.firstName?.trim();
       const lastName = dto.lastName?.trim();
-      const roll = dto.roll?.trim();
       const guardian = dto.guardian?.trim();
       const relation = dto.relation?.trim();
       const phone = dto.phone?.trim();
@@ -75,9 +108,6 @@ export class StudentsService {
       }
       if (!classSectionId) {
         throw new BadRequestException('Section is required.');
-      }
-      if (!roll) {
-        throw new BadRequestException('Roll number is required.');
       }
       if (!guardian) {
         throw new BadRequestException('Guardian name is required.');
@@ -107,28 +137,24 @@ export class StudentsService {
         );
       }
 
-      const student = await this.prisma.student.create({
-        data: {
-          schoolId,
-          firstName,
-          lastName,
-          dateOfBirth: dto.dateOfBirth,
-          gender: dto.gender,
-          identityNumber: dto.identityNumber,
-          bloodGroup: dto.bloodGroup,
-          classId: classroom.id,
-          classSectionId: classSection.id,
-          roll,
-          admissionDate: dto.admissionDate,
-          status: dto.status,
-          guardian,
-          relation,
-          phone,
-          email: dto.email,
-          address: dto.address,
-          photo: dto.photo,
-        },
-        include: this.studentInclude,
+      const student = await this.createWithNextRoll({
+        schoolId,
+        firstName,
+        lastName,
+        dateOfBirth: dto.dateOfBirth,
+        gender: dto.gender,
+        identityNumber: dto.identityNumber,
+        bloodGroup: dto.bloodGroup,
+        classId: classroom.id,
+        classSectionId: classSection.id,
+        admissionDate: dto.admissionDate,
+        status: dto.status,
+        guardian,
+        relation,
+        phone,
+        email: dto.email,
+        address: dto.address,
+        photo: dto.photo,
       });
 
       return {
@@ -275,9 +301,6 @@ export class StudentsService {
       if (dto.classSectionId !== undefined && !dto.classSectionId?.trim()) {
         throw new BadRequestException('Section is required.');
       }
-      if (dto.roll !== undefined && !dto.roll?.trim()) {
-        throw new BadRequestException('Roll number is required.');
-      }
       if (dto.guardian !== undefined && !dto.guardian?.trim()) {
         throw new BadRequestException('Guardian name is required.');
       }
@@ -352,7 +375,6 @@ export class StudentsService {
           ...(dto.classSectionId !== undefined && {
             classSectionId: dto.classSectionId.trim(),
           }),
-          ...(dto.roll !== undefined && { roll: dto.roll.trim() }),
           ...(dto.admissionDate !== undefined && {
             admissionDate: dto.admissionDate,
           }),
@@ -439,7 +461,7 @@ export class StudentsService {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       if (error.code === 'P2002') {
         throw new ConflictException(
-          'A student with this roll number already exists in this school.',
+          'Could not assign a unique roll number. Please try again.',
         );
       }
       if (error.code === 'P2003') {
