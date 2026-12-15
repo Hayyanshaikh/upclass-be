@@ -249,3 +249,23 @@ export const FeePaymentMethod = {
 } as const
 
 export type FeePaymentMethod = (typeof FeePaymentMethod)[keyof typeof FeePaymentMethod]
+
+
+export const ExamType = {
+  MID_TERM: 'MID_TERM',
+  MONTHLY_TEST: 'MONTHLY_TEST',
+  QUIZ: 'QUIZ',
+  PRACTICAL: 'PRACTICAL',
+  UNIT_TEST: 'UNIT_TEST'
+} as const
+
+export type ExamType = (typeof ExamType)[keyof typeof ExamType]
+
+
+export const GradingScale = {
+  LETTER: 'LETTER',
+  PERCENTAGE: 'PERCENTAGE',
+  PASS_FAIL: 'PASS_FAIL'
+} as const
+
+export type GradingScale = (typeof GradingScale)[keyof typeof GradingScale]

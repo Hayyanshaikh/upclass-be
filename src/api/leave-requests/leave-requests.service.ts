@@ -47,6 +47,23 @@ const leaveRequestInclude = {
 
 const MAX_REQUEST_DAYS = 365;
 const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
+const WEEKDAY_NAMES = [
+  'SUNDAY',
+  'MONDAY',
+  'TUESDAY',
+  'WEDNESDAY',
+  'THURSDAY',
+  'FRIDAY',
+  'SATURDAY',
+] as const;
+const DEFAULT_WORKING_DAYS = [
+  'MONDAY',
+  'TUESDAY',
+  'WEDNESDAY',
+  'THURSDAY',
+  'FRIDAY',
+  'SATURDAY',
+];
 
 type PendingLeaveRequest = {
   id: string;
@@ -188,6 +205,7 @@ export class LeaveRequestsService {
         select: { approvalRequired: true },
       });
       const autoApproved = policySettings?.approvalRequired === false;
+      const workingDays = await this.getWorkingDays(schoolId);
 
       const requestData = {
         schoolId,
@@ -221,7 +239,11 @@ export class LeaveRequestsService {
               include: leaveRequestInclude,
             });
 
-            for (const date of this.enumerateDates(fromDate, toDate)) {
+            for (const date of this.enumerateDates(
+              fromDate,
+              toDate,
+              workingDays,
+            )) {
               await tx.teacherAttendance.upsert({
                 where: {
                   teacherId_date: { teacherId: teacher.id, date },
@@ -369,6 +391,7 @@ export class LeaveRequestsService {
 
     try {
       const current = await this.findPending(id, schoolId, 'approved');
+      const workingDays = await this.getWorkingDays(schoolId);
 
       const updated = await this.prisma.runInTransaction(async (tx) => {
         const request = await tx.leaveRequest.update({
@@ -383,7 +406,11 @@ export class LeaveRequestsService {
           include: leaveRequestInclude,
         });
 
-        for (const date of this.enumerateDates(current.fromDate, current.toDate)) {
+        for (const date of this.enumerateDates(
+          current.fromDate,
+          current.toDate,
+          workingDays,
+        )) {
           await tx.teacherAttendance.upsert({
             where: {
               teacherId_date: { teacherId: current.teacherId, date },
@@ -841,16 +868,36 @@ export class LeaveRequestsService {
     );
   }
 
-  private enumerateDates(fromDate: Date, toDate: Date): Date[] {
+  private enumerateDates(
+    fromDate: Date,
+    toDate: Date,
+    workingDays: Set<string>,
+  ): Date[] {
     const dates: Date[] = [];
     const cursor = new Date(fromDate);
 
     while (cursor.getTime() <= toDate.getTime()) {
-      dates.push(new Date(cursor));
+      if (workingDays.has(WEEKDAY_NAMES[cursor.getUTCDay()])) {
+        dates.push(new Date(cursor));
+      }
       cursor.setUTCDate(cursor.getUTCDate() + 1);
     }
 
     return dates;
+  }
+
+  private async getWorkingDays(schoolId: string): Promise<Set<string>> {
+    const school = await this.prisma.school.findUnique({
+      where: { id: schoolId },
+      select: { workingDays: true },
+    });
+    const configuredDays = (school?.workingDays ?? []).map((day) =>
+      day.toUpperCase(),
+    );
+
+    return new Set(
+      configuredDays.length ? configuredDays : DEFAULT_WORKING_DAYS,
+    );
   }
 
   private monthRange(month: string): { gte: Date; lt: Date } {

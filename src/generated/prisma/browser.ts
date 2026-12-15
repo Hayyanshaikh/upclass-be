@@ -202,3 +202,23 @@ export type FeePayment = Prisma.FeePaymentModel
  * 
  */
 export type FeePaymentLine = Prisma.FeePaymentLineModel
+/**
+ * Model Exam
+ * 
+ */
+export type Exam = Prisma.ExamModel
+/**
+ * Model ExamClass
+ * 
+ */
+export type ExamClass = Prisma.ExamClassModel
+/**
+ * Model ExamSubject
+ * 
+ */
+export type ExamSubject = Prisma.ExamSubjectModel
+/**
+ * Model ExamMark
+ * 
+ */
+export type ExamMark = Prisma.ExamMarkModel

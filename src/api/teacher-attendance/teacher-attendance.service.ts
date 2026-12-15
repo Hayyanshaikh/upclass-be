@@ -282,6 +282,7 @@ export class TeacherAttendanceService {
     schoolId: string,
   ): Promise<TeacherAttendanceListResponseDto> {
     this.ensureSchoolContext(schoolId);
+    await this.ensureTodayAutoAbsent(schoolId);
 
     const { limit = 10, offset = 0, searchKey, date, teacherId, status } = query;
     const where: Prisma.TeacherAttendanceWhereInput = {
@@ -379,12 +380,21 @@ export class TeacherAttendanceService {
       });
 
       const statusByTeacherDate = new Map<string, TeacherAttendanceStatus>();
+      const recordDatesByTeacher = new Map<string, Set<number>>();
 
       for (const record of records) {
         statusByTeacherDate.set(
           `${record.teacherId}|${this.utcDateKey(record.date)}`,
           record.status,
         );
+
+        const recordDate = this.startOfUtcDay(record.date);
+        if (recordDate >= rangeEnd) continue;
+
+        const recordDates =
+          recordDatesByTeacher.get(record.teacherId) ?? new Set<number>();
+        recordDates.add(recordDate.getTime());
+        recordDatesByTeacher.set(record.teacherId, recordDates);
       }
 
       const rows = teachers
@@ -404,9 +414,20 @@ export class TeacherAttendanceService {
             leave: 0,
           };
 
-          for (const date of workingDates) {
-            if (date < joined) continue;
+          const dateTimes = new Set<number>();
 
+          for (const date of workingDates) {
+            if (date >= joined) dateTimes.add(date.getTime());
+          }
+
+          for (const time of recordDatesByTeacher.get(teacher.id) ?? []) {
+            dateTimes.add(time);
+          }
+
+          for (const time of Array.from(dateTimes).sort(
+            (first, second) => first - second,
+          )) {
+            const date = new Date(time);
             const status = statusByTeacherDate.get(
               `${teacher.id}|${this.utcDateKey(date)}`,
             );
@@ -458,7 +479,9 @@ export class TeacherAttendanceService {
 
   async autoAbsent(): Promise<TeacherAttendanceAutoAbsentResponseDto> {
     try {
-      const today = this.toDateOnly(this.getNowParts().date);
+      const now = this.getNowParts();
+      const today = this.toDateOnly(now.date);
+      const nowMinutes = this.toMinutes(now.time);
       const windowStart = new Date(today);
       windowStart.setUTCDate(
         windowStart.getUTCDate() - AUTO_ABSENT_BACKFILL_DAYS,
@@ -466,7 +489,7 @@ export class TeacherAttendanceService {
 
       const schools = await this.prisma.school.findMany({
         where: { isActive: true },
-        select: { id: true, workingDays: true },
+        select: { id: true, workingDays: true, closingTime: true },
       });
 
       let created = 0;
@@ -479,6 +502,13 @@ export class TeacherAttendanceService {
         const workingDays = new Set(
           configuredDays.length ? configuredDays : DEFAULT_WORKING_DAYS,
         );
+        const includeToday =
+          Boolean(school.closingTime) &&
+          nowMinutes > this.toMinutes(school.closingTime as string);
+        const rangeEnd = new Date(today);
+        if (includeToday) {
+          rangeEnd.setUTCDate(rangeEnd.getUTCDate() + 1);
+        }
 
         const [teachers, records] = await Promise.all([
           this.prisma.teacher.findMany({
@@ -488,7 +518,7 @@ export class TeacherAttendanceService {
           this.prisma.teacherAttendance.findMany({
             where: {
               schoolId: school.id,
-              date: { gte: windowStart, lt: today },
+              date: { gte: windowStart, lt: rangeEnd },
             },
             select: { teacherId: true, date: true },
           }),
@@ -512,7 +542,7 @@ export class TeacherAttendanceService {
 
         for (
           const cursor = new Date(windowStart);
-          cursor < today;
+          cursor < rangeEnd;
           cursor.setUTCDate(cursor.getUTCDate() + 1)
         ) {
           if (!workingDays.has(WEEKDAY_NAMES[cursor.getUTCDay()])) continue;
@@ -564,6 +594,74 @@ export class TeacherAttendanceService {
       throw new InternalServerErrorException(
         'Failed to generate auto-absent records.',
       );
+    }
+  }
+
+  // Lazily materialize today's absences once the school day is over so the
+  // admin listing is correct even if the cron has not run yet.
+  private async ensureTodayAutoAbsent(schoolId: string): Promise<void> {
+    try {
+      const school = await this.prisma.school.findUnique({
+        where: { id: schoolId },
+        select: { workingDays: true, closingTime: true },
+      });
+
+      if (!school?.closingTime) return;
+
+      const now = this.getNowParts();
+      if (this.toMinutes(now.time) <= this.toMinutes(school.closingTime)) {
+        return;
+      }
+
+      const configuredDays = school.workingDays.map((day) =>
+        day.toUpperCase(),
+      );
+      const workingDays = new Set(
+        configuredDays.length ? configuredDays : DEFAULT_WORKING_DAYS,
+      );
+      if (!workingDays.has(now.day)) return;
+
+      const today = this.toDateOnly(now.date);
+      const [teachers, records] = await Promise.all([
+        this.prisma.teacher.findMany({
+          where: { schoolId, isActive: true },
+          select: { id: true, joiningDate: true, createdAt: true },
+        }),
+        this.prisma.teacherAttendance.findMany({
+          where: { schoolId, date: today },
+          select: { teacherId: true },
+        }),
+      ]);
+
+      if (teachers.length === 0) return;
+
+      const existing = new Set(records.map((record) => record.teacherId));
+      const data = teachers
+        .filter(
+          (teacher) =>
+            this.startOfUtcDay(teacher.joiningDate ?? teacher.createdAt) <=
+              today && !existing.has(teacher.id),
+        )
+        .map((teacher) => ({
+          schoolId,
+          teacherId: teacher.id,
+          date: new Date(today),
+          status: TeacherAttendanceStatus.ABSENT,
+          source: TeacherAttendanceSource.AUTO_ABSENT,
+        }));
+
+      if (data.length === 0) return;
+
+      const result = await this.prisma.teacherAttendance.createMany({
+        data,
+        skipDuplicates: true,
+      });
+
+      if (result.count > 0) {
+        await this.notifyAutoAbsentDigest(schoolId, result.count, today);
+      }
+    } catch {
+      // Best-effort: listing must still work if this fails.
     }
   }
 
