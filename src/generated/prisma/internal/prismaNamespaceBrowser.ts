@@ -87,7 +87,11 @@ export const ModelName = {
   FeeHead: 'FeeHead',
   StudentFee: 'StudentFee',
   FeePayment: 'FeePayment',
-  FeePaymentLine: 'FeePaymentLine'
+  FeePaymentLine: 'FeePaymentLine',
+  Exam: 'Exam',
+  ExamClass: 'ExamClass',
+  ExamSubject: 'ExamSubject',
+  ExamMark: 'ExamMark'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -697,6 +701,69 @@ export const FeePaymentLineScalarFieldEnum = {
 } as const
 
 export type FeePaymentLineScalarFieldEnum = (typeof FeePaymentLineScalarFieldEnum)[keyof typeof FeePaymentLineScalarFieldEnum]
+
+
+export const ExamScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  name: 'name',
+  type: 'type',
+  term: 'term',
+  academicYear: 'academicYear',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  passingPercentage: 'passingPercentage',
+  gradingScale: 'gradingScale',
+  showRank: 'showRank',
+  notifyParents: 'notifyParents',
+  isPublished: 'isPublished',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExamScalarFieldEnum = (typeof ExamScalarFieldEnum)[keyof typeof ExamScalarFieldEnum]
+
+
+export const ExamClassScalarFieldEnum = {
+  id: 'id',
+  examId: 'examId',
+  classId: 'classId'
+} as const
+
+export type ExamClassScalarFieldEnum = (typeof ExamClassScalarFieldEnum)[keyof typeof ExamClassScalarFieldEnum]
+
+
+export const ExamSubjectScalarFieldEnum = {
+  id: 'id',
+  examId: 'examId',
+  subjectId: 'subjectId',
+  subjectName: 'subjectName',
+  date: 'date',
+  startTime: 'startTime',
+  totalMarks: 'totalMarks',
+  passingMarks: 'passingMarks',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExamSubjectScalarFieldEnum = (typeof ExamSubjectScalarFieldEnum)[keyof typeof ExamSubjectScalarFieldEnum]
+
+
+export const ExamMarkScalarFieldEnum = {
+  id: 'id',
+  examId: 'examId',
+  examSubjectId: 'examSubjectId',
+  studentId: 'studentId',
+  marks: 'marks',
+  absent: 'absent',
+  remarks: 'remarks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExamMarkScalarFieldEnum = (typeof ExamMarkScalarFieldEnum)[keyof typeof ExamMarkScalarFieldEnum]
 
 
 export const SortOrder = {
