@@ -437,7 +437,10 @@ export const ModelName = {
   Exam: 'Exam',
   ExamClass: 'ExamClass',
   ExamSubject: 'ExamSubject',
-  ExamMark: 'ExamMark'
+  ExamMark: 'ExamMark',
+  WorkEntry: 'WorkEntry',
+  WorkEntrySubject: 'WorkEntrySubject',
+  WorkEntrySubjectAttachment: 'WorkEntrySubjectAttachment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -453,7 +456,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "school" | "user" | "refreshToken" | "role" | "permission" | "rolePermission" | "subject" | "documents" | "teacher" | "section" | "period" | "class" | "classSection" | "student" | "academicYear" | "academicTerm" | "academicYearTerm" | "leavePolicy" | "leavePolicySetting" | "leaveRequest" | "leaveRequestAttachment" | "timetableEntry" | "teacherAttendance" | "studentAttendance" | "systemModule" | "plan" | "planModule" | "schoolSubscription" | "subscriptionRequest" | "notification" | "notificationSetting" | "fcmToken" | "feeStructure" | "feeHead" | "studentFee" | "feePayment" | "feePaymentLine" | "exam" | "examClass" | "examSubject" | "examMark"
+    modelProps: "school" | "user" | "refreshToken" | "role" | "permission" | "rolePermission" | "subject" | "documents" | "teacher" | "section" | "period" | "class" | "classSection" | "student" | "academicYear" | "academicTerm" | "academicYearTerm" | "leavePolicy" | "leavePolicySetting" | "leaveRequest" | "leaveRequestAttachment" | "timetableEntry" | "teacherAttendance" | "studentAttendance" | "systemModule" | "plan" | "planModule" | "schoolSubscription" | "subscriptionRequest" | "notification" | "notificationSetting" | "fcmToken" | "feeStructure" | "feeHead" | "studentFee" | "feePayment" | "feePaymentLine" | "exam" | "examClass" | "examSubject" | "examMark" | "workEntry" | "workEntrySubject" | "workEntrySubjectAttachment"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3491,6 +3494,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    WorkEntry: {
+      payload: Prisma.$WorkEntryPayload<ExtArgs>
+      fields: Prisma.WorkEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WorkEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WorkEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.WorkEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WorkEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntryPayload>
+        }
+        findMany: {
+          args: Prisma.WorkEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntryPayload>[]
+        }
+        create: {
+          args: Prisma.WorkEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntryPayload>
+        }
+        createMany: {
+          args: Prisma.WorkEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WorkEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.WorkEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntryPayload>
+        }
+        update: {
+          args: Prisma.WorkEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.WorkEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WorkEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WorkEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.WorkEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.WorkEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWorkEntry>
+        }
+        groupBy: {
+          args: Prisma.WorkEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WorkEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkEntryCountAggregateOutputType> | number
+        }
+      }
+    }
+    WorkEntrySubject: {
+      payload: Prisma.$WorkEntrySubjectPayload<ExtArgs>
+      fields: Prisma.WorkEntrySubjectFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WorkEntrySubjectFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WorkEntrySubjectFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectPayload>
+        }
+        findFirst: {
+          args: Prisma.WorkEntrySubjectFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WorkEntrySubjectFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectPayload>
+        }
+        findMany: {
+          args: Prisma.WorkEntrySubjectFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectPayload>[]
+        }
+        create: {
+          args: Prisma.WorkEntrySubjectCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectPayload>
+        }
+        createMany: {
+          args: Prisma.WorkEntrySubjectCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WorkEntrySubjectCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectPayload>[]
+        }
+        delete: {
+          args: Prisma.WorkEntrySubjectDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectPayload>
+        }
+        update: {
+          args: Prisma.WorkEntrySubjectUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectPayload>
+        }
+        deleteMany: {
+          args: Prisma.WorkEntrySubjectDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WorkEntrySubjectUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WorkEntrySubjectUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectPayload>[]
+        }
+        upsert: {
+          args: Prisma.WorkEntrySubjectUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectPayload>
+        }
+        aggregate: {
+          args: Prisma.WorkEntrySubjectAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWorkEntrySubject>
+        }
+        groupBy: {
+          args: Prisma.WorkEntrySubjectGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkEntrySubjectGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WorkEntrySubjectCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkEntrySubjectCountAggregateOutputType> | number
+        }
+      }
+    }
+    WorkEntrySubjectAttachment: {
+      payload: Prisma.$WorkEntrySubjectAttachmentPayload<ExtArgs>
+      fields: Prisma.WorkEntrySubjectAttachmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WorkEntrySubjectAttachmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectAttachmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WorkEntrySubjectAttachmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectAttachmentPayload>
+        }
+        findFirst: {
+          args: Prisma.WorkEntrySubjectAttachmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectAttachmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WorkEntrySubjectAttachmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectAttachmentPayload>
+        }
+        findMany: {
+          args: Prisma.WorkEntrySubjectAttachmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectAttachmentPayload>[]
+        }
+        create: {
+          args: Prisma.WorkEntrySubjectAttachmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectAttachmentPayload>
+        }
+        createMany: {
+          args: Prisma.WorkEntrySubjectAttachmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WorkEntrySubjectAttachmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectAttachmentPayload>[]
+        }
+        delete: {
+          args: Prisma.WorkEntrySubjectAttachmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectAttachmentPayload>
+        }
+        update: {
+          args: Prisma.WorkEntrySubjectAttachmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectAttachmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.WorkEntrySubjectAttachmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WorkEntrySubjectAttachmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WorkEntrySubjectAttachmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectAttachmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.WorkEntrySubjectAttachmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkEntrySubjectAttachmentPayload>
+        }
+        aggregate: {
+          args: Prisma.WorkEntrySubjectAttachmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWorkEntrySubjectAttachment>
+        }
+        groupBy: {
+          args: Prisma.WorkEntrySubjectAttachmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkEntrySubjectAttachmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WorkEntrySubjectAttachmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkEntrySubjectAttachmentCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4186,6 +4411,52 @@ export const ExamMarkScalarFieldEnum = {
 export type ExamMarkScalarFieldEnum = (typeof ExamMarkScalarFieldEnum)[keyof typeof ExamMarkScalarFieldEnum]
 
 
+export const WorkEntryScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  type: 'type',
+  status: 'status',
+  publishedAt: 'publishedAt',
+  classId: 'classId',
+  classSectionId: 'classSectionId',
+  teacherId: 'teacherId',
+  date: 'date',
+  dueDate: 'dueDate',
+  createdByUserId: 'createdByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkEntryScalarFieldEnum = (typeof WorkEntryScalarFieldEnum)[keyof typeof WorkEntryScalarFieldEnum]
+
+
+export const WorkEntrySubjectScalarFieldEnum = {
+  id: 'id',
+  workEntryId: 'workEntryId',
+  subjectId: 'subjectId',
+  title: 'title',
+  chapter: 'chapter',
+  description: 'description',
+  bookPage: 'bookPage',
+  exercise: 'exercise',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkEntrySubjectScalarFieldEnum = (typeof WorkEntrySubjectScalarFieldEnum)[keyof typeof WorkEntrySubjectScalarFieldEnum]
+
+
+export const WorkEntrySubjectAttachmentScalarFieldEnum = {
+  id: 'id',
+  workEntrySubjectId: 'workEntrySubjectId',
+  name: 'name',
+  url: 'url',
+  createdAt: 'createdAt'
+} as const
+
+export type WorkEntrySubjectAttachmentScalarFieldEnum = (typeof WorkEntrySubjectAttachmentScalarFieldEnum)[keyof typeof WorkEntrySubjectAttachmentScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -4670,6 +4941,34 @@ export type EnumGradingScaleFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
 export type ListEnumGradingScaleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GradingScale[]'>
     
 
+
+/**
+ * Reference to a field of type 'WorkEntryType'
+ */
+export type EnumWorkEntryTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WorkEntryType'>
+    
+
+
+/**
+ * Reference to a field of type 'WorkEntryType[]'
+ */
+export type ListEnumWorkEntryTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WorkEntryType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'WorkEntryStatus'
+ */
+export type EnumWorkEntryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WorkEntryStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'WorkEntryStatus[]'
+ */
+export type ListEnumWorkEntryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WorkEntryStatus[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -4862,6 +5161,9 @@ export type GlobalOmitConfig = {
   examClass?: Prisma.ExamClassOmit
   examSubject?: Prisma.ExamSubjectOmit
   examMark?: Prisma.ExamMarkOmit
+  workEntry?: Prisma.WorkEntryOmit
+  workEntrySubject?: Prisma.WorkEntrySubjectOmit
+  workEntrySubjectAttachment?: Prisma.WorkEntrySubjectAttachmentOmit
 }
 
 /* Types for Logging */

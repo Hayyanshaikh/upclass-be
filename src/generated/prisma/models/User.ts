@@ -244,6 +244,7 @@ export type UserWhereInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   fcmTokens?: Prisma.FcmTokenListRelationFilter
+  workEntries?: Prisma.WorkEntryListRelationFilter
   school?: Prisma.XOR<Prisma.SchoolNullableScalarRelationFilter, Prisma.SchoolWhereInput> | null
 }
 
@@ -266,6 +267,7 @@ export type UserOrderByWithRelationInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   fcmTokens?: Prisma.FcmTokenOrderByRelationAggregateInput
+  workEntries?: Prisma.WorkEntryOrderByRelationAggregateInput
   school?: Prisma.SchoolOrderByWithRelationInput
 }
 
@@ -291,6 +293,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   reviewedLeaveRequests?: Prisma.LeaveRequestListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   fcmTokens?: Prisma.FcmTokenListRelationFilter
+  workEntries?: Prisma.WorkEntryListRelationFilter
   school?: Prisma.XOR<Prisma.SchoolNullableScalarRelationFilter, Prisma.SchoolWhereInput> | null
 }, "id" | "email" | "phone">
 
@@ -347,6 +350,7 @@ export type UserCreateInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   fcmTokens?: Prisma.FcmTokenCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutCreatedByUserInput
   school?: Prisma.SchoolCreateNestedOneWithoutUsersInput
 }
 
@@ -368,6 +372,7 @@ export type UserUncheckedCreateInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   fcmTokens?: Prisma.FcmTokenUncheckedCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutCreatedByUserInput
 }
 
 export type UserUpdateInput = {
@@ -387,6 +392,7 @@ export type UserUpdateInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestUpdateManyWithoutReviewedByUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   fcmTokens?: Prisma.FcmTokenUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutCreatedByUserNestedInput
   school?: Prisma.SchoolUpdateOneWithoutUsersNestedInput
 }
 
@@ -408,6 +414,7 @@ export type UserUncheckedUpdateInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   fcmTokens?: Prisma.FcmTokenUncheckedUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutCreatedByUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -674,6 +681,22 @@ export type UserUpdateOneRequiredWithoutFcmTokensNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFcmTokensInput, Prisma.UserUpdateWithoutFcmTokensInput>, Prisma.UserUncheckedUpdateWithoutFcmTokensInput>
 }
 
+export type UserCreateNestedOneWithoutWorkEntriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkEntriesInput, Prisma.UserUncheckedCreateWithoutWorkEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutWorkEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkEntriesInput, Prisma.UserUncheckedCreateWithoutWorkEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkEntriesInput
+  upsert?: Prisma.UserUpsertWithoutWorkEntriesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkEntriesInput, Prisma.UserUpdateWithoutWorkEntriesInput>, Prisma.UserUncheckedUpdateWithoutWorkEntriesInput>
+}
+
 export type UserCreateWithoutSchoolInput = {
   id?: string
   name: string
@@ -691,6 +714,7 @@ export type UserCreateWithoutSchoolInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   fcmTokens?: Prisma.FcmTokenCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutCreatedByUserInput
 }
 
 export type UserUncheckedCreateWithoutSchoolInput = {
@@ -710,6 +734,7 @@ export type UserUncheckedCreateWithoutSchoolInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   fcmTokens?: Prisma.FcmTokenUncheckedCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutCreatedByUserInput
 }
 
 export type UserCreateOrConnectWithoutSchoolInput = {
@@ -772,6 +797,7 @@ export type UserCreateWithoutRefreshTokensInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   fcmTokens?: Prisma.FcmTokenCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutCreatedByUserInput
   school?: Prisma.SchoolCreateNestedOneWithoutUsersInput
 }
 
@@ -792,6 +818,7 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   fcmTokens?: Prisma.FcmTokenUncheckedCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutCreatedByUserInput
 }
 
 export type UserCreateOrConnectWithoutRefreshTokensInput = {
@@ -826,6 +853,7 @@ export type UserUpdateWithoutRefreshTokensInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestUpdateManyWithoutReviewedByUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   fcmTokens?: Prisma.FcmTokenUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutCreatedByUserNestedInput
   school?: Prisma.SchoolUpdateOneWithoutUsersNestedInput
 }
 
@@ -846,6 +874,7 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   fcmTokens?: Prisma.FcmTokenUncheckedUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutCreatedByUserNestedInput
 }
 
 export type UserCreateWithoutRoleInput = {
@@ -864,6 +893,7 @@ export type UserCreateWithoutRoleInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   fcmTokens?: Prisma.FcmTokenCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutCreatedByUserInput
   school?: Prisma.SchoolCreateNestedOneWithoutUsersInput
 }
 
@@ -884,6 +914,7 @@ export type UserUncheckedCreateWithoutRoleInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   fcmTokens?: Prisma.FcmTokenUncheckedCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutCreatedByUserInput
 }
 
 export type UserCreateOrConnectWithoutRoleInput = {
@@ -928,6 +959,7 @@ export type UserCreateWithoutTeachersInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   fcmTokens?: Prisma.FcmTokenCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutCreatedByUserInput
   school?: Prisma.SchoolCreateNestedOneWithoutUsersInput
 }
 
@@ -948,6 +980,7 @@ export type UserUncheckedCreateWithoutTeachersInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   fcmTokens?: Prisma.FcmTokenUncheckedCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutCreatedByUserInput
 }
 
 export type UserCreateOrConnectWithoutTeachersInput = {
@@ -982,6 +1015,7 @@ export type UserUpdateWithoutTeachersInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestUpdateManyWithoutReviewedByUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   fcmTokens?: Prisma.FcmTokenUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutCreatedByUserNestedInput
   school?: Prisma.SchoolUpdateOneWithoutUsersNestedInput
 }
 
@@ -1002,6 +1036,7 @@ export type UserUncheckedUpdateWithoutTeachersInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   fcmTokens?: Prisma.FcmTokenUncheckedUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutCreatedByUserNestedInput
 }
 
 export type UserCreateWithoutReviewedLeaveRequestsInput = {
@@ -1020,6 +1055,7 @@ export type UserCreateWithoutReviewedLeaveRequestsInput = {
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   fcmTokens?: Prisma.FcmTokenCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutCreatedByUserInput
   school?: Prisma.SchoolCreateNestedOneWithoutUsersInput
 }
 
@@ -1040,6 +1076,7 @@ export type UserUncheckedCreateWithoutReviewedLeaveRequestsInput = {
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   fcmTokens?: Prisma.FcmTokenUncheckedCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutCreatedByUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedLeaveRequestsInput = {
@@ -1074,6 +1111,7 @@ export type UserUpdateWithoutReviewedLeaveRequestsInput = {
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   fcmTokens?: Prisma.FcmTokenUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutCreatedByUserNestedInput
   school?: Prisma.SchoolUpdateOneWithoutUsersNestedInput
 }
 
@@ -1094,6 +1132,7 @@ export type UserUncheckedUpdateWithoutReviewedLeaveRequestsInput = {
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   fcmTokens?: Prisma.FcmTokenUncheckedUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutCreatedByUserNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -1112,6 +1151,7 @@ export type UserCreateWithoutNotificationsInput = {
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   reviewedLeaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByUserInput
   fcmTokens?: Prisma.FcmTokenCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutCreatedByUserInput
   school?: Prisma.SchoolCreateNestedOneWithoutUsersInput
 }
 
@@ -1132,6 +1172,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByUserInput
   fcmTokens?: Prisma.FcmTokenUncheckedCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutCreatedByUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -1166,6 +1207,7 @@ export type UserUpdateWithoutNotificationsInput = {
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   reviewedLeaveRequests?: Prisma.LeaveRequestUpdateManyWithoutReviewedByUserNestedInput
   fcmTokens?: Prisma.FcmTokenUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutCreatedByUserNestedInput
   school?: Prisma.SchoolUpdateOneWithoutUsersNestedInput
 }
 
@@ -1186,6 +1228,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByUserNestedInput
   fcmTokens?: Prisma.FcmTokenUncheckedUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutCreatedByUserNestedInput
 }
 
 export type UserCreateWithoutFcmTokensInput = {
@@ -1204,6 +1247,7 @@ export type UserCreateWithoutFcmTokensInput = {
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
   reviewedLeaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutCreatedByUserInput
   school?: Prisma.SchoolCreateNestedOneWithoutUsersInput
 }
 
@@ -1224,6 +1268,7 @@ export type UserUncheckedCreateWithoutFcmTokensInput = {
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutCreatedByUserInput
 }
 
 export type UserCreateOrConnectWithoutFcmTokensInput = {
@@ -1258,6 +1303,7 @@ export type UserUpdateWithoutFcmTokensInput = {
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
   reviewedLeaveRequests?: Prisma.LeaveRequestUpdateManyWithoutReviewedByUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutCreatedByUserNestedInput
   school?: Prisma.SchoolUpdateOneWithoutUsersNestedInput
 }
 
@@ -1278,6 +1324,103 @@ export type UserUncheckedUpdateWithoutFcmTokensInput = {
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutCreatedByUserNestedInput
+}
+
+export type UserCreateWithoutWorkEntriesInput = {
+  id?: string
+  name: string
+  password: string
+  email: string
+  phone?: string | null
+  imageUrl?: string | null
+  isActive?: boolean
+  isSystem?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  teachers?: Prisma.TeacherCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  reviewedLeaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  fcmTokens?: Prisma.FcmTokenCreateNestedManyWithoutUserInput
+  school?: Prisma.SchoolCreateNestedOneWithoutUsersInput
+}
+
+export type UserUncheckedCreateWithoutWorkEntriesInput = {
+  id?: string
+  name: string
+  password: string
+  email: string
+  phone?: string | null
+  imageUrl?: string | null
+  isActive?: boolean
+  isSystem?: boolean
+  roleId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  schoolId?: string | null
+  teachers?: Prisma.TeacherUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  fcmTokens?: Prisma.FcmTokenUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutWorkEntriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkEntriesInput, Prisma.UserUncheckedCreateWithoutWorkEntriesInput>
+}
+
+export type UserUpsertWithoutWorkEntriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorkEntriesInput, Prisma.UserUncheckedUpdateWithoutWorkEntriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkEntriesInput, Prisma.UserUncheckedCreateWithoutWorkEntriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorkEntriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorkEntriesInput, Prisma.UserUncheckedUpdateWithoutWorkEntriesInput>
+}
+
+export type UserUpdateWithoutWorkEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  teachers?: Prisma.TeacherUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  reviewedLeaveRequests?: Prisma.LeaveRequestUpdateManyWithoutReviewedByUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  fcmTokens?: Prisma.FcmTokenUpdateManyWithoutUserNestedInput
+  school?: Prisma.SchoolUpdateOneWithoutUsersNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorkEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  schoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  teachers?: Prisma.TeacherUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  fcmTokens?: Prisma.FcmTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManySchoolInput = {
@@ -1311,6 +1454,7 @@ export type UserUpdateWithoutSchoolInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestUpdateManyWithoutReviewedByUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   fcmTokens?: Prisma.FcmTokenUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutCreatedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSchoolInput = {
@@ -1330,6 +1474,7 @@ export type UserUncheckedUpdateWithoutSchoolInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   fcmTokens?: Prisma.FcmTokenUncheckedUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutCreatedByUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutSchoolInput = {
@@ -1376,6 +1521,7 @@ export type UserUpdateWithoutRoleInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestUpdateManyWithoutReviewedByUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   fcmTokens?: Prisma.FcmTokenUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutCreatedByUserNestedInput
   school?: Prisma.SchoolUpdateOneWithoutUsersNestedInput
 }
 
@@ -1396,6 +1542,7 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   reviewedLeaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   fcmTokens?: Prisma.FcmTokenUncheckedUpdateManyWithoutUserNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutCreatedByUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutRoleInput = {
@@ -1423,6 +1570,7 @@ export type UserCountOutputType = {
   reviewedLeaveRequests: number
   notifications: number
   fcmTokens: number
+  workEntries: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1431,6 +1579,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   reviewedLeaveRequests?: boolean | UserCountOutputTypeCountReviewedLeaveRequestsArgs
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
   fcmTokens?: boolean | UserCountOutputTypeCountFcmTokensArgs
+  workEntries?: boolean | UserCountOutputTypeCountWorkEntriesArgs
 }
 
 /**
@@ -1478,6 +1627,13 @@ export type UserCountOutputTypeCountFcmTokensArgs<ExtArgs extends runtime.Types.
   where?: Prisma.FcmTokenWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWorkEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkEntryWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1498,6 +1654,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   reviewedLeaveRequests?: boolean | Prisma.User$reviewedLeaveRequestsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   fcmTokens?: boolean | Prisma.User$fcmTokensArgs<ExtArgs>
+  workEntries?: boolean | Prisma.User$workEntriesArgs<ExtArgs>
   school?: boolean | Prisma.User$schoolArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -1559,6 +1716,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   reviewedLeaveRequests?: boolean | Prisma.User$reviewedLeaveRequestsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   fcmTokens?: boolean | Prisma.User$fcmTokensArgs<ExtArgs>
+  workEntries?: boolean | Prisma.User$workEntriesArgs<ExtArgs>
   school?: boolean | Prisma.User$schoolArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1580,6 +1738,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     reviewedLeaveRequests: Prisma.$LeaveRequestPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     fcmTokens: Prisma.$FcmTokenPayload<ExtArgs>[]
+    workEntries: Prisma.$WorkEntryPayload<ExtArgs>[]
     school: Prisma.$SchoolPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1995,6 +2154,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   reviewedLeaveRequests<T extends Prisma.User$reviewedLeaveRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedLeaveRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaveRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   fcmTokens<T extends Prisma.User$fcmTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$fcmTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FcmTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workEntries<T extends Prisma.User$workEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   school<T extends Prisma.User$schoolArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$schoolArgs<ExtArgs>>): Prisma.Prisma__SchoolClient<runtime.Types.Result.GetResult<Prisma.$SchoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2555,6 +2715,30 @@ export type User$fcmTokensArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.FcmTokenScalarFieldEnum | Prisma.FcmTokenScalarFieldEnum[]
+}
+
+/**
+ * User.workEntries
+ */
+export type User$workEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkEntry
+   */
+  select?: Prisma.WorkEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkEntry
+   */
+  omit?: Prisma.WorkEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkEntryInclude<ExtArgs> | null
+  where?: Prisma.WorkEntryWhereInput
+  orderBy?: Prisma.WorkEntryOrderByWithRelationInput | Prisma.WorkEntryOrderByWithRelationInput[]
+  cursor?: Prisma.WorkEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkEntryScalarFieldEnum | Prisma.WorkEntryScalarFieldEnum[]
 }
 
 /**

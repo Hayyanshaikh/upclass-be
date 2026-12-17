@@ -270,6 +270,7 @@ export type SubjectWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Subject"> | Date | string
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   timetableEntries?: Prisma.TimetableEntryListRelationFilter
+  workEntries?: Prisma.WorkEntrySubjectListRelationFilter
 }
 
 export type SubjectOrderByWithRelationInput = {
@@ -286,6 +287,7 @@ export type SubjectOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   school?: Prisma.SchoolOrderByWithRelationInput
   timetableEntries?: Prisma.TimetableEntryOrderByRelationAggregateInput
+  workEntries?: Prisma.WorkEntrySubjectOrderByRelationAggregateInput
 }
 
 export type SubjectWhereUniqueInput = Prisma.AtLeast<{
@@ -306,6 +308,7 @@ export type SubjectWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Subject"> | Date | string
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   timetableEntries?: Prisma.TimetableEntryListRelationFilter
+  workEntries?: Prisma.WorkEntrySubjectListRelationFilter
 }, "id" | "schoolId_code">
 
 export type SubjectOrderByWithAggregationInput = {
@@ -357,6 +360,7 @@ export type SubjectCreateInput = {
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutSubjectsInput
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutSubjectInput
+  workEntries?: Prisma.WorkEntrySubjectCreateNestedManyWithoutSubjectInput
 }
 
 export type SubjectUncheckedCreateInput = {
@@ -372,6 +376,7 @@ export type SubjectUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSubjectInput
+  workEntries?: Prisma.WorkEntrySubjectUncheckedCreateNestedManyWithoutSubjectInput
 }
 
 export type SubjectUpdateInput = {
@@ -387,6 +392,7 @@ export type SubjectUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutSubjectsNestedInput
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutSubjectNestedInput
+  workEntries?: Prisma.WorkEntrySubjectUpdateManyWithoutSubjectNestedInput
 }
 
 export type SubjectUncheckedUpdateInput = {
@@ -402,6 +408,7 @@ export type SubjectUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSubjectNestedInput
+  workEntries?: Prisma.WorkEntrySubjectUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
 export type SubjectCreateManyInput = {
@@ -517,6 +524,11 @@ export type SubjectScalarRelationFilter = {
   isNot?: Prisma.SubjectWhereInput
 }
 
+export type SubjectNullableScalarRelationFilter = {
+  is?: Prisma.SubjectWhereInput | null
+  isNot?: Prisma.SubjectWhereInput | null
+}
+
 export type SubjectCreateNestedManyWithoutSchoolInput = {
   create?: Prisma.XOR<Prisma.SubjectCreateWithoutSchoolInput, Prisma.SubjectUncheckedCreateWithoutSchoolInput> | Prisma.SubjectCreateWithoutSchoolInput[] | Prisma.SubjectUncheckedCreateWithoutSchoolInput[]
   connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutSchoolInput | Prisma.SubjectCreateOrConnectWithoutSchoolInput[]
@@ -589,6 +601,22 @@ export type SubjectUpdateOneRequiredWithoutTimetableEntriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SubjectUpdateToOneWithWhereWithoutTimetableEntriesInput, Prisma.SubjectUpdateWithoutTimetableEntriesInput>, Prisma.SubjectUncheckedUpdateWithoutTimetableEntriesInput>
 }
 
+export type SubjectCreateNestedOneWithoutWorkEntriesInput = {
+  create?: Prisma.XOR<Prisma.SubjectCreateWithoutWorkEntriesInput, Prisma.SubjectUncheckedCreateWithoutWorkEntriesInput>
+  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutWorkEntriesInput
+  connect?: Prisma.SubjectWhereUniqueInput
+}
+
+export type SubjectUpdateOneWithoutWorkEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.SubjectCreateWithoutWorkEntriesInput, Prisma.SubjectUncheckedCreateWithoutWorkEntriesInput>
+  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutWorkEntriesInput
+  upsert?: Prisma.SubjectUpsertWithoutWorkEntriesInput
+  disconnect?: Prisma.SubjectWhereInput | boolean
+  delete?: Prisma.SubjectWhereInput | boolean
+  connect?: Prisma.SubjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SubjectUpdateToOneWithWhereWithoutWorkEntriesInput, Prisma.SubjectUpdateWithoutWorkEntriesInput>, Prisma.SubjectUncheckedUpdateWithoutWorkEntriesInput>
+}
+
 export type SubjectCreateWithoutSchoolInput = {
   id?: string
   name: string
@@ -601,6 +629,7 @@ export type SubjectCreateWithoutSchoolInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutSubjectInput
+  workEntries?: Prisma.WorkEntrySubjectCreateNestedManyWithoutSubjectInput
 }
 
 export type SubjectUncheckedCreateWithoutSchoolInput = {
@@ -615,6 +644,7 @@ export type SubjectUncheckedCreateWithoutSchoolInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSubjectInput
+  workEntries?: Prisma.WorkEntrySubjectUncheckedCreateNestedManyWithoutSubjectInput
 }
 
 export type SubjectCreateOrConnectWithoutSchoolInput = {
@@ -672,6 +702,7 @@ export type SubjectCreateWithoutTimetableEntriesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutSubjectsInput
+  workEntries?: Prisma.WorkEntrySubjectCreateNestedManyWithoutSubjectInput
 }
 
 export type SubjectUncheckedCreateWithoutTimetableEntriesInput = {
@@ -686,6 +717,7 @@ export type SubjectUncheckedCreateWithoutTimetableEntriesInput = {
   defaultPassingMarks?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  workEntries?: Prisma.WorkEntrySubjectUncheckedCreateNestedManyWithoutSubjectInput
 }
 
 export type SubjectCreateOrConnectWithoutTimetableEntriesInput = {
@@ -716,6 +748,7 @@ export type SubjectUpdateWithoutTimetableEntriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutSubjectsNestedInput
+  workEntries?: Prisma.WorkEntrySubjectUpdateManyWithoutSubjectNestedInput
 }
 
 export type SubjectUncheckedUpdateWithoutTimetableEntriesInput = {
@@ -730,6 +763,83 @@ export type SubjectUncheckedUpdateWithoutTimetableEntriesInput = {
   defaultPassingMarks?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workEntries?: Prisma.WorkEntrySubjectUncheckedUpdateManyWithoutSubjectNestedInput
+}
+
+export type SubjectCreateWithoutWorkEntriesInput = {
+  id?: string
+  name: string
+  code: string
+  type: $Enums.SubjectType
+  status?: $Enums.SubjectStatus
+  hasPractical?: boolean
+  defaultTotalMarks?: number
+  defaultPassingMarks?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutSubjectsInput
+  timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutSubjectInput
+}
+
+export type SubjectUncheckedCreateWithoutWorkEntriesInput = {
+  id?: string
+  name: string
+  code: string
+  schoolId: string
+  type: $Enums.SubjectType
+  status?: $Enums.SubjectStatus
+  hasPractical?: boolean
+  defaultTotalMarks?: number
+  defaultPassingMarks?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSubjectInput
+}
+
+export type SubjectCreateOrConnectWithoutWorkEntriesInput = {
+  where: Prisma.SubjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.SubjectCreateWithoutWorkEntriesInput, Prisma.SubjectUncheckedCreateWithoutWorkEntriesInput>
+}
+
+export type SubjectUpsertWithoutWorkEntriesInput = {
+  update: Prisma.XOR<Prisma.SubjectUpdateWithoutWorkEntriesInput, Prisma.SubjectUncheckedUpdateWithoutWorkEntriesInput>
+  create: Prisma.XOR<Prisma.SubjectCreateWithoutWorkEntriesInput, Prisma.SubjectUncheckedCreateWithoutWorkEntriesInput>
+  where?: Prisma.SubjectWhereInput
+}
+
+export type SubjectUpdateToOneWithWhereWithoutWorkEntriesInput = {
+  where?: Prisma.SubjectWhereInput
+  data: Prisma.XOR<Prisma.SubjectUpdateWithoutWorkEntriesInput, Prisma.SubjectUncheckedUpdateWithoutWorkEntriesInput>
+}
+
+export type SubjectUpdateWithoutWorkEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumSubjectTypeFieldUpdateOperationsInput | $Enums.SubjectType
+  status?: Prisma.EnumSubjectStatusFieldUpdateOperationsInput | $Enums.SubjectStatus
+  hasPractical?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  defaultTotalMarks?: Prisma.FloatFieldUpdateOperationsInput | number
+  defaultPassingMarks?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutSubjectsNestedInput
+  timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutSubjectNestedInput
+}
+
+export type SubjectUncheckedUpdateWithoutWorkEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumSubjectTypeFieldUpdateOperationsInput | $Enums.SubjectType
+  status?: Prisma.EnumSubjectStatusFieldUpdateOperationsInput | $Enums.SubjectStatus
+  hasPractical?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  defaultTotalMarks?: Prisma.FloatFieldUpdateOperationsInput | number
+  defaultPassingMarks?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
 export type SubjectCreateManySchoolInput = {
@@ -757,6 +867,7 @@ export type SubjectUpdateWithoutSchoolInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutSubjectNestedInput
+  workEntries?: Prisma.WorkEntrySubjectUpdateManyWithoutSubjectNestedInput
 }
 
 export type SubjectUncheckedUpdateWithoutSchoolInput = {
@@ -771,6 +882,7 @@ export type SubjectUncheckedUpdateWithoutSchoolInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSubjectNestedInput
+  workEntries?: Prisma.WorkEntrySubjectUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
 export type SubjectUncheckedUpdateManyWithoutSchoolInput = {
@@ -793,10 +905,12 @@ export type SubjectUncheckedUpdateManyWithoutSchoolInput = {
 
 export type SubjectCountOutputType = {
   timetableEntries: number
+  workEntries: number
 }
 
 export type SubjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   timetableEntries?: boolean | SubjectCountOutputTypeCountTimetableEntriesArgs
+  workEntries?: boolean | SubjectCountOutputTypeCountWorkEntriesArgs
 }
 
 /**
@@ -816,6 +930,13 @@ export type SubjectCountOutputTypeCountTimetableEntriesArgs<ExtArgs extends runt
   where?: Prisma.TimetableEntryWhereInput
 }
 
+/**
+ * SubjectCountOutputType without action
+ */
+export type SubjectCountOutputTypeCountWorkEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkEntrySubjectWhereInput
+}
+
 
 export type SubjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -831,6 +952,7 @@ export type SubjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   timetableEntries?: boolean | Prisma.Subject$timetableEntriesArgs<ExtArgs>
+  workEntries?: boolean | Prisma.Subject$workEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.SubjectCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["subject"]>
 
@@ -882,6 +1004,7 @@ export type SubjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type SubjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   timetableEntries?: boolean | Prisma.Subject$timetableEntriesArgs<ExtArgs>
+  workEntries?: boolean | Prisma.Subject$workEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.SubjectCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SubjectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -896,6 +1019,7 @@ export type $SubjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     school: Prisma.$SchoolPayload<ExtArgs>
     timetableEntries: Prisma.$TimetableEntryPayload<ExtArgs>[]
+    workEntries: Prisma.$WorkEntrySubjectPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1305,6 +1429,7 @@ export interface Prisma__SubjectClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   school<T extends Prisma.SchoolDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolClient<runtime.Types.Result.GetResult<Prisma.$SchoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   timetableEntries<T extends Prisma.Subject$timetableEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Subject$timetableEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimetableEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workEntries<T extends Prisma.Subject$workEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Subject$workEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkEntrySubjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1767,6 +1892,30 @@ export type Subject$timetableEntriesArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.TimetableEntryScalarFieldEnum | Prisma.TimetableEntryScalarFieldEnum[]
+}
+
+/**
+ * Subject.workEntries
+ */
+export type Subject$workEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkEntrySubject
+   */
+  select?: Prisma.WorkEntrySubjectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkEntrySubject
+   */
+  omit?: Prisma.WorkEntrySubjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkEntrySubjectInclude<ExtArgs> | null
+  where?: Prisma.WorkEntrySubjectWhereInput
+  orderBy?: Prisma.WorkEntrySubjectOrderByWithRelationInput | Prisma.WorkEntrySubjectOrderByWithRelationInput[]
+  cursor?: Prisma.WorkEntrySubjectWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkEntrySubjectScalarFieldEnum | Prisma.WorkEntrySubjectScalarFieldEnum[]
 }
 
 /**

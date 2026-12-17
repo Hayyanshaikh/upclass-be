@@ -755,6 +755,40 @@ export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
 }
 
+export type EnumWorkEntryTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.WorkEntryType | Prisma.EnumWorkEntryTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.WorkEntryType[] | Prisma.ListEnumWorkEntryTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WorkEntryType[] | Prisma.ListEnumWorkEntryTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWorkEntryTypeFilter<$PrismaModel> | $Enums.WorkEntryType
+}
+
+export type EnumWorkEntryStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.WorkEntryStatus | Prisma.EnumWorkEntryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WorkEntryStatus[] | Prisma.ListEnumWorkEntryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WorkEntryStatus[] | Prisma.ListEnumWorkEntryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWorkEntryStatusFilter<$PrismaModel> | $Enums.WorkEntryStatus
+}
+
+export type EnumWorkEntryTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.WorkEntryType | Prisma.EnumWorkEntryTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.WorkEntryType[] | Prisma.ListEnumWorkEntryTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WorkEntryType[] | Prisma.ListEnumWorkEntryTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWorkEntryTypeWithAggregatesFilter<$PrismaModel> | $Enums.WorkEntryType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumWorkEntryTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumWorkEntryTypeFilter<$PrismaModel>
+}
+
+export type EnumWorkEntryStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.WorkEntryStatus | Prisma.EnumWorkEntryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WorkEntryStatus[] | Prisma.ListEnumWorkEntryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WorkEntryStatus[] | Prisma.ListEnumWorkEntryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWorkEntryStatusWithAggregatesFilter<$PrismaModel> | $Enums.WorkEntryStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumWorkEntryStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumWorkEntryStatusFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -1485,6 +1519,40 @@ export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedFloatNullableFilter<$PrismaModel>
   _min?: Prisma.NestedFloatNullableFilter<$PrismaModel>
   _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumWorkEntryTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.WorkEntryType | Prisma.EnumWorkEntryTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.WorkEntryType[] | Prisma.ListEnumWorkEntryTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WorkEntryType[] | Prisma.ListEnumWorkEntryTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWorkEntryTypeFilter<$PrismaModel> | $Enums.WorkEntryType
+}
+
+export type NestedEnumWorkEntryStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.WorkEntryStatus | Prisma.EnumWorkEntryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WorkEntryStatus[] | Prisma.ListEnumWorkEntryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WorkEntryStatus[] | Prisma.ListEnumWorkEntryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWorkEntryStatusFilter<$PrismaModel> | $Enums.WorkEntryStatus
+}
+
+export type NestedEnumWorkEntryTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.WorkEntryType | Prisma.EnumWorkEntryTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.WorkEntryType[] | Prisma.ListEnumWorkEntryTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WorkEntryType[] | Prisma.ListEnumWorkEntryTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWorkEntryTypeWithAggregatesFilter<$PrismaModel> | $Enums.WorkEntryType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumWorkEntryTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumWorkEntryTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumWorkEntryStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.WorkEntryStatus | Prisma.EnumWorkEntryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WorkEntryStatus[] | Prisma.ListEnumWorkEntryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WorkEntryStatus[] | Prisma.ListEnumWorkEntryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWorkEntryStatusWithAggregatesFilter<$PrismaModel> | $Enums.WorkEntryStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumWorkEntryStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumWorkEntryStatusFilter<$PrismaModel>
 }
 
 

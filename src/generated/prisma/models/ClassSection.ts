@@ -245,6 +245,7 @@ export type ClassSectionWhereInput = {
   teacher?: Prisma.XOR<Prisma.TeacherScalarRelationFilter, Prisma.TeacherWhereInput>
   students?: Prisma.StudentListRelationFilter
   timetableEntries?: Prisma.TimetableEntryListRelationFilter
+  workEntries?: Prisma.WorkEntryListRelationFilter
 }
 
 export type ClassSectionOrderByWithRelationInput = {
@@ -261,6 +262,7 @@ export type ClassSectionOrderByWithRelationInput = {
   teacher?: Prisma.TeacherOrderByWithRelationInput
   students?: Prisma.StudentOrderByRelationAggregateInput
   timetableEntries?: Prisma.TimetableEntryOrderByRelationAggregateInput
+  workEntries?: Prisma.WorkEntryOrderByRelationAggregateInput
 }
 
 export type ClassSectionWhereUniqueInput = Prisma.AtLeast<{
@@ -281,6 +283,7 @@ export type ClassSectionWhereUniqueInput = Prisma.AtLeast<{
   teacher?: Prisma.XOR<Prisma.TeacherScalarRelationFilter, Prisma.TeacherWhereInput>
   students?: Prisma.StudentListRelationFilter
   timetableEntries?: Prisma.TimetableEntryListRelationFilter
+  workEntries?: Prisma.WorkEntryListRelationFilter
 }, "id" | "classId_sectionId">
 
 export type ClassSectionOrderByWithAggregationInput = {
@@ -324,6 +327,7 @@ export type ClassSectionCreateInput = {
   teacher: Prisma.TeacherCreateNestedOneWithoutClassSectionsInput
   students?: Prisma.StudentCreateNestedManyWithoutClassSectionInput
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutClassSectionInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutClassSectionInput
 }
 
 export type ClassSectionUncheckedCreateInput = {
@@ -337,6 +341,7 @@ export type ClassSectionUncheckedCreateInput = {
   updatedAt?: Date | string
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutClassSectionInput
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutClassSectionInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutClassSectionInput
 }
 
 export type ClassSectionUpdateInput = {
@@ -350,6 +355,7 @@ export type ClassSectionUpdateInput = {
   teacher?: Prisma.TeacherUpdateOneRequiredWithoutClassSectionsNestedInput
   students?: Prisma.StudentUpdateManyWithoutClassSectionNestedInput
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutClassSectionNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutClassSectionNestedInput
 }
 
 export type ClassSectionUncheckedUpdateInput = {
@@ -363,6 +369,7 @@ export type ClassSectionUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   students?: Prisma.StudentUncheckedUpdateManyWithoutClassSectionNestedInput
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutClassSectionNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutClassSectionNestedInput
 }
 
 export type ClassSectionCreateManyInput = {
@@ -617,6 +624,20 @@ export type ClassSectionUpdateOneRequiredWithoutTimetableEntriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClassSectionUpdateToOneWithWhereWithoutTimetableEntriesInput, Prisma.ClassSectionUpdateWithoutTimetableEntriesInput>, Prisma.ClassSectionUncheckedUpdateWithoutTimetableEntriesInput>
 }
 
+export type ClassSectionCreateNestedOneWithoutWorkEntriesInput = {
+  create?: Prisma.XOR<Prisma.ClassSectionCreateWithoutWorkEntriesInput, Prisma.ClassSectionUncheckedCreateWithoutWorkEntriesInput>
+  connectOrCreate?: Prisma.ClassSectionCreateOrConnectWithoutWorkEntriesInput
+  connect?: Prisma.ClassSectionWhereUniqueInput
+}
+
+export type ClassSectionUpdateOneRequiredWithoutWorkEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.ClassSectionCreateWithoutWorkEntriesInput, Prisma.ClassSectionUncheckedCreateWithoutWorkEntriesInput>
+  connectOrCreate?: Prisma.ClassSectionCreateOrConnectWithoutWorkEntriesInput
+  upsert?: Prisma.ClassSectionUpsertWithoutWorkEntriesInput
+  connect?: Prisma.ClassSectionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClassSectionUpdateToOneWithWhereWithoutWorkEntriesInput, Prisma.ClassSectionUpdateWithoutWorkEntriesInput>, Prisma.ClassSectionUncheckedUpdateWithoutWorkEntriesInput>
+}
+
 export type ClassSectionCreateWithoutTeacherInput = {
   id?: string
   room?: string | null
@@ -627,6 +648,7 @@ export type ClassSectionCreateWithoutTeacherInput = {
   section: Prisma.SectionCreateNestedOneWithoutClassSectionsInput
   students?: Prisma.StudentCreateNestedManyWithoutClassSectionInput
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutClassSectionInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutClassSectionInput
 }
 
 export type ClassSectionUncheckedCreateWithoutTeacherInput = {
@@ -639,6 +661,7 @@ export type ClassSectionUncheckedCreateWithoutTeacherInput = {
   updatedAt?: Date | string
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutClassSectionInput
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutClassSectionInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutClassSectionInput
 }
 
 export type ClassSectionCreateOrConnectWithoutTeacherInput = {
@@ -691,6 +714,7 @@ export type ClassSectionCreateWithoutSectionInput = {
   teacher: Prisma.TeacherCreateNestedOneWithoutClassSectionsInput
   students?: Prisma.StudentCreateNestedManyWithoutClassSectionInput
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutClassSectionInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutClassSectionInput
 }
 
 export type ClassSectionUncheckedCreateWithoutSectionInput = {
@@ -703,6 +727,7 @@ export type ClassSectionUncheckedCreateWithoutSectionInput = {
   updatedAt?: Date | string
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutClassSectionInput
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutClassSectionInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutClassSectionInput
 }
 
 export type ClassSectionCreateOrConnectWithoutSectionInput = {
@@ -741,6 +766,7 @@ export type ClassSectionCreateWithoutClassInput = {
   teacher: Prisma.TeacherCreateNestedOneWithoutClassSectionsInput
   students?: Prisma.StudentCreateNestedManyWithoutClassSectionInput
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutClassSectionInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutClassSectionInput
 }
 
 export type ClassSectionUncheckedCreateWithoutClassInput = {
@@ -753,6 +779,7 @@ export type ClassSectionUncheckedCreateWithoutClassInput = {
   updatedAt?: Date | string
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutClassSectionInput
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutClassSectionInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutClassSectionInput
 }
 
 export type ClassSectionCreateOrConnectWithoutClassInput = {
@@ -791,6 +818,7 @@ export type ClassSectionCreateWithoutStudentsInput = {
   section: Prisma.SectionCreateNestedOneWithoutClassSectionsInput
   teacher: Prisma.TeacherCreateNestedOneWithoutClassSectionsInput
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutClassSectionInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutClassSectionInput
 }
 
 export type ClassSectionUncheckedCreateWithoutStudentsInput = {
@@ -803,6 +831,7 @@ export type ClassSectionUncheckedCreateWithoutStudentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutClassSectionInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutClassSectionInput
 }
 
 export type ClassSectionCreateOrConnectWithoutStudentsInput = {
@@ -831,6 +860,7 @@ export type ClassSectionUpdateWithoutStudentsInput = {
   section?: Prisma.SectionUpdateOneRequiredWithoutClassSectionsNestedInput
   teacher?: Prisma.TeacherUpdateOneRequiredWithoutClassSectionsNestedInput
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutClassSectionNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutClassSectionNestedInput
 }
 
 export type ClassSectionUncheckedUpdateWithoutStudentsInput = {
@@ -843,6 +873,7 @@ export type ClassSectionUncheckedUpdateWithoutStudentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutClassSectionNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutClassSectionNestedInput
 }
 
 export type ClassSectionCreateWithoutTimetableEntriesInput = {
@@ -855,6 +886,7 @@ export type ClassSectionCreateWithoutTimetableEntriesInput = {
   section: Prisma.SectionCreateNestedOneWithoutClassSectionsInput
   teacher: Prisma.TeacherCreateNestedOneWithoutClassSectionsInput
   students?: Prisma.StudentCreateNestedManyWithoutClassSectionInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutClassSectionInput
 }
 
 export type ClassSectionUncheckedCreateWithoutTimetableEntriesInput = {
@@ -867,6 +899,7 @@ export type ClassSectionUncheckedCreateWithoutTimetableEntriesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutClassSectionInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutClassSectionInput
 }
 
 export type ClassSectionCreateOrConnectWithoutTimetableEntriesInput = {
@@ -895,6 +928,7 @@ export type ClassSectionUpdateWithoutTimetableEntriesInput = {
   section?: Prisma.SectionUpdateOneRequiredWithoutClassSectionsNestedInput
   teacher?: Prisma.TeacherUpdateOneRequiredWithoutClassSectionsNestedInput
   students?: Prisma.StudentUpdateManyWithoutClassSectionNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutClassSectionNestedInput
 }
 
 export type ClassSectionUncheckedUpdateWithoutTimetableEntriesInput = {
@@ -907,6 +941,75 @@ export type ClassSectionUncheckedUpdateWithoutTimetableEntriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   students?: Prisma.StudentUncheckedUpdateManyWithoutClassSectionNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutClassSectionNestedInput
+}
+
+export type ClassSectionCreateWithoutWorkEntriesInput = {
+  id?: string
+  room?: string | null
+  capacity?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  class: Prisma.ClassCreateNestedOneWithoutSectionsInput
+  section: Prisma.SectionCreateNestedOneWithoutClassSectionsInput
+  teacher: Prisma.TeacherCreateNestedOneWithoutClassSectionsInput
+  students?: Prisma.StudentCreateNestedManyWithoutClassSectionInput
+  timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutClassSectionInput
+}
+
+export type ClassSectionUncheckedCreateWithoutWorkEntriesInput = {
+  id?: string
+  classId: string
+  sectionId: string
+  teacherId: string
+  room?: string | null
+  capacity?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutClassSectionInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutClassSectionInput
+}
+
+export type ClassSectionCreateOrConnectWithoutWorkEntriesInput = {
+  where: Prisma.ClassSectionWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClassSectionCreateWithoutWorkEntriesInput, Prisma.ClassSectionUncheckedCreateWithoutWorkEntriesInput>
+}
+
+export type ClassSectionUpsertWithoutWorkEntriesInput = {
+  update: Prisma.XOR<Prisma.ClassSectionUpdateWithoutWorkEntriesInput, Prisma.ClassSectionUncheckedUpdateWithoutWorkEntriesInput>
+  create: Prisma.XOR<Prisma.ClassSectionCreateWithoutWorkEntriesInput, Prisma.ClassSectionUncheckedCreateWithoutWorkEntriesInput>
+  where?: Prisma.ClassSectionWhereInput
+}
+
+export type ClassSectionUpdateToOneWithWhereWithoutWorkEntriesInput = {
+  where?: Prisma.ClassSectionWhereInput
+  data: Prisma.XOR<Prisma.ClassSectionUpdateWithoutWorkEntriesInput, Prisma.ClassSectionUncheckedUpdateWithoutWorkEntriesInput>
+}
+
+export type ClassSectionUpdateWithoutWorkEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  class?: Prisma.ClassUpdateOneRequiredWithoutSectionsNestedInput
+  section?: Prisma.SectionUpdateOneRequiredWithoutClassSectionsNestedInput
+  teacher?: Prisma.TeacherUpdateOneRequiredWithoutClassSectionsNestedInput
+  students?: Prisma.StudentUpdateManyWithoutClassSectionNestedInput
+  timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutClassSectionNestedInput
+}
+
+export type ClassSectionUncheckedUpdateWithoutWorkEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  classId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  teacherId?: Prisma.StringFieldUpdateOperationsInput | string
+  room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  students?: Prisma.StudentUncheckedUpdateManyWithoutClassSectionNestedInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutClassSectionNestedInput
 }
 
 export type ClassSectionCreateManyTeacherInput = {
@@ -929,6 +1032,7 @@ export type ClassSectionUpdateWithoutTeacherInput = {
   section?: Prisma.SectionUpdateOneRequiredWithoutClassSectionsNestedInput
   students?: Prisma.StudentUpdateManyWithoutClassSectionNestedInput
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutClassSectionNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutClassSectionNestedInput
 }
 
 export type ClassSectionUncheckedUpdateWithoutTeacherInput = {
@@ -941,6 +1045,7 @@ export type ClassSectionUncheckedUpdateWithoutTeacherInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   students?: Prisma.StudentUncheckedUpdateManyWithoutClassSectionNestedInput
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutClassSectionNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutClassSectionNestedInput
 }
 
 export type ClassSectionUncheckedUpdateManyWithoutTeacherInput = {
@@ -973,6 +1078,7 @@ export type ClassSectionUpdateWithoutSectionInput = {
   teacher?: Prisma.TeacherUpdateOneRequiredWithoutClassSectionsNestedInput
   students?: Prisma.StudentUpdateManyWithoutClassSectionNestedInput
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutClassSectionNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutClassSectionNestedInput
 }
 
 export type ClassSectionUncheckedUpdateWithoutSectionInput = {
@@ -985,6 +1091,7 @@ export type ClassSectionUncheckedUpdateWithoutSectionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   students?: Prisma.StudentUncheckedUpdateManyWithoutClassSectionNestedInput
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutClassSectionNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutClassSectionNestedInput
 }
 
 export type ClassSectionUncheckedUpdateManyWithoutSectionInput = {
@@ -1017,6 +1124,7 @@ export type ClassSectionUpdateWithoutClassInput = {
   teacher?: Prisma.TeacherUpdateOneRequiredWithoutClassSectionsNestedInput
   students?: Prisma.StudentUpdateManyWithoutClassSectionNestedInput
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutClassSectionNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutClassSectionNestedInput
 }
 
 export type ClassSectionUncheckedUpdateWithoutClassInput = {
@@ -1029,6 +1137,7 @@ export type ClassSectionUncheckedUpdateWithoutClassInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   students?: Prisma.StudentUncheckedUpdateManyWithoutClassSectionNestedInput
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutClassSectionNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutClassSectionNestedInput
 }
 
 export type ClassSectionUncheckedUpdateManyWithoutClassInput = {
@@ -1049,11 +1158,13 @@ export type ClassSectionUncheckedUpdateManyWithoutClassInput = {
 export type ClassSectionCountOutputType = {
   students: number
   timetableEntries: number
+  workEntries: number
 }
 
 export type ClassSectionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   students?: boolean | ClassSectionCountOutputTypeCountStudentsArgs
   timetableEntries?: boolean | ClassSectionCountOutputTypeCountTimetableEntriesArgs
+  workEntries?: boolean | ClassSectionCountOutputTypeCountWorkEntriesArgs
 }
 
 /**
@@ -1080,6 +1191,13 @@ export type ClassSectionCountOutputTypeCountTimetableEntriesArgs<ExtArgs extends
   where?: Prisma.TimetableEntryWhereInput
 }
 
+/**
+ * ClassSectionCountOutputType without action
+ */
+export type ClassSectionCountOutputTypeCountWorkEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkEntryWhereInput
+}
+
 
 export type ClassSectionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1095,6 +1213,7 @@ export type ClassSectionSelect<ExtArgs extends runtime.Types.Extensions.Internal
   teacher?: boolean | Prisma.TeacherDefaultArgs<ExtArgs>
   students?: boolean | Prisma.ClassSection$studentsArgs<ExtArgs>
   timetableEntries?: boolean | Prisma.ClassSection$timetableEntriesArgs<ExtArgs>
+  workEntries?: boolean | Prisma.ClassSection$workEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.ClassSectionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["classSection"]>
 
@@ -1144,6 +1263,7 @@ export type ClassSectionInclude<ExtArgs extends runtime.Types.Extensions.Interna
   teacher?: boolean | Prisma.TeacherDefaultArgs<ExtArgs>
   students?: boolean | Prisma.ClassSection$studentsArgs<ExtArgs>
   timetableEntries?: boolean | Prisma.ClassSection$timetableEntriesArgs<ExtArgs>
+  workEntries?: boolean | Prisma.ClassSection$workEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.ClassSectionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ClassSectionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1165,6 +1285,7 @@ export type $ClassSectionPayload<ExtArgs extends runtime.Types.Extensions.Intern
     teacher: Prisma.$TeacherPayload<ExtArgs>
     students: Prisma.$StudentPayload<ExtArgs>[]
     timetableEntries: Prisma.$TimetableEntryPayload<ExtArgs>[]
+    workEntries: Prisma.$WorkEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1574,6 +1695,7 @@ export interface Prisma__ClassSectionClient<T, Null = never, ExtArgs extends run
   teacher<T extends Prisma.TeacherDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeacherDefaultArgs<ExtArgs>>): Prisma.Prisma__TeacherClient<runtime.Types.Result.GetResult<Prisma.$TeacherPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   students<T extends Prisma.ClassSection$studentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClassSection$studentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   timetableEntries<T extends Prisma.ClassSection$timetableEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClassSection$timetableEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimetableEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workEntries<T extends Prisma.ClassSection$workEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClassSection$workEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2057,6 +2179,30 @@ export type ClassSection$timetableEntriesArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   distinct?: Prisma.TimetableEntryScalarFieldEnum | Prisma.TimetableEntryScalarFieldEnum[]
+}
+
+/**
+ * ClassSection.workEntries
+ */
+export type ClassSection$workEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkEntry
+   */
+  select?: Prisma.WorkEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkEntry
+   */
+  omit?: Prisma.WorkEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkEntryInclude<ExtArgs> | null
+  where?: Prisma.WorkEntryWhereInput
+  orderBy?: Prisma.WorkEntryOrderByWithRelationInput | Prisma.WorkEntryOrderByWithRelationInput[]
+  cursor?: Prisma.WorkEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkEntryScalarFieldEnum | Prisma.WorkEntryScalarFieldEnum[]
 }
 
 /**

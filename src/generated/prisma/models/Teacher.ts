@@ -334,6 +334,7 @@ export type TeacherWhereInput = {
   attendances?: Prisma.TeacherAttendanceListRelationFilter
   leaveRequests?: Prisma.LeaveRequestListRelationFilter
   leaveSubstitutions?: Prisma.LeaveRequestListRelationFilter
+  workEntries?: Prisma.WorkEntryListRelationFilter
 }
 
 export type TeacherOrderByWithRelationInput = {
@@ -368,6 +369,7 @@ export type TeacherOrderByWithRelationInput = {
   attendances?: Prisma.TeacherAttendanceOrderByRelationAggregateInput
   leaveRequests?: Prisma.LeaveRequestOrderByRelationAggregateInput
   leaveSubstitutions?: Prisma.LeaveRequestOrderByRelationAggregateInput
+  workEntries?: Prisma.WorkEntryOrderByRelationAggregateInput
 }
 
 export type TeacherWhereUniqueInput = Prisma.AtLeast<{
@@ -406,6 +408,7 @@ export type TeacherWhereUniqueInput = Prisma.AtLeast<{
   attendances?: Prisma.TeacherAttendanceListRelationFilter
   leaveRequests?: Prisma.LeaveRequestListRelationFilter
   leaveSubstitutions?: Prisma.LeaveRequestListRelationFilter
+  workEntries?: Prisma.WorkEntryListRelationFilter
 }, "id" | "cnicNo" | "email" | "schoolId_employeeId">
 
 export type TeacherOrderByWithAggregationInput = {
@@ -496,6 +499,7 @@ export type TeacherCreateInput = {
   attendances?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherUncheckedCreateInput = {
@@ -528,6 +532,7 @@ export type TeacherUncheckedCreateInput = {
   attendances?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherUpdateInput = {
@@ -560,6 +565,7 @@ export type TeacherUpdateInput = {
   attendances?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherUncheckedUpdateInput = {
@@ -592,6 +598,7 @@ export type TeacherUncheckedUpdateInput = {
   attendances?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherCreateManyInput = {
@@ -959,6 +966,22 @@ export type TeacherUpdateOneRequiredWithoutAttendancesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TeacherUpdateToOneWithWhereWithoutAttendancesInput, Prisma.TeacherUpdateWithoutAttendancesInput>, Prisma.TeacherUncheckedUpdateWithoutAttendancesInput>
 }
 
+export type TeacherCreateNestedOneWithoutWorkEntriesInput = {
+  create?: Prisma.XOR<Prisma.TeacherCreateWithoutWorkEntriesInput, Prisma.TeacherUncheckedCreateWithoutWorkEntriesInput>
+  connectOrCreate?: Prisma.TeacherCreateOrConnectWithoutWorkEntriesInput
+  connect?: Prisma.TeacherWhereUniqueInput
+}
+
+export type TeacherUpdateOneWithoutWorkEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.TeacherCreateWithoutWorkEntriesInput, Prisma.TeacherUncheckedCreateWithoutWorkEntriesInput>
+  connectOrCreate?: Prisma.TeacherCreateOrConnectWithoutWorkEntriesInput
+  upsert?: Prisma.TeacherUpsertWithoutWorkEntriesInput
+  disconnect?: Prisma.TeacherWhereInput | boolean
+  delete?: Prisma.TeacherWhereInput | boolean
+  connect?: Prisma.TeacherWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TeacherUpdateToOneWithWhereWithoutWorkEntriesInput, Prisma.TeacherUpdateWithoutWorkEntriesInput>, Prisma.TeacherUncheckedUpdateWithoutWorkEntriesInput>
+}
+
 export type TeacherCreateWithoutSchoolInput = {
   id?: string
   image?: string | null
@@ -988,6 +1011,7 @@ export type TeacherCreateWithoutSchoolInput = {
   attendances?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherUncheckedCreateWithoutSchoolInput = {
@@ -1019,6 +1043,7 @@ export type TeacherUncheckedCreateWithoutSchoolInput = {
   attendances?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherCreateOrConnectWithoutSchoolInput = {
@@ -1105,6 +1130,7 @@ export type TeacherCreateWithoutUserInput = {
   attendances?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherUncheckedCreateWithoutUserInput = {
@@ -1136,6 +1162,7 @@ export type TeacherUncheckedCreateWithoutUserInput = {
   attendances?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherCreateOrConnectWithoutUserInput = {
@@ -1193,6 +1220,7 @@ export type TeacherCreateWithoutDocumentsInput = {
   attendances?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherUncheckedCreateWithoutDocumentsInput = {
@@ -1224,6 +1252,7 @@ export type TeacherUncheckedCreateWithoutDocumentsInput = {
   attendances?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherCreateOrConnectWithoutDocumentsInput = {
@@ -1271,6 +1300,7 @@ export type TeacherUpdateWithoutDocumentsInput = {
   attendances?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherUncheckedUpdateWithoutDocumentsInput = {
@@ -1302,6 +1332,7 @@ export type TeacherUncheckedUpdateWithoutDocumentsInput = {
   attendances?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherCreateWithoutClassSectionsInput = {
@@ -1333,6 +1364,7 @@ export type TeacherCreateWithoutClassSectionsInput = {
   attendances?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherUncheckedCreateWithoutClassSectionsInput = {
@@ -1364,6 +1396,7 @@ export type TeacherUncheckedCreateWithoutClassSectionsInput = {
   attendances?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherCreateOrConnectWithoutClassSectionsInput = {
@@ -1411,6 +1444,7 @@ export type TeacherUpdateWithoutClassSectionsInput = {
   attendances?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherUncheckedUpdateWithoutClassSectionsInput = {
@@ -1442,6 +1476,7 @@ export type TeacherUncheckedUpdateWithoutClassSectionsInput = {
   attendances?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherCreateWithoutLeaveRequestsInput = {
@@ -1473,6 +1508,7 @@ export type TeacherCreateWithoutLeaveRequestsInput = {
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherUncheckedCreateWithoutLeaveRequestsInput = {
@@ -1504,6 +1540,7 @@ export type TeacherUncheckedCreateWithoutLeaveRequestsInput = {
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherCreateOrConnectWithoutLeaveRequestsInput = {
@@ -1540,6 +1577,7 @@ export type TeacherCreateWithoutLeaveSubstitutionsInput = {
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTeacherInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherUncheckedCreateWithoutLeaveSubstitutionsInput = {
@@ -1571,6 +1609,7 @@ export type TeacherUncheckedCreateWithoutLeaveSubstitutionsInput = {
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTeacherInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherCreateOrConnectWithoutLeaveSubstitutionsInput = {
@@ -1618,6 +1657,7 @@ export type TeacherUpdateWithoutLeaveRequestsInput = {
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherUncheckedUpdateWithoutLeaveRequestsInput = {
@@ -1649,6 +1689,7 @@ export type TeacherUncheckedUpdateWithoutLeaveRequestsInput = {
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherUpsertWithoutLeaveSubstitutionsInput = {
@@ -1691,6 +1732,7 @@ export type TeacherUpdateWithoutLeaveSubstitutionsInput = {
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherUncheckedUpdateWithoutLeaveSubstitutionsInput = {
@@ -1722,6 +1764,7 @@ export type TeacherUncheckedUpdateWithoutLeaveSubstitutionsInput = {
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherCreateWithoutTimetableEntriesInput = {
@@ -1753,6 +1796,7 @@ export type TeacherCreateWithoutTimetableEntriesInput = {
   attendances?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherUncheckedCreateWithoutTimetableEntriesInput = {
@@ -1784,6 +1828,7 @@ export type TeacherUncheckedCreateWithoutTimetableEntriesInput = {
   attendances?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherCreateOrConnectWithoutTimetableEntriesInput = {
@@ -1831,6 +1876,7 @@ export type TeacherUpdateWithoutTimetableEntriesInput = {
   attendances?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherUncheckedUpdateWithoutTimetableEntriesInput = {
@@ -1862,6 +1908,7 @@ export type TeacherUncheckedUpdateWithoutTimetableEntriesInput = {
   attendances?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherCreateWithoutAttendancesInput = {
@@ -1893,6 +1940,7 @@ export type TeacherCreateWithoutAttendancesInput = {
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherUncheckedCreateWithoutAttendancesInput = {
@@ -1924,6 +1972,7 @@ export type TeacherUncheckedCreateWithoutAttendancesInput = {
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutTeacherInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTeacherInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutSubstituteTeacherInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherCreateOrConnectWithoutAttendancesInput = {
@@ -1971,6 +2020,7 @@ export type TeacherUpdateWithoutAttendancesInput = {
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherUncheckedUpdateWithoutAttendancesInput = {
@@ -2000,6 +2050,151 @@ export type TeacherUncheckedUpdateWithoutAttendancesInput = {
   documents?: Prisma.DocumentsUncheckedUpdateManyWithoutTeacherNestedInput
   classSections?: Prisma.ClassSectionUncheckedUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutTeacherNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTeacherNestedInput
+  leaveSubstitutions?: Prisma.LeaveRequestUncheckedUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutTeacherNestedInput
+}
+
+export type TeacherCreateWithoutWorkEntriesInput = {
+  id?: string
+  image?: string | null
+  imagePublicId?: string | null
+  firstName: string
+  lastName?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.Gender | null
+  cnicNo?: string | null
+  maritalStatus?: $Enums.MaritalStatus | null
+  employeeId?: string | null
+  qualification?: string | null
+  joiningDate?: Date | string | null
+  employmentType?: $Enums.EmploymentType | null
+  isActive?: boolean | null
+  phone?: string | null
+  email?: string | null
+  address?: string | null
+  bankName?: string | null
+  accountNumber?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutTeachersInput
+  school?: Prisma.SchoolCreateNestedOneWithoutTeachersInput
+  documents?: Prisma.DocumentsCreateNestedManyWithoutTeacherInput
+  classSections?: Prisma.ClassSectionCreateNestedManyWithoutTeacherInput
+  timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutTeacherInput
+  attendances?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTeacherInput
+  leaveSubstitutions?: Prisma.LeaveRequestCreateNestedManyWithoutSubstituteTeacherInput
+}
+
+export type TeacherUncheckedCreateWithoutWorkEntriesInput = {
+  id?: string
+  userId: string
+  schoolId?: string | null
+  image?: string | null
+  imagePublicId?: string | null
+  firstName: string
+  lastName?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.Gender | null
+  cnicNo?: string | null
+  maritalStatus?: $Enums.MaritalStatus | null
+  employeeId?: string | null
+  qualification?: string | null
+  joiningDate?: Date | string | null
+  employmentType?: $Enums.EmploymentType | null
+  isActive?: boolean | null
+  phone?: string | null
+  email?: string | null
+  address?: string | null
+  bankName?: string | null
+  accountNumber?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentsUncheckedCreateNestedManyWithoutTeacherInput
+  classSections?: Prisma.ClassSectionUncheckedCreateNestedManyWithoutTeacherInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutTeacherInput
+  attendances?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTeacherInput
+  leaveSubstitutions?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutSubstituteTeacherInput
+}
+
+export type TeacherCreateOrConnectWithoutWorkEntriesInput = {
+  where: Prisma.TeacherWhereUniqueInput
+  create: Prisma.XOR<Prisma.TeacherCreateWithoutWorkEntriesInput, Prisma.TeacherUncheckedCreateWithoutWorkEntriesInput>
+}
+
+export type TeacherUpsertWithoutWorkEntriesInput = {
+  update: Prisma.XOR<Prisma.TeacherUpdateWithoutWorkEntriesInput, Prisma.TeacherUncheckedUpdateWithoutWorkEntriesInput>
+  create: Prisma.XOR<Prisma.TeacherCreateWithoutWorkEntriesInput, Prisma.TeacherUncheckedCreateWithoutWorkEntriesInput>
+  where?: Prisma.TeacherWhereInput
+}
+
+export type TeacherUpdateToOneWithWhereWithoutWorkEntriesInput = {
+  where?: Prisma.TeacherWhereInput
+  data: Prisma.XOR<Prisma.TeacherUpdateWithoutWorkEntriesInput, Prisma.TeacherUncheckedUpdateWithoutWorkEntriesInput>
+}
+
+export type TeacherUpdateWithoutWorkEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  cnicNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
+  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  employmentType?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
+  isActive?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutTeachersNestedInput
+  school?: Prisma.SchoolUpdateOneWithoutTeachersNestedInput
+  documents?: Prisma.DocumentsUpdateManyWithoutTeacherNestedInput
+  classSections?: Prisma.ClassSectionUpdateManyWithoutTeacherNestedInput
+  timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutTeacherNestedInput
+  attendances?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTeacherNestedInput
+  leaveSubstitutions?: Prisma.LeaveRequestUpdateManyWithoutSubstituteTeacherNestedInput
+}
+
+export type TeacherUncheckedUpdateWithoutWorkEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  cnicNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
+  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  employmentType?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
+  isActive?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentsUncheckedUpdateManyWithoutTeacherNestedInput
+  classSections?: Prisma.ClassSectionUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutTeacherNestedInput
+  attendances?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedUpdateManyWithoutSubstituteTeacherNestedInput
 }
@@ -2058,6 +2253,7 @@ export type TeacherUpdateWithoutSchoolInput = {
   attendances?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherUncheckedUpdateWithoutSchoolInput = {
@@ -2089,6 +2285,7 @@ export type TeacherUncheckedUpdateWithoutSchoolInput = {
   attendances?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherUncheckedUpdateManyWithoutSchoolInput = {
@@ -2170,6 +2367,7 @@ export type TeacherUpdateWithoutUserInput = {
   attendances?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherUncheckedUpdateWithoutUserInput = {
@@ -2201,6 +2399,7 @@ export type TeacherUncheckedUpdateWithoutUserInput = {
   attendances?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTeacherNestedInput
   leaveSubstitutions?: Prisma.LeaveRequestUncheckedUpdateManyWithoutSubstituteTeacherNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherUncheckedUpdateManyWithoutUserInput = {
@@ -2240,6 +2439,7 @@ export type TeacherCountOutputType = {
   attendances: number
   leaveRequests: number
   leaveSubstitutions: number
+  workEntries: number
 }
 
 export type TeacherCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2249,6 +2449,7 @@ export type TeacherCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   attendances?: boolean | TeacherCountOutputTypeCountAttendancesArgs
   leaveRequests?: boolean | TeacherCountOutputTypeCountLeaveRequestsArgs
   leaveSubstitutions?: boolean | TeacherCountOutputTypeCountLeaveSubstitutionsArgs
+  workEntries?: boolean | TeacherCountOutputTypeCountWorkEntriesArgs
 }
 
 /**
@@ -2303,6 +2504,13 @@ export type TeacherCountOutputTypeCountLeaveSubstitutionsArgs<ExtArgs extends ru
   where?: Prisma.LeaveRequestWhereInput
 }
 
+/**
+ * TeacherCountOutputType without action
+ */
+export type TeacherCountOutputTypeCountWorkEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkEntryWhereInput
+}
+
 
 export type TeacherSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2336,6 +2544,7 @@ export type TeacherSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   attendances?: boolean | Prisma.Teacher$attendancesArgs<ExtArgs>
   leaveRequests?: boolean | Prisma.Teacher$leaveRequestsArgs<ExtArgs>
   leaveSubstitutions?: boolean | Prisma.Teacher$leaveSubstitutionsArgs<ExtArgs>
+  workEntries?: boolean | Prisma.Teacher$workEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.TeacherCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["teacher"]>
 
@@ -2431,6 +2640,7 @@ export type TeacherInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   attendances?: boolean | Prisma.Teacher$attendancesArgs<ExtArgs>
   leaveRequests?: boolean | Prisma.Teacher$leaveRequestsArgs<ExtArgs>
   leaveSubstitutions?: boolean | Prisma.Teacher$leaveSubstitutionsArgs<ExtArgs>
+  workEntries?: boolean | Prisma.Teacher$workEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.TeacherCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TeacherIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2453,6 +2663,7 @@ export type $TeacherPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     attendances: Prisma.$TeacherAttendancePayload<ExtArgs>[]
     leaveRequests: Prisma.$LeaveRequestPayload<ExtArgs>[]
     leaveSubstitutions: Prisma.$LeaveRequestPayload<ExtArgs>[]
+    workEntries: Prisma.$WorkEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2880,6 +3091,7 @@ export interface Prisma__TeacherClient<T, Null = never, ExtArgs extends runtime.
   attendances<T extends Prisma.Teacher$attendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Teacher$attendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leaveRequests<T extends Prisma.Teacher$leaveRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Teacher$leaveRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaveRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leaveSubstitutions<T extends Prisma.Teacher$leaveSubstitutionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Teacher$leaveSubstitutionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaveRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workEntries<T extends Prisma.Teacher$workEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Teacher$workEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3493,6 +3705,30 @@ export type Teacher$leaveSubstitutionsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.LeaveRequestScalarFieldEnum | Prisma.LeaveRequestScalarFieldEnum[]
+}
+
+/**
+ * Teacher.workEntries
+ */
+export type Teacher$workEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkEntry
+   */
+  select?: Prisma.WorkEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkEntry
+   */
+  omit?: Prisma.WorkEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkEntryInclude<ExtArgs> | null
+  where?: Prisma.WorkEntryWhereInput
+  orderBy?: Prisma.WorkEntryOrderByWithRelationInput | Prisma.WorkEntryOrderByWithRelationInput[]
+  cursor?: Prisma.WorkEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkEntryScalarFieldEnum | Prisma.WorkEntryScalarFieldEnum[]
 }
 
 /**
