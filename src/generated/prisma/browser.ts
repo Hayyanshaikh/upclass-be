@@ -222,3 +222,18 @@ export type ExamSubject = Prisma.ExamSubjectModel
  * 
  */
 export type ExamMark = Prisma.ExamMarkModel
+/**
+ * Model WorkEntry
+ * 
+ */
+export type WorkEntry = Prisma.WorkEntryModel
+/**
+ * Model WorkEntrySubject
+ * 
+ */
+export type WorkEntrySubject = Prisma.WorkEntrySubjectModel
+/**
+ * Model WorkEntrySubjectAttachment
+ * 
+ */
+export type WorkEntrySubjectAttachment = Prisma.WorkEntrySubjectAttachmentModel

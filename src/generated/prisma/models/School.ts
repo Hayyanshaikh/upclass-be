@@ -384,6 +384,7 @@ export type SchoolWhereInput = {
   studentFees?: Prisma.StudentFeeListRelationFilter
   feePayments?: Prisma.FeePaymentListRelationFilter
   exams?: Prisma.ExamListRelationFilter
+  workEntries?: Prisma.WorkEntryListRelationFilter
 }
 
 export type SchoolOrderByWithRelationInput = {
@@ -434,6 +435,7 @@ export type SchoolOrderByWithRelationInput = {
   studentFees?: Prisma.StudentFeeOrderByRelationAggregateInput
   feePayments?: Prisma.FeePaymentOrderByRelationAggregateInput
   exams?: Prisma.ExamOrderByRelationAggregateInput
+  workEntries?: Prisma.WorkEntryOrderByRelationAggregateInput
 }
 
 export type SchoolWhereUniqueInput = Prisma.AtLeast<{
@@ -487,6 +489,7 @@ export type SchoolWhereUniqueInput = Prisma.AtLeast<{
   studentFees?: Prisma.StudentFeeListRelationFilter
   feePayments?: Prisma.FeePaymentListRelationFilter
   exams?: Prisma.ExamListRelationFilter
+  workEntries?: Prisma.WorkEntryListRelationFilter
 }, "id">
 
 export type SchoolOrderByWithAggregationInput = {
@@ -597,6 +600,7 @@ export type SchoolCreateInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateInput = {
@@ -647,6 +651,7 @@ export type SchoolUncheckedCreateInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUpdateInput = {
@@ -697,6 +702,7 @@ export type SchoolUpdateInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateInput = {
@@ -747,6 +753,7 @@ export type SchoolUncheckedUpdateInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateManyInput = {
@@ -1316,6 +1323,20 @@ export type SchoolUpdateOneRequiredWithoutExamsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutExamsInput, Prisma.SchoolUpdateWithoutExamsInput>, Prisma.SchoolUncheckedUpdateWithoutExamsInput>
 }
 
+export type SchoolCreateNestedOneWithoutWorkEntriesInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutWorkEntriesInput, Prisma.SchoolUncheckedCreateWithoutWorkEntriesInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutWorkEntriesInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutWorkEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutWorkEntriesInput, Prisma.SchoolUncheckedCreateWithoutWorkEntriesInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutWorkEntriesInput
+  upsert?: Prisma.SchoolUpsertWithoutWorkEntriesInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutWorkEntriesInput, Prisma.SchoolUpdateWithoutWorkEntriesInput>, Prisma.SchoolUncheckedUpdateWithoutWorkEntriesInput>
+}
+
 export type SchoolCreateWithoutUsersInput = {
   id?: string
   name: string
@@ -1363,6 +1384,7 @@ export type SchoolCreateWithoutUsersInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutUsersInput = {
@@ -1412,6 +1434,7 @@ export type SchoolUncheckedCreateWithoutUsersInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutUsersInput = {
@@ -1477,6 +1500,7 @@ export type SchoolUpdateWithoutUsersInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutUsersInput = {
@@ -1526,6 +1550,7 @@ export type SchoolUncheckedUpdateWithoutUsersInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutRolesInput = {
@@ -1575,6 +1600,7 @@ export type SchoolCreateWithoutRolesInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutRolesInput = {
@@ -1624,6 +1650,7 @@ export type SchoolUncheckedCreateWithoutRolesInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutRolesInput = {
@@ -1689,6 +1716,7 @@ export type SchoolUpdateWithoutRolesInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutRolesInput = {
@@ -1738,6 +1766,7 @@ export type SchoolUncheckedUpdateWithoutRolesInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutSubjectsInput = {
@@ -1787,6 +1816,7 @@ export type SchoolCreateWithoutSubjectsInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutSubjectsInput = {
@@ -1836,6 +1866,7 @@ export type SchoolUncheckedCreateWithoutSubjectsInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutSubjectsInput = {
@@ -1901,6 +1932,7 @@ export type SchoolUpdateWithoutSubjectsInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutSubjectsInput = {
@@ -1950,6 +1982,7 @@ export type SchoolUncheckedUpdateWithoutSubjectsInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutTeachersInput = {
@@ -1999,6 +2032,7 @@ export type SchoolCreateWithoutTeachersInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutTeachersInput = {
@@ -2048,6 +2082,7 @@ export type SchoolUncheckedCreateWithoutTeachersInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutTeachersInput = {
@@ -2113,6 +2148,7 @@ export type SchoolUpdateWithoutTeachersInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutTeachersInput = {
@@ -2162,6 +2198,7 @@ export type SchoolUncheckedUpdateWithoutTeachersInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutSectionsInput = {
@@ -2211,6 +2248,7 @@ export type SchoolCreateWithoutSectionsInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutSectionsInput = {
@@ -2260,6 +2298,7 @@ export type SchoolUncheckedCreateWithoutSectionsInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutSectionsInput = {
@@ -2325,6 +2364,7 @@ export type SchoolUpdateWithoutSectionsInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutSectionsInput = {
@@ -2374,6 +2414,7 @@ export type SchoolUncheckedUpdateWithoutSectionsInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutPeriodsInput = {
@@ -2423,6 +2464,7 @@ export type SchoolCreateWithoutPeriodsInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutPeriodsInput = {
@@ -2472,6 +2514,7 @@ export type SchoolUncheckedCreateWithoutPeriodsInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutPeriodsInput = {
@@ -2537,6 +2580,7 @@ export type SchoolUpdateWithoutPeriodsInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutPeriodsInput = {
@@ -2586,6 +2630,7 @@ export type SchoolUncheckedUpdateWithoutPeriodsInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutClassesInput = {
@@ -2635,6 +2680,7 @@ export type SchoolCreateWithoutClassesInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutClassesInput = {
@@ -2684,6 +2730,7 @@ export type SchoolUncheckedCreateWithoutClassesInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutClassesInput = {
@@ -2749,6 +2796,7 @@ export type SchoolUpdateWithoutClassesInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutClassesInput = {
@@ -2798,6 +2846,7 @@ export type SchoolUncheckedUpdateWithoutClassesInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutStudentsInput = {
@@ -2847,6 +2896,7 @@ export type SchoolCreateWithoutStudentsInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutStudentsInput = {
@@ -2896,6 +2946,7 @@ export type SchoolUncheckedCreateWithoutStudentsInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutStudentsInput = {
@@ -2961,6 +3012,7 @@ export type SchoolUpdateWithoutStudentsInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutStudentsInput = {
@@ -3010,6 +3062,7 @@ export type SchoolUncheckedUpdateWithoutStudentsInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicYearsInput = {
@@ -3059,6 +3112,7 @@ export type SchoolCreateWithoutAcademicYearsInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicYearsInput = {
@@ -3108,6 +3162,7 @@ export type SchoolUncheckedCreateWithoutAcademicYearsInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicYearsInput = {
@@ -3173,6 +3228,7 @@ export type SchoolUpdateWithoutAcademicYearsInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicYearsInput = {
@@ -3222,6 +3278,7 @@ export type SchoolUncheckedUpdateWithoutAcademicYearsInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicTermsInput = {
@@ -3271,6 +3328,7 @@ export type SchoolCreateWithoutAcademicTermsInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicTermsInput = {
@@ -3320,6 +3378,7 @@ export type SchoolUncheckedCreateWithoutAcademicTermsInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicTermsInput = {
@@ -3385,6 +3444,7 @@ export type SchoolUpdateWithoutAcademicTermsInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicTermsInput = {
@@ -3434,6 +3494,7 @@ export type SchoolUncheckedUpdateWithoutAcademicTermsInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutLeavePoliciesInput = {
@@ -3483,6 +3544,7 @@ export type SchoolCreateWithoutLeavePoliciesInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutLeavePoliciesInput = {
@@ -3532,6 +3594,7 @@ export type SchoolUncheckedCreateWithoutLeavePoliciesInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutLeavePoliciesInput = {
@@ -3597,6 +3660,7 @@ export type SchoolUpdateWithoutLeavePoliciesInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutLeavePoliciesInput = {
@@ -3646,6 +3710,7 @@ export type SchoolUncheckedUpdateWithoutLeavePoliciesInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutLeavePolicySettingInput = {
@@ -3695,6 +3760,7 @@ export type SchoolCreateWithoutLeavePolicySettingInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutLeavePolicySettingInput = {
@@ -3744,6 +3810,7 @@ export type SchoolUncheckedCreateWithoutLeavePolicySettingInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutLeavePolicySettingInput = {
@@ -3809,6 +3876,7 @@ export type SchoolUpdateWithoutLeavePolicySettingInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutLeavePolicySettingInput = {
@@ -3858,6 +3926,7 @@ export type SchoolUncheckedUpdateWithoutLeavePolicySettingInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutLeaveRequestsInput = {
@@ -3907,6 +3976,7 @@ export type SchoolCreateWithoutLeaveRequestsInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutLeaveRequestsInput = {
@@ -3956,6 +4026,7 @@ export type SchoolUncheckedCreateWithoutLeaveRequestsInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutLeaveRequestsInput = {
@@ -4021,6 +4092,7 @@ export type SchoolUpdateWithoutLeaveRequestsInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutLeaveRequestsInput = {
@@ -4070,6 +4142,7 @@ export type SchoolUncheckedUpdateWithoutLeaveRequestsInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutTimetableEntriesInput = {
@@ -4119,6 +4192,7 @@ export type SchoolCreateWithoutTimetableEntriesInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutTimetableEntriesInput = {
@@ -4168,6 +4242,7 @@ export type SchoolUncheckedCreateWithoutTimetableEntriesInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutTimetableEntriesInput = {
@@ -4233,6 +4308,7 @@ export type SchoolUpdateWithoutTimetableEntriesInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutTimetableEntriesInput = {
@@ -4282,6 +4358,7 @@ export type SchoolUncheckedUpdateWithoutTimetableEntriesInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutTeacherAttendancesInput = {
@@ -4331,6 +4408,7 @@ export type SchoolCreateWithoutTeacherAttendancesInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutTeacherAttendancesInput = {
@@ -4380,6 +4458,7 @@ export type SchoolUncheckedCreateWithoutTeacherAttendancesInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutTeacherAttendancesInput = {
@@ -4445,6 +4524,7 @@ export type SchoolUpdateWithoutTeacherAttendancesInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutTeacherAttendancesInput = {
@@ -4494,6 +4574,7 @@ export type SchoolUncheckedUpdateWithoutTeacherAttendancesInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutStudentAttendancesInput = {
@@ -4543,6 +4624,7 @@ export type SchoolCreateWithoutStudentAttendancesInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutStudentAttendancesInput = {
@@ -4592,6 +4674,7 @@ export type SchoolUncheckedCreateWithoutStudentAttendancesInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutStudentAttendancesInput = {
@@ -4657,6 +4740,7 @@ export type SchoolUpdateWithoutStudentAttendancesInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutStudentAttendancesInput = {
@@ -4706,6 +4790,7 @@ export type SchoolUncheckedUpdateWithoutStudentAttendancesInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutSubscriptionsInput = {
@@ -4755,6 +4840,7 @@ export type SchoolCreateWithoutSubscriptionsInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutSubscriptionsInput = {
@@ -4804,6 +4890,7 @@ export type SchoolUncheckedCreateWithoutSubscriptionsInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutSubscriptionsInput = {
@@ -4869,6 +4956,7 @@ export type SchoolUpdateWithoutSubscriptionsInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutSubscriptionsInput = {
@@ -4918,6 +5006,7 @@ export type SchoolUncheckedUpdateWithoutSubscriptionsInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutSubscriptionRequestsInput = {
@@ -4967,6 +5056,7 @@ export type SchoolCreateWithoutSubscriptionRequestsInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutSubscriptionRequestsInput = {
@@ -5016,6 +5106,7 @@ export type SchoolUncheckedCreateWithoutSubscriptionRequestsInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutSubscriptionRequestsInput = {
@@ -5081,6 +5172,7 @@ export type SchoolUpdateWithoutSubscriptionRequestsInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutSubscriptionRequestsInput = {
@@ -5130,6 +5222,7 @@ export type SchoolUncheckedUpdateWithoutSubscriptionRequestsInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutNotificationsInput = {
@@ -5179,6 +5272,7 @@ export type SchoolCreateWithoutNotificationsInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutNotificationsInput = {
@@ -5228,6 +5322,7 @@ export type SchoolUncheckedCreateWithoutNotificationsInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutNotificationsInput = {
@@ -5293,6 +5388,7 @@ export type SchoolUpdateWithoutNotificationsInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutNotificationsInput = {
@@ -5342,6 +5438,7 @@ export type SchoolUncheckedUpdateWithoutNotificationsInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutNotificationSettingInput = {
@@ -5391,6 +5488,7 @@ export type SchoolCreateWithoutNotificationSettingInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutNotificationSettingInput = {
@@ -5440,6 +5538,7 @@ export type SchoolUncheckedCreateWithoutNotificationSettingInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutNotificationSettingInput = {
@@ -5505,6 +5604,7 @@ export type SchoolUpdateWithoutNotificationSettingInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutNotificationSettingInput = {
@@ -5554,6 +5654,7 @@ export type SchoolUncheckedUpdateWithoutNotificationSettingInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutFeeStructuresInput = {
@@ -5603,6 +5704,7 @@ export type SchoolCreateWithoutFeeStructuresInput = {
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutFeeStructuresInput = {
@@ -5652,6 +5754,7 @@ export type SchoolUncheckedCreateWithoutFeeStructuresInput = {
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutFeeStructuresInput = {
@@ -5717,6 +5820,7 @@ export type SchoolUpdateWithoutFeeStructuresInput = {
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutFeeStructuresInput = {
@@ -5766,6 +5870,7 @@ export type SchoolUncheckedUpdateWithoutFeeStructuresInput = {
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutStudentFeesInput = {
@@ -5815,6 +5920,7 @@ export type SchoolCreateWithoutStudentFeesInput = {
   feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutStudentFeesInput = {
@@ -5864,6 +5970,7 @@ export type SchoolUncheckedCreateWithoutStudentFeesInput = {
   feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutStudentFeesInput = {
@@ -5929,6 +6036,7 @@ export type SchoolUpdateWithoutStudentFeesInput = {
   feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutStudentFeesInput = {
@@ -5978,6 +6086,7 @@ export type SchoolUncheckedUpdateWithoutStudentFeesInput = {
   feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutFeePaymentsInput = {
@@ -6027,6 +6136,7 @@ export type SchoolCreateWithoutFeePaymentsInput = {
   feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutFeePaymentsInput = {
@@ -6076,6 +6186,7 @@ export type SchoolUncheckedCreateWithoutFeePaymentsInput = {
   feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutFeePaymentsInput = {
@@ -6141,6 +6252,7 @@ export type SchoolUpdateWithoutFeePaymentsInput = {
   feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutFeePaymentsInput = {
@@ -6190,6 +6302,7 @@ export type SchoolUncheckedUpdateWithoutFeePaymentsInput = {
   feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutExamsInput = {
@@ -6239,6 +6352,7 @@ export type SchoolCreateWithoutExamsInput = {
   feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
   studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutExamsInput = {
@@ -6288,6 +6402,7 @@ export type SchoolUncheckedCreateWithoutExamsInput = {
   feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
   studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
   feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
+  workEntries?: Prisma.WorkEntryUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutExamsInput = {
@@ -6353,6 +6468,7 @@ export type SchoolUpdateWithoutExamsInput = {
   feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
   studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutExamsInput = {
@@ -6402,6 +6518,223 @@ export type SchoolUncheckedUpdateWithoutExamsInput = {
   feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
   studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
   feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  workEntries?: Prisma.WorkEntryUncheckedUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutWorkEntriesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  logo?: string | null
+  shortCode?: string | null
+  schoolType?: $Enums.SchoolType | null
+  educationSystem?: $Enums.EducationSystem | null
+  establishedYear?: number | null
+  description?: string | null
+  principalName?: string | null
+  vicePrincipalName?: string | null
+  adminContact?: string | null
+  ownerName?: string | null
+  dateFormat?: string | null
+  feeDueDate?: number | null
+  workingDays?: Prisma.SchoolCreateworkingDaysInput | string[]
+  openingTime?: string | null
+  closingTime?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.UserCreateNestedManyWithoutSchoolInput
+  roles?: Prisma.RoleCreateNestedManyWithoutSchoolInput
+  teachers?: Prisma.TeacherCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.ClassCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  periods?: Prisma.PeriodCreateNestedManyWithoutSchoolInput
+  timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutSchoolInput
+  teacherAttendances?: Prisma.TeacherAttendanceCreateNestedManyWithoutSchoolInput
+  studentAttendances?: Prisma.StudentAttendanceCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  academicTerms?: Prisma.AcademicTermCreateNestedManyWithoutSchoolInput
+  leavePolicies?: Prisma.LeavePolicyCreateNestedManyWithoutSchoolInput
+  leavePolicySetting?: Prisma.LeavePolicySettingCreateNestedOneWithoutSchoolInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutSchoolInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  notificationSetting?: Prisma.NotificationSettingCreateNestedOneWithoutSchoolInput
+  subscriptions?: Prisma.SchoolSubscriptionCreateNestedManyWithoutSchoolInput
+  subscriptionRequests?: Prisma.SubscriptionRequestCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureCreateNestedManyWithoutSchoolInput
+  studentFees?: Prisma.StudentFeeCreateNestedManyWithoutSchoolInput
+  feePayments?: Prisma.FeePaymentCreateNestedManyWithoutSchoolInput
+  exams?: Prisma.ExamCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutWorkEntriesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  logo?: string | null
+  shortCode?: string | null
+  schoolType?: $Enums.SchoolType | null
+  educationSystem?: $Enums.EducationSystem | null
+  establishedYear?: number | null
+  description?: string | null
+  principalName?: string | null
+  vicePrincipalName?: string | null
+  adminContact?: string | null
+  ownerName?: string | null
+  dateFormat?: string | null
+  feeDueDate?: number | null
+  workingDays?: Prisma.SchoolCreateworkingDaysInput | string[]
+  openingTime?: string | null
+  closingTime?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutSchoolInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutSchoolInput
+  teachers?: Prisma.TeacherUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  classes?: Prisma.ClassUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  periods?: Prisma.PeriodUncheckedCreateNestedManyWithoutSchoolInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSchoolInput
+  teacherAttendances?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutSchoolInput
+  studentAttendances?: Prisma.StudentAttendanceUncheckedCreateNestedManyWithoutSchoolInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  academicTerms?: Prisma.AcademicTermUncheckedCreateNestedManyWithoutSchoolInput
+  leavePolicies?: Prisma.LeavePolicyUncheckedCreateNestedManyWithoutSchoolInput
+  leavePolicySetting?: Prisma.LeavePolicySettingUncheckedCreateNestedOneWithoutSchoolInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutSchoolInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  notificationSetting?: Prisma.NotificationSettingUncheckedCreateNestedOneWithoutSchoolInput
+  subscriptions?: Prisma.SchoolSubscriptionUncheckedCreateNestedManyWithoutSchoolInput
+  subscriptionRequests?: Prisma.SubscriptionRequestUncheckedCreateNestedManyWithoutSchoolInput
+  feeStructures?: Prisma.FeeStructureUncheckedCreateNestedManyWithoutSchoolInput
+  studentFees?: Prisma.StudentFeeUncheckedCreateNestedManyWithoutSchoolInput
+  feePayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutSchoolInput
+  exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutWorkEntriesInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutWorkEntriesInput, Prisma.SchoolUncheckedCreateWithoutWorkEntriesInput>
+}
+
+export type SchoolUpsertWithoutWorkEntriesInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutWorkEntriesInput, Prisma.SchoolUncheckedUpdateWithoutWorkEntriesInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutWorkEntriesInput, Prisma.SchoolUncheckedCreateWithoutWorkEntriesInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutWorkEntriesInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutWorkEntriesInput, Prisma.SchoolUncheckedUpdateWithoutWorkEntriesInput>
+}
+
+export type SchoolUpdateWithoutWorkEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  schoolType?: Prisma.NullableEnumSchoolTypeFieldUpdateOperationsInput | $Enums.SchoolType | null
+  educationSystem?: Prisma.NullableEnumEducationSystemFieldUpdateOperationsInput | $Enums.EducationSystem | null
+  establishedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  principalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vicePrincipalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feeDueDate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workingDays?: Prisma.SchoolUpdateworkingDaysInput | string[]
+  openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.UserUpdateManyWithoutSchoolNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutSchoolNestedInput
+  teachers?: Prisma.TeacherUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.ClassUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  periods?: Prisma.PeriodUpdateManyWithoutSchoolNestedInput
+  timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutSchoolNestedInput
+  teacherAttendances?: Prisma.TeacherAttendanceUpdateManyWithoutSchoolNestedInput
+  studentAttendances?: Prisma.StudentAttendanceUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  academicTerms?: Prisma.AcademicTermUpdateManyWithoutSchoolNestedInput
+  leavePolicies?: Prisma.LeavePolicyUpdateManyWithoutSchoolNestedInput
+  leavePolicySetting?: Prisma.LeavePolicySettingUpdateOneWithoutSchoolNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutSchoolNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  notificationSetting?: Prisma.NotificationSettingUpdateOneWithoutSchoolNestedInput
+  subscriptions?: Prisma.SchoolSubscriptionUpdateManyWithoutSchoolNestedInput
+  subscriptionRequests?: Prisma.SubscriptionRequestUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUpdateManyWithoutSchoolNestedInput
+  studentFees?: Prisma.StudentFeeUpdateManyWithoutSchoolNestedInput
+  feePayments?: Prisma.FeePaymentUpdateManyWithoutSchoolNestedInput
+  exams?: Prisma.ExamUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutWorkEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  schoolType?: Prisma.NullableEnumSchoolTypeFieldUpdateOperationsInput | $Enums.SchoolType | null
+  educationSystem?: Prisma.NullableEnumEducationSystemFieldUpdateOperationsInput | $Enums.EducationSystem | null
+  establishedYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  principalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vicePrincipalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feeDueDate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workingDays?: Prisma.SchoolUpdateworkingDaysInput | string[]
+  openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.UserUncheckedUpdateManyWithoutSchoolNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutSchoolNestedInput
+  teachers?: Prisma.TeacherUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  classes?: Prisma.ClassUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  periods?: Prisma.PeriodUncheckedUpdateManyWithoutSchoolNestedInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherAttendances?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutSchoolNestedInput
+  studentAttendances?: Prisma.StudentAttendanceUncheckedUpdateManyWithoutSchoolNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  academicTerms?: Prisma.AcademicTermUncheckedUpdateManyWithoutSchoolNestedInput
+  leavePolicies?: Prisma.LeavePolicyUncheckedUpdateManyWithoutSchoolNestedInput
+  leavePolicySetting?: Prisma.LeavePolicySettingUncheckedUpdateOneWithoutSchoolNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutSchoolNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  notificationSetting?: Prisma.NotificationSettingUncheckedUpdateOneWithoutSchoolNestedInput
+  subscriptions?: Prisma.SchoolSubscriptionUncheckedUpdateManyWithoutSchoolNestedInput
+  subscriptionRequests?: Prisma.SubscriptionRequestUncheckedUpdateManyWithoutSchoolNestedInput
+  feeStructures?: Prisma.FeeStructureUncheckedUpdateManyWithoutSchoolNestedInput
+  studentFees?: Prisma.StudentFeeUncheckedUpdateManyWithoutSchoolNestedInput
+  feePayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutSchoolNestedInput
+  exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 
@@ -6432,6 +6765,7 @@ export type SchoolCountOutputType = {
   studentFees: number
   feePayments: number
   exams: number
+  workEntries: number
 }
 
 export type SchoolCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -6457,6 +6791,7 @@ export type SchoolCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   studentFees?: boolean | SchoolCountOutputTypeCountStudentFeesArgs
   feePayments?: boolean | SchoolCountOutputTypeCountFeePaymentsArgs
   exams?: boolean | SchoolCountOutputTypeCountExamsArgs
+  workEntries?: boolean | SchoolCountOutputTypeCountWorkEntriesArgs
 }
 
 /**
@@ -6623,6 +6958,13 @@ export type SchoolCountOutputTypeCountExamsArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.ExamWhereInput
 }
 
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountWorkEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkEntryWhereInput
+}
+
 
 export type SchoolSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -6672,6 +7014,7 @@ export type SchoolSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   studentFees?: boolean | Prisma.School$studentFeesArgs<ExtArgs>
   feePayments?: boolean | Prisma.School$feePaymentsArgs<ExtArgs>
   exams?: boolean | Prisma.School$examsArgs<ExtArgs>
+  workEntries?: boolean | Prisma.School$workEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.SchoolCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["school"]>
 
@@ -6779,6 +7122,7 @@ export type SchoolInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   studentFees?: boolean | Prisma.School$studentFeesArgs<ExtArgs>
   feePayments?: boolean | Prisma.School$feePaymentsArgs<ExtArgs>
   exams?: boolean | Prisma.School$examsArgs<ExtArgs>
+  workEntries?: boolean | Prisma.School$workEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.SchoolCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SchoolIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -6811,6 +7155,7 @@ export type $SchoolPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     studentFees: Prisma.$StudentFeePayload<ExtArgs>[]
     feePayments: Prisma.$FeePaymentPayload<ExtArgs>[]
     exams: Prisma.$ExamPayload<ExtArgs>[]
+    workEntries: Prisma.$WorkEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -7254,6 +7599,7 @@ export interface Prisma__SchoolClient<T, Null = never, ExtArgs extends runtime.T
   studentFees<T extends Prisma.School$studentFeesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$studentFeesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentFeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   feePayments<T extends Prisma.School$feePaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$feePaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeePaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   exams<T extends Prisma.School$examsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$examsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workEntries<T extends Prisma.School$workEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$workEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8262,6 +8608,30 @@ export type School$examsArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.ExamScalarFieldEnum | Prisma.ExamScalarFieldEnum[]
+}
+
+/**
+ * School.workEntries
+ */
+export type School$workEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkEntry
+   */
+  select?: Prisma.WorkEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkEntry
+   */
+  omit?: Prisma.WorkEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkEntryInclude<ExtArgs> | null
+  where?: Prisma.WorkEntryWhereInput
+  orderBy?: Prisma.WorkEntryOrderByWithRelationInput | Prisma.WorkEntryOrderByWithRelationInput[]
+  cursor?: Prisma.WorkEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkEntryScalarFieldEnum | Prisma.WorkEntryScalarFieldEnum[]
 }
 
 /**

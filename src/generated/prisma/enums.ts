@@ -269,3 +269,20 @@ export const GradingScale = {
 } as const
 
 export type GradingScale = (typeof GradingScale)[keyof typeof GradingScale]
+
+
+export const WorkEntryType = {
+  CLASS_WORK: 'CLASS_WORK',
+  HOMEWORK: 'HOMEWORK',
+  DAILY_DIARY: 'DAILY_DIARY'
+} as const
+
+export type WorkEntryType = (typeof WorkEntryType)[keyof typeof WorkEntryType]
+
+
+export const WorkEntryStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED'
+} as const
+
+export type WorkEntryStatus = (typeof WorkEntryStatus)[keyof typeof WorkEntryStatus]

@@ -17,8 +17,13 @@ export class PrismaService
   };
 
   constructor() {
+    // Supabase session-mode pooler caps total clients (pool_size 15); keep the
+    // pg pool small so parallel queries + CLI connections stay under that cap.
     const adapter = new PrismaPg({
       connectionString: process.env.DATABASE_URL!,
+      max: 5,
+      idleTimeoutMillis: 10_000,
+      connectionTimeoutMillis: 10_000,
     });
 
     super({ adapter });

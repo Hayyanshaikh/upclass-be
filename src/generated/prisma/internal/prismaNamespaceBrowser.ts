@@ -91,7 +91,10 @@ export const ModelName = {
   Exam: 'Exam',
   ExamClass: 'ExamClass',
   ExamSubject: 'ExamSubject',
-  ExamMark: 'ExamMark'
+  ExamMark: 'ExamMark',
+  WorkEntry: 'WorkEntry',
+  WorkEntrySubject: 'WorkEntrySubject',
+  WorkEntrySubjectAttachment: 'WorkEntrySubjectAttachment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -764,6 +767,52 @@ export const ExamMarkScalarFieldEnum = {
 } as const
 
 export type ExamMarkScalarFieldEnum = (typeof ExamMarkScalarFieldEnum)[keyof typeof ExamMarkScalarFieldEnum]
+
+
+export const WorkEntryScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  type: 'type',
+  status: 'status',
+  publishedAt: 'publishedAt',
+  classId: 'classId',
+  classSectionId: 'classSectionId',
+  teacherId: 'teacherId',
+  date: 'date',
+  dueDate: 'dueDate',
+  createdByUserId: 'createdByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkEntryScalarFieldEnum = (typeof WorkEntryScalarFieldEnum)[keyof typeof WorkEntryScalarFieldEnum]
+
+
+export const WorkEntrySubjectScalarFieldEnum = {
+  id: 'id',
+  workEntryId: 'workEntryId',
+  subjectId: 'subjectId',
+  title: 'title',
+  chapter: 'chapter',
+  description: 'description',
+  bookPage: 'bookPage',
+  exercise: 'exercise',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkEntrySubjectScalarFieldEnum = (typeof WorkEntrySubjectScalarFieldEnum)[keyof typeof WorkEntrySubjectScalarFieldEnum]
+
+
+export const WorkEntrySubjectAttachmentScalarFieldEnum = {
+  id: 'id',
+  workEntrySubjectId: 'workEntrySubjectId',
+  name: 'name',
+  url: 'url',
+  createdAt: 'createdAt'
+} as const
+
+export type WorkEntrySubjectAttachmentScalarFieldEnum = (typeof WorkEntrySubjectAttachmentScalarFieldEnum)[keyof typeof WorkEntrySubjectAttachmentScalarFieldEnum]
 
 
 export const SortOrder = {

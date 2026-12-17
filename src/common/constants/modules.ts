@@ -116,6 +116,12 @@ export const permissionGroups: PermissionGroupDefinition[] = [
         basePath: '/exams',
       },
       {
+        key: 'work_management',
+        name: 'Work Management',
+        icon: 'LuClipboardList',
+        basePath: '/work-management',
+      },
+      {
         key: 'academic_years',
         name: 'Academic Years',
         actions: ['View', 'Create', 'Edit', 'Delete'],

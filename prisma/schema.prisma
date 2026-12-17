@@ -107,6 +107,7 @@ model School {
   studentFees          StudentFee[]
   feePayments          FeePayment[]
   exams                Exam[]
+  workEntries          WorkEntry[]
   createdAt            DateTime              @default(now())
   updatedAt            DateTime              @updatedAt
 }
@@ -127,6 +128,7 @@ model User {
   reviewedLeaveRequests LeaveRequest[] @relation("LeaveRequestReviewer")
   notifications         Notification[]
   fcmTokens             FcmToken[]
+  workEntries           WorkEntry[]    @relation("WorkEntryCreator")
   createdAt             DateTime       @default(now())
   updatedAt             DateTime       @updatedAt
   school                School?        @relation(fields: [schoolId], references: [id])
@@ -218,6 +220,7 @@ model Subject {
   defaultTotalMarks   Float            @default(100)
   defaultPassingMarks Float            @default(33)
   timetableEntries    TimetableEntry[]
+  workEntries         WorkEntrySubject[]
   createdAt           DateTime         @default(now())
   updatedAt           DateTime         @updatedAt
 
@@ -264,6 +267,7 @@ model Teacher {
   attendances        TeacherAttendance[]
   leaveRequests      LeaveRequest[]      @relation("LeaveRequestTeacher")
   leaveSubstitutions LeaveRequest[]      @relation("LeaveRequestSubstitute")
+  workEntries        WorkEntry[]
   createdAt          DateTime            @default(now())
   updatedAt          DateTime            @updatedAt
 
@@ -358,6 +362,7 @@ model Class {
   studentAttendances StudentAttendance[]
   feeStructures      FeeStructure[]
   examClasses        ExamClass[]
+  workEntries        WorkEntry[]
   createdAt          DateTime            @default(now())
   updatedAt          DateTime            @updatedAt
 
@@ -377,6 +382,7 @@ model ClassSection {
   capacity         Int?
   students         Student[]
   timetableEntries TimetableEntry[]
+  workEntries      WorkEntry[]
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
 
@@ -953,4 +959,73 @@ model ExamMark {
   @@unique([examSubjectId, studentId])
   @@index([examId])
   @@index([studentId])
+}
+
+enum WorkEntryType {
+  CLASS_WORK
+  HOMEWORK
+  DAILY_DIARY
+}
+
+enum WorkEntryStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model WorkEntry {
+  id              String                @id @default(cuid())
+  schoolId        String
+  school          School                @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  type            WorkEntryType
+  status          WorkEntryStatus        @default(DRAFT)
+  publishedAt     DateTime?
+  classId         String
+  class           Class                 @relation(fields: [classId], references: [id], onDelete: Restrict)
+  classSectionId  String
+  classSection    ClassSection          @relation(fields: [classSectionId], references: [id], onDelete: Restrict)
+  teacherId       String?
+  teacher         Teacher?              @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  date            DateTime              @db.Date
+  dueDate         DateTime?             @db.Date
+  createdByUserId String?
+  createdByUser   User?                 @relation("WorkEntryCreator", fields: [createdByUserId], references: [id], onDelete: SetNull)
+  subjects        WorkEntrySubject[]
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+
+  @@index([schoolId, type, date])
+  @@index([schoolId, status])
+  @@index([schoolId, classSectionId])
+  @@index([teacherId])
+  @@index([createdByUserId])
+}
+
+model WorkEntrySubject {
+  id          String                        @id @default(cuid())
+  workEntryId String
+  workEntry   WorkEntry                     @relation(fields: [workEntryId], references: [id], onDelete: Cascade)
+  subjectId   String?
+  subject     Subject?                      @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  title       String                        @default("")
+  chapter     String?
+  description String                        @default("")
+  bookPage    String?
+  exercise    String?
+  attachments WorkEntrySubjectAttachment[]
+  createdAt   DateTime                      @default(now())
+  updatedAt   DateTime                      @updatedAt
+
+  @@unique([workEntryId, subjectId])
+  @@index([subjectId])
+}
+
+model WorkEntrySubjectAttachment {
+  id                 String          @id @default(cuid())
+  workEntrySubjectId String
+  workEntrySubject   WorkEntrySubject @relation(fields: [workEntrySubjectId], references: [id], onDelete: Cascade)
+  name               String
+  url                String
+  createdAt          DateTime        @default(now())
+
+  @@index([workEntrySubjectId])
 }

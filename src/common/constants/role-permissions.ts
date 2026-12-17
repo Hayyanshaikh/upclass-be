@@ -127,6 +127,12 @@ export const rolePermissions: Record<string, string[]> = {
     'exams_results.edit',
     'exams_results.delete',
 
+    // Work Management
+    'work_management.view',
+    'work_management.create',
+    'work_management.edit',
+    'work_management.delete',
+
     // Fees
     'fees.view',
     'fees.create',
@@ -314,6 +320,12 @@ export const rolePermissions: Record<string, string[]> = {
     'teacher_leaves.create',
     'teacher_leaves.edit',
     'teacher_leaves.delete',
+
+    // Work Management
+    'work_management.view',
+    'work_management.create',
+    'work_management.edit',
+    'work_management.delete',
   ],
 
   // parent: [
