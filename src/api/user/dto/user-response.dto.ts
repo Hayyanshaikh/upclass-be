@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { PermissionDataDto } from '../../permissions/dto/permission-response.dto.ts';
+import { SubscriptionSummaryDto } from '../../subscriptions/dto/subscription-response.dto.ts';
 
 export class PermissionKey {
   @ApiProperty()
@@ -18,6 +19,18 @@ export class RoleSummaryDto {
   @ApiPropertyOptional({ type: () => [PermissionKey] })
   permissions?: PermissionKey[];
 }
+
+export class LoginSchoolDto {
+  @ApiProperty()
+  id: string;
+
+  @ApiProperty()
+  name: string;
+
+  @ApiPropertyOptional({ type: SubscriptionSummaryDto, nullable: true })
+  subscription?: SubscriptionSummaryDto | null;
+}
+
 export class LoginResponseUserDto {
   @ApiProperty()
   id: string;
@@ -27,6 +40,12 @@ export class LoginResponseUserDto {
 
   @ApiProperty()
   email: string;
+
+  @ApiPropertyOptional({ type: String, nullable: true })
+  phone?: string | null;
+
+  @ApiPropertyOptional({ type: String, nullable: true })
+  imageUrl?: string | null;
 
   @ApiPropertyOptional()
   roleId?: string;
@@ -39,11 +58,17 @@ export class LoginResponseUserDto {
 
   @ApiProperty()
   isSystem: boolean;
+
+  @ApiPropertyOptional({ type: () => LoginSchoolDto })
+  school?: LoginSchoolDto;
 }
 
 export class LoginResponseDto {
   @ApiProperty()
   accessToken: string;
+
+  @ApiProperty()
+  refreshToken: string;
 
   @ApiProperty({ type: LoginResponseUserDto })
   user: LoginResponseUserDto;

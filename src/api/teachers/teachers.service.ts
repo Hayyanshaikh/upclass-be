@@ -20,6 +20,8 @@ import {
   TeacherFindOneResponseDto,
   TeacherResponseDto,
 } from './dto/teachers-response.dto.ts';
+import { AuthenticatedRequest } from '../auth/interfaces/authenticated-request.interface.ts';
+import { LookupResponseDto } from '../../common/dto/lookup-response.dto.ts';
 
 @Injectable()
 export class TeachersService {
@@ -32,7 +34,8 @@ export class TeachersService {
 
   async create(
     dto: CreateTeacherDto,
-    _userId: string,
+    _user: AuthenticatedRequest,
+    schoolId: string,
   ): Promise<TeacherFindOneResponseDto & { temporaryPassword: string }> {
     const {
       firstName,
@@ -75,9 +78,17 @@ export class TeachersService {
         .filter(Boolean)
         .join(' ');
       const userEmail = email.trim();
+      const userPhone = phone?.trim() || null;
       const role = await this.prisma.role.findUnique({
-        where: { slug: 'teacher' },
-        select: { id: true },
+        where: {
+          schoolId_slug: {
+            schoolId,
+            slug: 'teacher',
+          },
+        },
+        select: {
+          id: true,
+        },
       });
       if (!role) {
         throw new BadRequestException('Invalid role selected.');
@@ -85,14 +96,24 @@ export class TeachersService {
 
       const temporaryPassword = randomBytes(18).toString('base64url');
       const hashedPassword = await bcrypt.hash(temporaryPassword, 12);
-      const employeeId = await this.generateTeacherEmployeeId();
-      const teacher = await this.prisma.$transaction(async (tx) => {
+      const employeeId = await this.generateTeacherEmployeeId(schoolId);
+      const teacher = await this.prisma.runInTransaction(async (tx) => {
         const existingUser = await tx.user.findUnique({
           where: { email: userEmail },
           select: { id: true },
         });
         if (existingUser) {
           throw new ConflictException('Email already exists.');
+        }
+
+        if (userPhone) {
+          const existingPhone = await tx.user.findUnique({
+            where: { phone: userPhone },
+            select: { id: true },
+          });
+          if (existingPhone) {
+            throw new ConflictException('Phone number already exists.');
+          }
         }
 
         const existingName = await tx.user.findFirst({
@@ -107,15 +128,18 @@ export class TeachersService {
           data: {
             name: userName,
             email: userEmail,
+            phone: userPhone,
             password: hashedPassword,
             roleId: role.id,
             isActive: isActive ?? true,
+            schoolId: schoolId,
           },
         });
 
         return tx.teacher.create({
           data: {
             userId: user.id,
+            schoolId,
             firstName: firstName.trim(),
             lastName: lastName?.trim() ?? lastName,
             employeeId,
@@ -129,7 +153,7 @@ export class TeachersService {
             joiningDate,
             employmentType,
             isActive,
-            phone,
+            phone: userPhone,
             email: userEmail,
             address,
             bankName,
@@ -159,16 +183,23 @@ export class TeachersService {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === 'P2002' &&
-        Array.isArray(error.meta?.target) &&
-        error.meta.target.includes('email')
+        Array.isArray(error.meta?.target)
       ) {
-        throw new ConflictException('Email already exists.');
+        if (error.meta.target.includes('phone')) {
+          throw new ConflictException('Phone number already exists.');
+        }
+        if (error.meta.target.includes('email')) {
+          throw new ConflictException('Email already exists.');
+        }
       }
       this.handlePrismaError(error);
     }
   }
 
-  async findAll(query: FindTeachersQueryDto): Promise<TeacherResponseDto> {
+  async findAll(
+    query: FindTeachersQueryDto,
+    schoolId: string,
+  ): Promise<TeacherResponseDto> {
     const {
       limit = 10,
       offset = 0,
@@ -178,6 +209,7 @@ export class TeachersService {
       role,
     } = query;
     const where: Prisma.TeacherWhereInput = {
+      schoolId,
       ...(searchKey && {
         OR: [
           { firstName: { contains: searchKey, mode: 'insensitive' } },
@@ -219,10 +251,41 @@ export class TeachersService {
     }
   }
 
-  async findOne(id: string): Promise<TeacherFindOneResponseDto> {
+  async lookup(schoolId: string): Promise<LookupResponseDto> {
+    const teacherData = await this.prisma.teacher.findMany({
+      where: {
+        schoolId,
+      },
+      select: {
+        id: true,
+        firstName: true,
+        lastName: true,
+      },
+      orderBy: {
+        firstName: 'asc',
+      },
+    });
+
+    const teachers = teacherData?.map((t) => ({
+      id: t.id,
+      name: `${t.firstName} ${t?.lastName ? t?.lastName : ''}`,
+    }));
+
+    return {
+      data: teachers,
+      total: teachers.length,
+      message: 'Teachers options retrieved successfully.',
+      statusCode: HttpStatus.OK,
+    };
+  }
+
+  async findOne(
+    id: string,
+    schoolId: string,
+  ): Promise<TeacherFindOneResponseDto> {
     try {
       const teacher = await this.prisma.teacher.findUnique({
-        where: { id },
+        where: { id, schoolId },
         include: {
           documents: true,
         },
@@ -242,6 +305,7 @@ export class TeachersService {
 
   async update(
     id: string,
+    schoolId: string,
     dto: UpdateTeacherDto,
   ): Promise<TeacherFindOneResponseDto> {
     const {
@@ -284,11 +348,11 @@ export class TeachersService {
         throw new BadRequestException('Email is required.');
       }
 
-      const teacher = await this.prisma.$transaction(async (tx) => {
+      const teacher = await this.prisma.runInTransaction(async (tx) => {
         const current = await tx.teacher.findUnique({
-          where: { id },
+          where: { id, schoolId },
           include: {
-            user: { select: { name: true, email: true } },
+            user: { select: { name: true, email: true, phone: true } },
             documents: true,
           },
         });
@@ -311,20 +375,40 @@ export class TeachersService {
           .filter(Boolean)
           .join(' ');
 
-        const nextEmail = email?.trim() ?? current.user.email;
+        const nextEmail = current.user.email;
 
-        if (nextEmail !== current.user.email) {
-          const existingEmail = await tx.user.findFirst({
-            where: {
-              email: nextEmail,
-              id: { not: current.userId },
-            },
-            select: { id: true },
-          });
+        if (email !== undefined && email.trim() !== nextEmail) {
+          throw new BadRequestException(
+            'Email cannot be changed once set.',
+          );
+        }
 
-          if (existingEmail) {
-            throw new ConflictException('Email already exists.');
+        const currentPhone =
+          current.phone?.trim() || current.user.phone?.trim() || null;
+
+        let nextPhone: string | null | undefined = currentPhone ?? undefined;
+
+        if (phone !== undefined) {
+          const incomingPhone = phone?.trim() || null;
+
+          if (currentPhone && incomingPhone !== currentPhone) {
+            throw new BadRequestException(
+              'Phone number cannot be changed once set.',
+            );
           }
+
+          if (!currentPhone && incomingPhone) {
+            const existingPhone = await tx.user.findFirst({
+              where: { phone: incomingPhone, id: { not: current.userId } },
+              select: { id: true },
+            });
+
+            if (existingPhone) {
+              throw new ConflictException('Phone number already exists.');
+            }
+          }
+
+          nextPhone = currentPhone ?? incomingPhone;
         }
 
         if (nextName !== current.user.name) {
@@ -377,6 +461,7 @@ export class TeachersService {
             data: {
               name: nextName,
               email: nextEmail,
+              phone: nextPhone,
               isActive: isActive ?? undefined,
             },
           });
@@ -397,7 +482,7 @@ export class TeachersService {
               joiningDate,
               employmentType,
               isActive,
-              phone,
+              phone: nextPhone,
               email: email?.trim() ?? email,
               address,
               accountNumber,
@@ -428,6 +513,7 @@ export class TeachersService {
           data: {
             name: nextName,
             email: nextEmail,
+            phone: nextPhone,
             isActive: isActive ?? undefined,
           },
         });
@@ -448,7 +534,7 @@ export class TeachersService {
             joiningDate,
             employmentType,
             isActive,
-            phone,
+            phone: nextPhone,
             email: email?.trim() ?? email,
             address,
             accountNumber,
@@ -499,21 +585,28 @@ export class TeachersService {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === 'P2002' &&
-        Array.isArray(error.meta?.target) &&
-        error.meta.target.includes('email')
+        Array.isArray(error.meta?.target)
       ) {
-        throw new ConflictException('Email already exists.');
+        if (error.meta.target.includes('phone')) {
+          throw new ConflictException('Phone number already exists.');
+        }
+        if (error.meta.target.includes('email')) {
+          throw new ConflictException('Email already exists.');
+        }
       }
 
       this.handlePrismaError(error, id);
     }
   }
 
-  async remove(id: string): Promise<TeacherFindOneResponseDto> {
+  async remove(
+    id: string,
+    schoolId: string,
+  ): Promise<TeacherFindOneResponseDto> {
     try {
-      const teacher = await this.prisma.$transaction(async (tx) => {
+      const teacher = await this.prisma.runInTransaction(async (tx) => {
         const record = await tx.teacher.findUnique({
-          where: { id },
+          where: { id, schoolId },
           include: {
             documents: true,
           },
@@ -608,7 +701,7 @@ export class TeachersService {
     throw new InternalServerErrorException('Teacher operation failed.');
   }
 
-  private async deleteCloudinaryImageSafely(
+  async deleteCloudinaryImageSafely(
     publicId: string | null | undefined,
   ): Promise<void> {
     if (!publicId) return;
@@ -651,9 +744,17 @@ export class TeachersService {
     }
   }
 
-  async generateTeacherEmployeeId(): Promise<string> {
-    const count = await this.prisma.teacher.count();
+  async generateTeacherEmployeeId(schoolId: string): Promise<string> {
+    const existing = await this.prisma.teacher.findMany({
+      where: { schoolId },
+      select: { employeeId: true },
+    });
 
-    return `T-${String(count + 1).padStart(3, '0')}`;
+    const highest = existing.reduce((max, { employeeId }) => {
+      const sequence = Number(employeeId?.replace(/^T-/, ''));
+      return Number.isFinite(sequence) ? Math.max(max, sequence) : max;
+    }, 0);
+
+    return `T-${String(highest + 1).padStart(3, '0')}`;
   }
 }

@@ -1,139 +1,24 @@
 import { prisma } from '../prisma-client.ts';
+import {
+  defaultModuleActions,
+  permissionGroups,
+} from '../../src/common/constants/modules.ts';
 
-const actions = ['View', 'Create', 'Edit', 'Delete'] as const;
-
-const groups = [
-  {
-    name: 'Dashboard',
-    modules: [
-      {
-        key: 'dashboard',
-        label: 'Dashboard',
-        actions: ['View'],
-      },
-    ],
-  },
-  {
-    name: 'People',
-    modules: [
-      {
-        key: 'students',
-        label: 'Students',
-      },
-      {
-        key: 'teachers',
-        label: 'Teachers',
-      },
-      {
-        key: 'parents',
-        label: 'Parents',
-      },
-      {
-        key: 'subjects',
-        label: 'Subjects',
-      },
-      {
-        key: 'classes',
-        label: 'Classes',
-      },
-    ],
-  },
-  {
-    name: 'Attendance',
-    modules: [
-      {
-        key: 'student_attendance',
-        label: 'Student attendance',
-      },
-      {
-        key: 'teacher_attendance',
-        label: 'Teacher attendance',
-      },
-      {
-        key: 'mark_attendance',
-        label: 'Mark attendance',
-      },
-    ],
-  },
-  {
-    name: 'Academics',
-    modules: [
-      {
-        key: 'timetable',
-        label: 'Timetable',
-      },
-      {
-        key: 'exams_results',
-        label: 'Exams & Results',
-      },
-    ],
-  },
-  {
-    name: 'Finance',
-    modules: [
-      {
-        key: 'fees',
-        label: 'Fees',
-      },
-      {
-        key: 'fee_structure',
-        label: 'Fee Structure',
-      },
-    ],
-  },
-  {
-    name: 'Communication',
-    modules: [
-      {
-        key: 'notices',
-        label: 'Notices',
-      },
-    ],
-  },
-  {
-    name: 'System',
-    modules: [
-      {
-        key: 'leave_requests',
-        label: 'Leave Requests',
-      },
-      {
-        key: 'teacher_leaves',
-        label: 'Teacher Leaves',
-      },
-      {
-        key: 'users',
-        label: 'Users',
-      },
-      {
-        key: 'roles',
-        label: 'Roles',
-      },
-      {
-        key: 'settings',
-        label: 'Settings',
-      },
-    ],
-  },
-] as const;
-
-const permissionDefinitions = groups.flatMap((group, groupIndex) =>
+const permissionDefinitions = permissionGroups.flatMap((group, groupIndex) =>
   group.modules.flatMap((module, moduleIndex) =>
-    ('actions' in module ? module.actions : actions).map(
-      (action, actionIndex) => ({
-        key: `${module.key}.${action.toLowerCase()}`,
-        description: `${action} ${module.label}`,
-        group: group.name,
-        module: module.label,
-        action,
-        sortOrder: groupIndex * 1000 + moduleIndex * 10 + actionIndex,
-      }),
-    ),
+    (module.actions ?? defaultModuleActions).map((action, actionIndex) => ({
+      key: `${module.key}.${action.toLowerCase()}`,
+      description: `${action} ${module.name}`,
+      group: group.name,
+      module: module.name,
+      action,
+      sortOrder: groupIndex * 1000 + moduleIndex * 10 + actionIndex,
+    })),
   ),
 );
 
 export async function seedPermissions() {
-  return prisma.$transaction(
+  const permissions = await prisma.$transaction(
     permissionDefinitions.map((permission) =>
       prisma.permission.upsert({
         where: { key: permission.key },
@@ -146,4 +31,10 @@ export async function seedPermissions() {
       timeout: 60000,
     },
   );
+
+  await prisma.permission.deleteMany({
+    where: { key: { endsWith: '.lookup' } },
+  });
+
+  return permissions;
 }

@@ -52,3 +52,237 @@ export const TeacherStatus = {
 } as const
 
 export type TeacherStatus = (typeof TeacherStatus)[keyof typeof TeacherStatus]
+
+
+export const StudentStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE'
+} as const
+
+export type StudentStatus = (typeof StudentStatus)[keyof typeof StudentStatus]
+
+
+export const StudentAttendanceStatus = {
+  PRESENT: 'PRESENT',
+  ABSENT: 'ABSENT',
+  LATE: 'LATE',
+  LEAVE: 'LEAVE'
+} as const
+
+export type StudentAttendanceStatus = (typeof StudentAttendanceStatus)[keyof typeof StudentAttendanceStatus]
+
+
+export const SubjectType = {
+  THEORY: 'THEORY',
+  PRACTICAL: 'PRACTICAL',
+  LAB: 'LAB',
+  MIXED: 'MIXED'
+} as const
+
+export type SubjectType = (typeof SubjectType)[keyof typeof SubjectType]
+
+
+export const SubjectStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE'
+} as const
+
+export type SubjectStatus = (typeof SubjectStatus)[keyof typeof SubjectStatus]
+
+
+export const SchoolType = {
+  PRIVATE: 'PRIVATE',
+  GOVERNMENT: 'GOVERNMENT'
+} as const
+
+export type SchoolType = (typeof SchoolType)[keyof typeof SchoolType]
+
+
+export const EducationSystem = {
+  MATRIC: 'MATRIC',
+  CAMBRIDGE: 'CAMBRIDGE',
+  FEDERAL: 'FEDERAL',
+  OTHER: 'OTHER'
+} as const
+
+export type EducationSystem = (typeof EducationSystem)[keyof typeof EducationSystem]
+
+
+export const ClassStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE'
+} as const
+
+export type ClassStatus = (typeof ClassStatus)[keyof typeof ClassStatus]
+
+
+export const SectionStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE'
+} as const
+
+export type SectionStatus = (typeof SectionStatus)[keyof typeof SectionStatus]
+
+
+export const PeriodType = {
+  PERIOD: 'PERIOD',
+  BREAK: 'BREAK'
+} as const
+
+export type PeriodType = (typeof PeriodType)[keyof typeof PeriodType]
+
+
+export const PeriodStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE'
+} as const
+
+export type PeriodStatus = (typeof PeriodStatus)[keyof typeof PeriodStatus]
+
+
+export const WeekDay = {
+  MONDAY: 'MONDAY',
+  TUESDAY: 'TUESDAY',
+  WEDNESDAY: 'WEDNESDAY',
+  THURSDAY: 'THURSDAY',
+  FRIDAY: 'FRIDAY',
+  SATURDAY: 'SATURDAY',
+  SUNDAY: 'SUNDAY'
+} as const
+
+export type WeekDay = (typeof WeekDay)[keyof typeof WeekDay]
+
+
+export const TeacherAttendanceStatus = {
+  PRESENT: 'PRESENT',
+  ABSENT: 'ABSENT',
+  LATE: 'LATE',
+  LEAVE: 'LEAVE'
+} as const
+
+export type TeacherAttendanceStatus = (typeof TeacherAttendanceStatus)[keyof typeof TeacherAttendanceStatus]
+
+
+export const TeacherAttendanceSource = {
+  SELF_CHECK_IN: 'SELF_CHECK_IN',
+  LEAVE_REQUEST: 'LEAVE_REQUEST',
+  ADMIN_EDIT: 'ADMIN_EDIT',
+  AUTO_ABSENT: 'AUTO_ABSENT'
+} as const
+
+export type TeacherAttendanceSource = (typeof TeacherAttendanceSource)[keyof typeof TeacherAttendanceSource]
+
+
+export const AcademicYearStatus = {
+  UPCOMING: 'UPCOMING',
+  ACTIVE: 'ACTIVE',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type AcademicYearStatus = (typeof AcademicYearStatus)[keyof typeof AcademicYearStatus]
+
+
+export const LeaveRequestStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type LeaveRequestStatus = (typeof LeaveRequestStatus)[keyof typeof LeaveRequestStatus]
+
+
+export const BillingCycle = {
+  MONTHLY: 'MONTHLY',
+  QUARTERLY: 'QUARTERLY',
+  YEARLY: 'YEARLY',
+  ONE_TIME: 'ONE_TIME',
+  CUSTOM: 'CUSTOM'
+} as const
+
+export type BillingCycle = (typeof BillingCycle)[keyof typeof BillingCycle]
+
+
+export const SubscriptionStatus = {
+  TRIAL: 'TRIAL',
+  ACTIVE: 'ACTIVE',
+  GRACE: 'GRACE',
+  EXPIRED: 'EXPIRED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type SubscriptionStatus = (typeof SubscriptionStatus)[keyof typeof SubscriptionStatus]
+
+
+export const SubscriptionRequestStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type SubscriptionRequestStatus = (typeof SubscriptionRequestStatus)[keyof typeof SubscriptionRequestStatus]
+
+
+export const FeeStructureStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE'
+} as const
+
+export type FeeStructureStatus = (typeof FeeStructureStatus)[keyof typeof FeeStructureStatus]
+
+
+export const FeeHeadBillingType = {
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+  ONE_TIME: 'ONE_TIME'
+} as const
+
+export type FeeHeadBillingType = (typeof FeeHeadBillingType)[keyof typeof FeeHeadBillingType]
+
+
+export const FeePaymentMethod = {
+  CASH: 'CASH',
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  CARD: 'CARD',
+  CHEQUE: 'CHEQUE',
+  ONLINE: 'ONLINE'
+} as const
+
+export type FeePaymentMethod = (typeof FeePaymentMethod)[keyof typeof FeePaymentMethod]
+
+
+export const ExamType = {
+  MID_TERM: 'MID_TERM',
+  MONTHLY_TEST: 'MONTHLY_TEST',
+  QUIZ: 'QUIZ',
+  PRACTICAL: 'PRACTICAL',
+  UNIT_TEST: 'UNIT_TEST'
+} as const
+
+export type ExamType = (typeof ExamType)[keyof typeof ExamType]
+
+
+export const GradingScale = {
+  LETTER: 'LETTER',
+  PERCENTAGE: 'PERCENTAGE',
+  PASS_FAIL: 'PASS_FAIL'
+} as const
+
+export type GradingScale = (typeof GradingScale)[keyof typeof GradingScale]
+
+
+export const WorkEntryType = {
+  CLASS_WORK: 'CLASS_WORK',
+  HOMEWORK: 'HOMEWORK',
+  DAILY_DIARY: 'DAILY_DIARY'
+} as const
+
+export type WorkEntryType = (typeof WorkEntryType)[keyof typeof WorkEntryType]
+
+
+export const WorkEntryStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED'
+} as const
+
+export type WorkEntryStatus = (typeof WorkEntryStatus)[keyof typeof WorkEntryStatus]

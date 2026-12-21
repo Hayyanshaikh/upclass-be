@@ -18,10 +18,20 @@ export { Prisma }
 export * as $Enums from './enums.ts'
 export * from './enums.ts';
 /**
+ * Model School
+ * 
+ */
+export type School = Prisma.SchoolModel
+/**
  * Model User
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model RefreshToken
+ * 
+ */
+export type RefreshToken = Prisma.RefreshTokenModel
 /**
  * Model Role
  * 
@@ -38,6 +48,11 @@ export type Permission = Prisma.PermissionModel
  */
 export type RolePermission = Prisma.RolePermissionModel
 /**
+ * Model Subject
+ * 
+ */
+export type Subject = Prisma.SubjectModel
+/**
  * Model Documents
  * 
  */
@@ -47,3 +62,178 @@ export type Documents = Prisma.DocumentsModel
  * 
  */
 export type Teacher = Prisma.TeacherModel
+/**
+ * Model Section
+ * 
+ */
+export type Section = Prisma.SectionModel
+/**
+ * Model Period
+ * 
+ */
+export type Period = Prisma.PeriodModel
+/**
+ * Model Class
+ * 
+ */
+export type Class = Prisma.ClassModel
+/**
+ * Model ClassSection
+ * 
+ */
+export type ClassSection = Prisma.ClassSectionModel
+/**
+ * Model Student
+ * 
+ */
+export type Student = Prisma.StudentModel
+/**
+ * Model AcademicYear
+ * 
+ */
+export type AcademicYear = Prisma.AcademicYearModel
+/**
+ * Model AcademicTerm
+ * 
+ */
+export type AcademicTerm = Prisma.AcademicTermModel
+/**
+ * Model AcademicYearTerm
+ * 
+ */
+export type AcademicYearTerm = Prisma.AcademicYearTermModel
+/**
+ * Model LeavePolicy
+ * 
+ */
+export type LeavePolicy = Prisma.LeavePolicyModel
+/**
+ * Model LeavePolicySetting
+ * 
+ */
+export type LeavePolicySetting = Prisma.LeavePolicySettingModel
+/**
+ * Model LeaveRequest
+ * 
+ */
+export type LeaveRequest = Prisma.LeaveRequestModel
+/**
+ * Model LeaveRequestAttachment
+ * 
+ */
+export type LeaveRequestAttachment = Prisma.LeaveRequestAttachmentModel
+/**
+ * Model TimetableEntry
+ * 
+ */
+export type TimetableEntry = Prisma.TimetableEntryModel
+/**
+ * Model TeacherAttendance
+ * 
+ */
+export type TeacherAttendance = Prisma.TeacherAttendanceModel
+/**
+ * Model StudentAttendance
+ * 
+ */
+export type StudentAttendance = Prisma.StudentAttendanceModel
+/**
+ * Model SystemModule
+ * 
+ */
+export type SystemModule = Prisma.SystemModuleModel
+/**
+ * Model Plan
+ * 
+ */
+export type Plan = Prisma.PlanModel
+/**
+ * Model PlanModule
+ * 
+ */
+export type PlanModule = Prisma.PlanModuleModel
+/**
+ * Model SchoolSubscription
+ * 
+ */
+export type SchoolSubscription = Prisma.SchoolSubscriptionModel
+/**
+ * Model SubscriptionRequest
+ * 
+ */
+export type SubscriptionRequest = Prisma.SubscriptionRequestModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel
+/**
+ * Model NotificationSetting
+ * 
+ */
+export type NotificationSetting = Prisma.NotificationSettingModel
+/**
+ * Model FcmToken
+ * 
+ */
+export type FcmToken = Prisma.FcmTokenModel
+/**
+ * Model FeeStructure
+ * 
+ */
+export type FeeStructure = Prisma.FeeStructureModel
+/**
+ * Model FeeHead
+ * 
+ */
+export type FeeHead = Prisma.FeeHeadModel
+/**
+ * Model StudentFee
+ * 
+ */
+export type StudentFee = Prisma.StudentFeeModel
+/**
+ * Model FeePayment
+ * 
+ */
+export type FeePayment = Prisma.FeePaymentModel
+/**
+ * Model FeePaymentLine
+ * 
+ */
+export type FeePaymentLine = Prisma.FeePaymentLineModel
+/**
+ * Model Exam
+ * 
+ */
+export type Exam = Prisma.ExamModel
+/**
+ * Model ExamClass
+ * 
+ */
+export type ExamClass = Prisma.ExamClassModel
+/**
+ * Model ExamSubject
+ * 
+ */
+export type ExamSubject = Prisma.ExamSubjectModel
+/**
+ * Model ExamMark
+ * 
+ */
+export type ExamMark = Prisma.ExamMarkModel
+/**
+ * Model WorkEntry
+ * 
+ */
+export type WorkEntry = Prisma.WorkEntryModel
+/**
+ * Model WorkEntrySubject
+ * 
+ */
+export type WorkEntrySubject = Prisma.WorkEntrySubjectModel
+/**
+ * Model WorkEntrySubjectAttachment
+ * 
+ */
+export type WorkEntrySubjectAttachment = Prisma.WorkEntrySubjectAttachmentModel

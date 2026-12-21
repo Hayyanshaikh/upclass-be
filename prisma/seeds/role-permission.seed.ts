@@ -1,114 +1,41 @@
+import { SubscriptionStatus } from '../../src/generated/prisma/client.ts';
+import { rolePermissions } from '../../src/common/constants/role-permissions.ts';
+import { selectPermissionKeysForModules } from '../../src/common/constants/subscription.ts';
 import { prisma } from '../prisma-client.ts';
-
-const rolePermissions: Record<string, string[]> = {
-  super_admin: ['*'],
-
-  admin: [
-    'dashboard.view',
-    'students.view',
-    'students.create',
-    'students.edit',
-    'students.delete',
-    'teachers.view',
-    'teachers.create',
-    'teachers.edit',
-    'teachers.delete',
-    'parents.view',
-    'parents.create',
-    'parents.edit',
-    'parents.delete',
-    'subjects.view',
-    'subjects.create',
-    'subjects.edit',
-    'subjects.delete',
-    'classes.view',
-    'classes.create',
-    'classes.edit',
-    'classes.delete',
-    'student_attendance.view',
-    'student_attendance.create',
-    'student_attendance.edit',
-    'teacher_attendance.view',
-    'teacher_attendance.create',
-    'teacher_attendance.edit',
-    'mark_attendance.view',
-    'mark_attendance.create',
-    'timetable.view',
-    'timetable.create',
-    'timetable.edit',
-    'exams_results.view',
-    'exams_results.create',
-    'exams_results.edit',
-    'fees.view',
-    'fees.create',
-    'fees.edit',
-    'fee_structure.view',
-    'fee_structure.create',
-    'fee_structure.edit',
-    'notices.view',
-    'notices.create',
-    'notices.edit',
-    'leave_requests.view',
-    'leave_requests.edit',
-    'teacher_leaves.view',
-    'teacher_leaves.edit',
-    'users.view',
-    'users.create',
-    'users.edit',
-    'users.delete',
-    'roles.view',
-    'roles.create',
-    'roles.edit',
-    'settings.view',
-    'settings.edit',
-  ],
-
-  teacher: [
-    'dashboard.view',
-    'students.view',
-    'student_attendance.view',
-    'student_attendance.create',
-    'student_attendance.edit',
-    'mark_attendance.view',
-    'mark_attendance.create',
-    'timetable.view',
-    'exams_results.view',
-    'exams_results.create',
-    'exams_results.edit',
-    'notices.view',
-    'teacher_leaves.view',
-    'teacher_leaves.create',
-  ],
-
-  parent: [
-    'dashboard.view',
-    'students.view',
-    'student_attendance.view',
-    'timetable.view',
-    'exams_results.view',
-    'fees.view',
-    'notices.view',
-    'leave_requests.view',
-  ],
-
-  student: [
-    'dashboard.view',
-    'student_attendance.view',
-    'timetable.view',
-    'exams_results.view',
-    'fees.view',
-    'notices.view',
-  ],
-};
 
 export async function seedRolePermissions() {
   const permissions = await prisma.permission.findMany();
   const roles = await prisma.role.findMany();
+  const subscriptions = await prisma.schoolSubscription.findMany({
+    where: { status: { not: SubscriptionStatus.CANCELLED } },
+    orderBy: { createdAt: 'desc' },
+    include: { plan: { include: { modules: { include: { module: true } } } } },
+  });
+
+  const planModuleKeysBySchool = new Map<string, string[]>();
+
+  for (const subscription of subscriptions) {
+    if (planModuleKeysBySchool.has(subscription.schoolId)) continue;
+
+    planModuleKeysBySchool.set(
+      subscription.schoolId,
+      subscription.plan.modules
+        .filter(({ module }) => module.isActive)
+        .map(({ module }) => module.key),
+    );
+  }
 
   for (const role of roles) {
-    const keys = rolePermissions[role.slug];
+    const defaultKeys = rolePermissions[role.slug];
 
-    if (!keys) continue;
+    if (!defaultKeys) continue;
+
+    const keys = role.schoolId
+      ? selectPermissionKeysForModules(
+          defaultKeys,
+          planModuleKeysBySchool.get(role.schoolId) ?? [],
+        )
+      : defaultKeys;
 
     const allowedPermissions = keys.includes('*')
       ? permissions
