@@ -41,6 +41,7 @@ export class PeriodsService {
 
       this.validateTimeRange(startTime, endTime);
       await this.ensureNoOverlap(schoolId, startTime, endTime);
+      await this.assertWithinSchoolHours(schoolId, startTime, endTime);
 
       const period = await this.prisma.period.create({
         data: {
@@ -157,6 +158,7 @@ export class PeriodsService {
 
       this.validateTimeRange(startTime, endTime);
       await this.ensureNoOverlap(schoolId, startTime, endTime, id);
+      await this.assertWithinSchoolHours(schoolId, startTime, endTime);
 
       const period = await this.prisma.period.update({
         where: { id },
@@ -258,6 +260,36 @@ export class PeriodsService {
   private toMinutes(time: string): number {
     const [hours, minutes] = time.split(':').map(Number);
     return hours * 60 + minutes;
+  }
+
+  private async assertWithinSchoolHours(
+    schoolId: string,
+    startTime: string,
+    endTime: string,
+  ): Promise<void> {
+    const school = await this.prisma.school.findUnique({
+      where: { id: schoolId },
+      select: { openingTime: true, closingTime: true },
+    });
+
+    if (!school?.openingTime && !school?.closingTime) {
+      return;
+    }
+
+    const start = this.toMinutes(startTime);
+    const end = this.toMinutes(endTime);
+
+    if (school.openingTime && start < this.toMinutes(school.openingTime)) {
+      throw new BadRequestException(
+        `Period start time cannot be earlier than the school opening time (${school.openingTime}).`,
+      );
+    }
+
+    if (school.closingTime && end > this.toMinutes(school.closingTime)) {
+      throw new BadRequestException(
+        `Period end time cannot be later than the school closing time (${school.closingTime}).`,
+      );
+    }
   }
 
   private handlePrismaError(error: unknown, id?: string): never {
