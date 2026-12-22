@@ -7,7 +7,50 @@ import {
   IsString,
   Matches,
   MinLength,
+  ValidateNested,
 } from 'class-validator';
+import { Type } from 'class-transformer';
+
+export class CreateSchoolSetupDto {
+  @ApiPropertyOptional({
+    type: [String],
+    description: 'Class names to seed, e.g. ["1", "2", "3"]',
+  })
+  @IsOptional()
+  @IsString({ each: true })
+  classes?: string[];
+
+  @ApiPropertyOptional({
+    type: [String],
+    description: 'Section names to seed, e.g. ["A", "B"]',
+  })
+  @IsOptional()
+  @IsString({ each: true })
+  sections?: string[];
+
+  @ApiPropertyOptional({
+    description: 'Opening time in HH:mm format, e.g. "08:00"',
+  })
+  @IsOptional()
+  @IsString()
+  openingTime?: string;
+
+  @ApiPropertyOptional({
+    description: 'Closing time in HH:mm format, e.g. "13:10"',
+  })
+  @IsOptional()
+  @IsString()
+  closingTime?: string;
+
+  @ApiPropertyOptional({
+    type: [String],
+    description:
+      'Working days, e.g. ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"]',
+  })
+  @IsOptional()
+  @IsString({ each: true })
+  workingDays?: string[];
+}
 
 export class CreateSchoolDto {
   @ApiProperty()
@@ -45,4 +88,10 @@ export class CreateSchoolDto {
   @IsNotEmpty()
   @MinLength(8)
   adminPassword!: string;
+
+  @ApiPropertyOptional({ type: CreateSchoolSetupDto })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => CreateSchoolSetupDto)
+  setup?: CreateSchoolSetupDto;
 }

@@ -128,6 +128,7 @@ export class SchoolsService {
           school.id,
           school.name,
           planModuleKeys,
+          dto.setup,
         );
 
         if (defaultPlan) {

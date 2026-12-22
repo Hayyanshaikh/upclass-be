@@ -900,10 +900,12 @@ export type TeacherCreateNestedOneWithoutClassSectionsInput = {
   connect?: Prisma.TeacherWhereUniqueInput
 }
 
-export type TeacherUpdateOneRequiredWithoutClassSectionsNestedInput = {
+export type TeacherUpdateOneWithoutClassSectionsNestedInput = {
   create?: Prisma.XOR<Prisma.TeacherCreateWithoutClassSectionsInput, Prisma.TeacherUncheckedCreateWithoutClassSectionsInput>
   connectOrCreate?: Prisma.TeacherCreateOrConnectWithoutClassSectionsInput
   upsert?: Prisma.TeacherUpsertWithoutClassSectionsInput
+  disconnect?: Prisma.TeacherWhereInput | boolean
+  delete?: Prisma.TeacherWhereInput | boolean
   connect?: Prisma.TeacherWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TeacherUpdateToOneWithWhereWithoutClassSectionsInput, Prisma.TeacherUpdateWithoutClassSectionsInput>, Prisma.TeacherUncheckedUpdateWithoutClassSectionsInput>
 }

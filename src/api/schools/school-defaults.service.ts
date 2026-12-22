@@ -18,6 +18,13 @@ export class SchoolDefaultsService {
     schoolId: string,
     schoolName: string,
     planModuleKeys: string[],
+    setup?: {
+      classes?: string[];
+      sections?: string[];
+      openingTime?: string;
+      closingTime?: string;
+      workingDays?: string[];
+    },
   ) {
     await this.createRoles(tx, schoolId, schoolName, planModuleKeys);
     await this.createSubjects(tx, schoolId);
@@ -26,6 +33,106 @@ export class SchoolDefaultsService {
     await this.createLeavePolicies(tx, schoolId);
     await this.createLeavePolicySettings(tx, schoolId);
     await this.createPeriods(tx, schoolId);
+    await this.createSections(tx, schoolId, setup?.sections);
+    await this.createClassesAndSections(
+      tx,
+      schoolId,
+      academicYear,
+      setup?.classes,
+    );
+    await this.applyTimings(tx, schoolId, setup);
+  }
+
+  private async applyTimings(
+    tx: Prisma.TransactionClient,
+    schoolId: string,
+    setup?: {
+      openingTime?: string;
+      closingTime?: string;
+      workingDays?: string[];
+    },
+  ): Promise<void> {
+    if (
+      !setup ||
+      (!setup.openingTime && !setup.closingTime && !setup.workingDays?.length)
+    ) {
+      return;
+    }
+
+    await tx.school.update({
+      where: { id: schoolId },
+      data: {
+        ...(setup.openingTime && { openingTime: setup.openingTime }),
+        ...(setup.closingTime && { closingTime: setup.closingTime }),
+        ...(setup.workingDays?.length && { workingDays: setup.workingDays }),
+      },
+    });
+  }
+
+  private async createSections(
+    tx: Prisma.TransactionClient,
+    schoolId: string,
+    customSections?: string[],
+  ): Promise<void> {
+    const defaultSections = ['A', 'B'];
+    const sections = customSections?.length ? customSections : defaultSections;
+
+    await tx.section.createMany({
+      data: sections.map((name) => ({
+        name,
+        schoolId,
+        status: 'ACTIVE' as const,
+      })),
+      skipDuplicates: true,
+    });
+  }
+
+  private async createClassesAndSections(
+    tx: Prisma.TransactionClient,
+    schoolId: string,
+    academicYear: { id: string },
+    customClasses?: string[],
+  ): Promise<void> {
+    const defaultClasses = [
+      'Nursery',
+      'KG',
+      '1', '2', '3', '4', '5', '6', '7', '8', '9', '10',
+    ];
+    const classes = customClasses?.length ? customClasses : defaultClasses;
+
+    const sections = await tx.section.findMany({
+      where: { schoolId },
+      select: { id: true, name: true },
+      orderBy: { name: 'asc' },
+    });
+
+    if (sections.length === 0) return;
+
+    for (const className of classes) {
+      const existingClass = await tx.class.findFirst({
+        where: { schoolId, name: className, academicYearId: academicYear.id },
+        select: { id: true },
+      });
+
+      if (existingClass) continue;
+
+      await tx.class.create({
+        data: {
+          name: className,
+          schoolId,
+          academicYearId: academicYear.id,
+          status: 'ACTIVE' as const,
+          sections: {
+            create: sections.map((section) => ({
+              sectionId: section.id,
+              teacherId: null,
+              room: null,
+              capacity: null,
+            })),
+          },
+        },
+      });
+    }
   }
 
   private async createRoles(

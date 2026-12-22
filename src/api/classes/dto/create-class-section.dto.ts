@@ -15,10 +15,10 @@ export class CreateClassSectionDto {
   @IsNotEmpty()
   sectionId!: string;
 
-  @ApiProperty()
+  @ApiPropertyOptional()
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
-  teacherId!: string;
+  teacherId?: string;
 
   @ApiPropertyOptional({ type: String, nullable: true, example: 'Room 12' })
   @IsOptional()
