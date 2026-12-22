@@ -1,0 +1,61 @@
+import { PeriodType, SubjectType, WeekDay } from '../../../generated/prisma/enums.ts';
+import type { Blueprint } from './blueprint.types.ts';
+
+export const defaultBlueprint: Blueprint = {
+  name: 'Standard Pakistani School',
+  description:
+    'Default Matric system school with standard classes, sections A-B, 8 periods',
+  classes: [
+    { name: 'Nursery', sections: ['A', 'B'] },
+    { name: 'KG', sections: ['A', 'B'] },
+    { name: '1', sections: ['A', 'B'] },
+    { name: '2', sections: ['A', 'B'] },
+    { name: '3', sections: ['A'] },
+    { name: '4', sections: ['A'] },
+    { name: '5', sections: ['A'] },
+    { name: '6', sections: ['A'] },
+    { name: '7', sections: ['A'] },
+    { name: '8', sections: ['A'] },
+    { name: '9', sections: ['A'] },
+    { name: '10', sections: ['A'] },
+  ],
+  sections: ['A', 'B'],
+  periods: [
+    { name: 'Period 1', startTime: '08:00', endTime: '08:40', type: PeriodType.PERIOD, sortOrder: 1 },
+    { name: 'Period 2', startTime: '08:40', endTime: '09:20', type: PeriodType.PERIOD, sortOrder: 2 },
+    { name: 'Period 3', startTime: '09:20', endTime: '10:00', type: PeriodType.PERIOD, sortOrder: 3 },
+    { name: 'Period 4', startTime: '10:00', endTime: '10:40', type: PeriodType.PERIOD, sortOrder: 4 },
+    { name: 'Break', startTime: '10:40', endTime: '11:10', type: PeriodType.BREAK, sortOrder: 5 },
+    { name: 'Period 5', startTime: '11:10', endTime: '11:50', type: PeriodType.PERIOD, sortOrder: 6 },
+    { name: 'Period 6', startTime: '11:50', endTime: '12:30', type: PeriodType.PERIOD, sortOrder: 7 },
+    { name: 'Period 7', startTime: '12:30', endTime: '13:10', type: PeriodType.PERIOD, sortOrder: 8 },
+  ],
+  subjects: [
+    { name: 'English', code: 'ENG', type: SubjectType.THEORY, defaultTotalMarks: 100, defaultPassingMarks: 40 },
+    { name: 'Urdu', code: 'URD', type: SubjectType.THEORY, defaultTotalMarks: 100, defaultPassingMarks: 40 },
+    { name: 'Mathematics', code: 'MATH', type: SubjectType.THEORY, defaultTotalMarks: 100, defaultPassingMarks: 40 },
+    { name: 'Science', code: 'SCI', type: SubjectType.THEORY, defaultTotalMarks: 100, defaultPassingMarks: 40 },
+    { name: 'Islamiat', code: 'ISL', type: SubjectType.THEORY, defaultTotalMarks: 100, defaultPassingMarks: 40 },
+    { name: 'Social Studies', code: 'SST', type: SubjectType.THEORY, defaultTotalMarks: 100, defaultPassingMarks: 40 },
+    { name: 'Computer', code: 'COMP', type: SubjectType.MIXED, hasPractical: true, defaultTotalMarks: 100, defaultPassingMarks: 40 },
+    { name: 'Pakistan Studies', code: 'PST', type: SubjectType.THEORY, defaultTotalMarks: 100, defaultPassingMarks: 40 },
+    { name: 'Sindhi', code: 'SIND', type: SubjectType.THEORY, defaultTotalMarks: 100, defaultPassingMarks: 40 },
+    { name: 'Arabic', code: 'ARAB', type: SubjectType.THEORY, defaultTotalMarks: 100, defaultPassingMarks: 40 },
+    { name: 'Drawing', code: 'DRAW', type: SubjectType.PRACTICAL, hasPractical: true, defaultTotalMarks: 100, defaultPassingMarks: 40 },
+    { name: 'Physics', code: 'PHY', type: SubjectType.THEORY, defaultTotalMarks: 100, defaultPassingMarks: 40 },
+    { name: 'Chemistry', code: 'CHEM', type: SubjectType.THEORY, defaultTotalMarks: 100, defaultPassingMarks: 40 },
+    { name: 'Biology', code: 'BIO', type: SubjectType.THEORY, defaultTotalMarks: 100, defaultPassingMarks: 40 },
+  ],
+  timings: {
+    openingTime: '08:00',
+    closingTime: '13:10',
+    workingDays: [
+      WeekDay.MONDAY,
+      WeekDay.TUESDAY,
+      WeekDay.WEDNESDAY,
+      WeekDay.THURSDAY,
+      WeekDay.FRIDAY,
+      WeekDay.SATURDAY,
+    ],
+  },
+};

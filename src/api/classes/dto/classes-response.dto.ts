@@ -13,8 +13,8 @@ export class ClassSectionDto {
   @ApiProperty({ type: SectionDto })
   section: SectionDto;
 
-  @ApiProperty()
-  teacherId: string;
+  @ApiProperty({ type: String, nullable: true })
+  teacherId: string | null;
 
   @ApiProperty({ type: String, nullable: true })
   room: string | null;

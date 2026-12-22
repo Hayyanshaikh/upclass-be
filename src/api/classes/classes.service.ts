@@ -31,7 +31,7 @@ export interface ClassesListResponse {
 
 type ClassSectionInput = {
   sectionId: string;
-  teacherId: string;
+  teacherId: string | null;
   room: string | null;
   capacity: number | null;
 };
@@ -454,9 +454,6 @@ export class ClassesService {
     if (sections.some((section) => !section.sectionId?.trim())) {
       throw new BadRequestException('Select a section for every row.');
     }
-    if (sections.some((section) => !section.teacherId?.trim())) {
-      throw new BadRequestException('Select a class teacher for every section.');
-    }
     if (
       sections.some(
         (section) =>
@@ -472,25 +469,25 @@ export class ClassesService {
       throw new BadRequestException('Each section can only be added once.');
     }
 
-    const teacherIds = [
-      ...new Set(sections.map((section) => section.teacherId.trim())),
-    ];
+    const teacherIds = sections
+      .map((section) => section.teacherId?.trim())
+      .filter((id): id is string => !!id);
 
     const [availableSections, availableTeachers] = await Promise.all([
       this.prisma.section.findMany({
         where: { id: { in: sectionIds }, schoolId },
         select: { id: true },
       }),
-      this.prisma.teacher.findMany({
-        where: { id: { in: teacherIds } },
-        select: { id: true },
-      }),
+      teacherIds.length > 0
+        ? this.prisma.teacher.findMany({
+            where: { id: { in: teacherIds } },
+            select: { id: true },
+          })
+        : Promise.resolve([]),
     ]);
 
     if (availableSections.length !== sectionIds.length) {
-      throw new BadRequestException(
-        'Select valid sections for this school.',
-      );
+      throw new BadRequestException('Select valid sections for this school.');
     }
 
     const availableTeacherIds = new Set(
@@ -500,33 +497,34 @@ export class ClassesService {
       throw new BadRequestException('Select an available class teacher.');
     }
 
-    const conflictingSection = await this.prisma.classSection.findFirst({
-      where: {
-        teacherId: { in: teacherIds },
-        ...(excludeClassId
-          ? { classId: { not: excludeClassId } }
-          : {}),
-      },
-      include: {
-        teacher: { select: { firstName: true, lastName: true } },
-        class: { select: { name: true } },
-      },
-    });
-    if (conflictingSection) {
-      const teacherName = [
-        conflictingSection.teacher.firstName,
-        conflictingSection.teacher.lastName,
-      ]
-        .filter(Boolean)
-        .join(' ');
-      throw new UnprocessableEntityException(
-        `Teacher "${teacherName}" is already assigned to class "${conflictingSection.class.name}".`,
-      );
+    if (teacherIds.length > 0) {
+      const conflictingSection = await this.prisma.classSection.findFirst({
+        where: {
+          teacherId: { in: teacherIds },
+          ...(excludeClassId ? { classId: { not: excludeClassId } } : {}),
+        },
+        include: {
+          teacher: { select: { firstName: true, lastName: true } },
+          class: { select: { name: true } },
+        },
+      });
+
+      if (conflictingSection && conflictingSection.teacher) {
+        const teacherName = [
+          conflictingSection.teacher.firstName,
+          conflictingSection.teacher.lastName,
+        ]
+          .filter(Boolean)
+          .join(' ');
+        throw new UnprocessableEntityException(
+          `Teacher "${teacherName}" is already assigned to class "${conflictingSection.class.name}".`,
+        );
+      }
     }
 
     return sections.map((section) => ({
       sectionId: section.sectionId.trim(),
-      teacherId: section.teacherId.trim(),
+      teacherId: section.teacherId?.trim() || null,
       room: section.room?.trim() || null,
       capacity: section.capacity ?? null,
     }));

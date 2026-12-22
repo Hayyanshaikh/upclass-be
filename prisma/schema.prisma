@@ -376,8 +376,8 @@ model ClassSection {
   class            Class            @relation(fields: [classId], references: [id], onDelete: Cascade)
   sectionId        String
   section          Section          @relation(fields: [sectionId], references: [id], onDelete: Restrict)
-  teacherId        String
-  teacher          Teacher          @relation("ClassSectionTeacher", fields: [teacherId], references: [id])
+  teacherId        String?
+  teacher          Teacher?         @relation("ClassSectionTeacher", fields: [teacherId], references: [id])
   room             String?
   capacity         Int?
   students         Student[]
